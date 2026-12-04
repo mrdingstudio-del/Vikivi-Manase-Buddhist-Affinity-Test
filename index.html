@@ -1,0 +1,2998 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vikivi Manase 四柱因緣與佛學修心指南</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#F7F4EE',
+            'ivory-dark': '#141318',
+            card: '#FFFFFF',
+            'card-dark': '#1E1C24',
+            warmborder: '#E5DDD0',
+            'warmborder-dark': '#322E3D',
+            zen: {
+              50: '#F3F6F3',
+              100: '#E3EBE4',
+              200: '#C7D6C8',
+              500: '#547360',
+              600: '#42604D',
+              700: '#334C3D',
+              800: '#25392D',
+              900: '#19261E'
+            },
+            sandal: {
+              50: '#FAF6EF',
+              100: '#F3E9D8',
+              200: '#E2CCA9',
+              400: '#C29B5F',
+              500: '#A98144',
+              600: '#8A6530',
+              700: '#6B4D23'
+            },
+            plum: {
+              50: '#F5F2F9',
+              100: '#EAE3F4',
+              200: '#D4C7E8',
+              500: '#6D5993',
+              600: '#5A477F',
+              700: '#453564',
+              800: '#34274D',
+              900: '#231A36'
+            },
+            wx: {
+              wood: '#287554',
+              fire: '#C24D33',
+              earth: '#AB7F2E',
+              metal: '#6E5F93',
+              water: '#2868A1'
+            }
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', '"Songti TC"', '"PMingLiU"', 'Georgia', 'serif'],
+            sans: ['"PingFang TC"', '"Microsoft JhengHei"', '"Noto Sans TC"', '"Inter"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- 權威定氣法曆法函式庫（主備雙 CDN 自動容災） -->
+  <script src="https://cdn.jsdelivr.net/npm/lunar-javascript@1.6.12/lunar.min.js"
+    onerror="var s=document.createElement('script');s.src='https://unpkg.com/lunar-javascript@1.6.12/lunar.min.js';document.head.appendChild(s);"></script>
+  <!-- 高畫質長圖匯出函式庫（主備雙 CDN 自動容災） -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"
+    onerror="var s=document.createElement('script');s.src='https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js';document.head.appendChild(s);"></script>
+
+  <style>
+    html { font-size: 16px; }
+    html.elder-mode { font-size: 19px; }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(138, 101, 48, 0.28); border-radius: 999px; }
+
+    .soft-card {
+      box-shadow: 0 3px 16px rgba(57, 45, 32, 0.05);
+    }
+    .dark .soft-card {
+      box-shadow: 0 3px 18px rgba(0, 0, 0, 0.34);
+    }
+
+    /* 明確區分「學佛科普 Tips / 特別說明」與「個人測算結果」的便籤虛線質感 */
+    .tips-card {
+      border: 2px dashed rgba(169, 129, 68, 0.48);
+      background-image: linear-gradient(135deg, rgba(250, 246, 239, 0.96), rgba(243, 246, 243, 0.88));
+    }
+    .dark .tips-card {
+      border: 2px dashed rgba(194, 155, 95, 0.38);
+      background-image: linear-gradient(135deg, rgba(35, 31, 42, 0.92), rgba(25, 38, 30, 0.55));
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFFFFF !important; }
+    }
+  </style>
+</head>
+<body class="bg-ivory dark:bg-ivory-dark text-stone-800 dark:text-stone-100 font-sans antialiased min-h-screen transition-colors duration-300 text-base leading-relaxed">
+
+  <!-- 全域輕提示 Toast -->
+  <div id="toast" role="status" aria-live="polite"
+    class="fixed top-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-zen-700 dark:bg-sandal-600 text-white text-sm shadow-lg opacity-0 pointer-events-none transition-all duration-300 max-w-[92vw] text-center"></div>
+
+  <!-- 主容器 -->
+  <div class="max-w-4xl mx-auto px-3.5 sm:px-6 py-5 sm:py-8">
+
+    <!-- ==================== 頂部頁首（含長輩大字切換 + 深淺主題切換） ==================== -->
+    <header class="relative text-center mb-6 sm:mb-8 pt-10 sm:pt-2">
+      <div class="no-print absolute right-0 top-0 flex items-center gap-2">
+        <button id="fontToggleBtn" type="button" onclick="toggleElderFont()" aria-label="切換標準字或長輩大字模式"
+          class="h-10 px-3 rounded-full bg-card dark:bg-card-dark border border-warmborder dark:border-warmborder-dark shadow-sm flex items-center gap-1 text-xs font-semibold text-zen-700 dark:text-sandal-200 hover:bg-zen-50 dark:hover:bg-stone-800 active:scale-95 transition">
+          <span class="text-sm leading-none">A+</span>
+          <span id="fontToggleLabel">長輩大字</span>
+        </button>
+        <button id="themeToggleBtn" type="button" onclick="toggleTheme()" aria-label="切換淺色或深色主題"
+          class="w-10 h-10 rounded-full bg-card dark:bg-card-dark border border-warmborder dark:border-warmborder-dark shadow-sm flex items-center justify-center text-sandal-600 dark:text-sandal-400 hover:scale-105 active:scale-95 transition">
+          <span id="themeIcon" class="text-lg leading-none">☾</span>
+        </button>
+      </div>
+
+      <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-sandal-50 dark:bg-sandal-700/25 text-sandal-700 dark:text-sandal-200 border border-sandal-200 dark:border-sandal-700/60 text-xs sm:text-sm tracking-widest mb-3">
+        <span>因緣為鏡</span>
+        <span>·</span>
+        <span>南傳 · 漢傳 · 藏傳</span>
+        <span>·</span>
+        <span>白話輕鬆入門</span>
+      </div>
+
+      <h1 class="font-serif text-2xl sm:text-3xl font-bold tracking-wider text-stone-900 dark:text-stone-50">
+        四柱因緣與佛學修心指南
+      </h1>
+      <p class="text-sm sm:text-base text-stone-600 dark:text-stone-300 mt-2 tracking-wide">
+        看懂自己的性格底色與老習慣 · 找一扇最順手、最安心的修心之門
+      </p>
+    </header>
+
+    <!-- 曆法庫離線提示 -->
+    <div id="libErrorBanner" class="hidden mb-5 p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-200 text-sm">
+      ⚠️ 曆法核心模組載入中或網路連線受限，請確認網路狀態後重新整理頁面。
+    </div>
+
+    <!-- ==================== 緣起說明（通用科普便籤風，含「業力快照」理念） ==================== -->
+    <section class="tips-card mb-6 rounded-3xl overflow-hidden">
+      <button type="button" onclick="toggleIntroGuide()"
+        class="w-full px-4 sm:px-6 py-4 flex items-center justify-between gap-2 text-left hover:bg-sandal-100/40 dark:hover:bg-stone-800/40 transition">
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <span class="px-2.5 py-0.5 rounded-full bg-sandal-600 text-white text-xs font-semibold">💡 緣起小科普</span>
+          <span class="font-serif text-base sm:text-lg font-bold text-stone-900 dark:text-stone-50">為什麼能借「八字」來看「怎麼入門學佛」？</span>
+        </div>
+        <span class="text-xs sm:text-sm text-sandal-700 dark:text-sandal-200 flex items-center gap-1 shrink-0 font-medium">
+          <span id="introToggleLabel">收合</span>
+          <span id="introArrowIcon" class="transition-transform rotate-180 inline-block">▼</span>
+        </span>
+      </button>
+      <div id="introGuideBody" class="px-4 sm:px-6 pb-5 pt-2 border-t border-dashed border-sandal-300/70 dark:border-sandal-700/50 space-y-2.5 text-sm sm:text-base text-stone-700 dark:text-stone-200 leading-8">
+        <p><strong class="text-stone-900 dark:text-stone-50">1. 道家與佛家並不衝突，八字就是眼前的「因緣」：</strong>傳統文化裡，道家和佛家本就彼此融通（就像歷代道門修行人也常讀《金剛經》）。從佛法來看，道家八字所呈現的，正是你這一生擺在眼前的個性底色與生活因緣。</p>
+        <p><strong class="text-stone-900 dark:text-stone-50">2. 不編前世故事，只看「業力快照」與當下根器：</strong>透過八字沒辦法看出「前世是唐朝將軍還是山中道童」這類具體故事，但它就像一張<strong>神識入胎與出生瞬間的「業力快照」</strong>——能照見你帶到今生的深層老習慣、福氣底盤，以及現在親近佛法的契機。</p>
+        <p><strong class="text-stone-900 dark:text-stone-50">3. 學佛重在修心，不是求神拜佛：</strong>真正的佛法不是燒香求保佑，而是在過日子裡看住自己的脾氣與念頭。這裡同時涵蓋<strong>南傳、漢傳、藏傳</strong>三大傳承，不談宿命定數，只幫你挑一條阻力最小、最容易聽懂的起步方式。</p>
+      </div>
+    </section>
+
+    <!-- ==================== 輸入表單卡片（嚴格無預設值） ==================== -->
+    <section id="inputSection" class="soft-card bg-card dark:bg-card-dark rounded-3xl border border-warmborder dark:border-warmborder-dark p-4 sm:p-6 mb-6">
+
+      <!-- 國曆 / 農曆切換 -->
+      <div class="grid grid-cols-2 gap-3 mb-5">
+        <button type="button" id="tabSolar" onclick="setCalendarType('solar')"
+          class="py-3 rounded-xl text-sm sm:text-base font-medium transition-all border">
+          國曆（西元陽曆）
+        </button>
+        <button type="button" id="tabLunar" onclick="setCalendarType('lunar')"
+          class="py-3 rounded-xl text-sm sm:text-base font-medium transition-all border">
+          農曆（傳統陰曆）
+        </button>
+      </div>
+
+      <!-- 年 / 月 / 日 / 時 / 分 -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-4">
+        <div>
+          <label for="inputYear" class="block text-xs sm:text-sm font-medium text-stone-600 dark:text-stone-300 mb-1.5">出生年份 <span class="text-rose-500">*</span></label>
+          <select id="inputYear" onchange="onDateInputChange()"
+            class="w-full px-3 py-2.5 rounded-xl bg-ivory/75 dark:bg-stone-800/70 border border-warmborder dark:border-warmborder-dark text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-zen-600/35"></select>
+        </div>
+        <div>
+          <label for="inputMonth" class="block text-xs sm:text-sm font-medium text-stone-600 dark:text-stone-300 mb-1.5">出生月份 <span class="text-rose-500">*</span></label>
+          <select id="inputMonth" onchange="onDateInputChange()"
+            class="w-full px-3 py-2.5 rounded-xl bg-ivory/75 dark:bg-stone-800/70 border border-warmborder dark:border-warmborder-dark text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-zen-600/35"></select>
+        </div>
+        <div>
+          <label for="inputDay" class="block text-xs sm:text-sm font-medium text-stone-600 dark:text-stone-300 mb-1.5">出生日期 <span class="text-rose-500">*</span></label>
+          <select id="inputDay" onchange="onDateInputChange()"
+            class="w-full px-3 py-2.5 rounded-xl bg-ivory/75 dark:bg-stone-800/70 border border-warmborder dark:border-warmborder-dark text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-zen-600/35"></select>
+        </div>
+        <div>
+          <label for="inputHour" class="block text-xs sm:text-sm font-medium text-stone-600 dark:text-stone-300 mb-1.5">小時 (00–23) <span class="text-rose-500">*</span></label>
+          <select id="inputHour" onchange="onDateInputChange()"
+            class="w-full px-3 py-2.5 rounded-xl bg-ivory/75 dark:bg-stone-800/70 border border-warmborder dark:border-warmborder-dark text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-zen-600/35"></select>
+        </div>
+        <div class="col-span-2 sm:col-span-1">
+          <label for="inputMinute" class="block text-xs sm:text-sm font-medium text-stone-600 dark:text-stone-300 mb-1.5">分鐘 (00–59) <span class="text-rose-500">*</span></label>
+          <select id="inputMinute" onchange="onDateInputChange()"
+            class="w-full px-3 py-2.5 rounded-xl bg-ivory/75 dark:bg-stone-800/70 border border-warmborder dark:border-warmborder-dark text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-zen-600/35"></select>
+        </div>
+      </div>
+
+      <!-- 農曆閏月勾選 -->
+      <div id="leapMonthRow" class="hidden mb-4 flex flex-wrap items-center gap-2 text-sm text-stone-700 dark:text-stone-200 bg-zen-50 dark:bg-zen-900/30 px-4 py-3 rounded-xl border border-zen-200 dark:border-zen-800">
+        <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+          <input type="checkbox" id="inputIsLeap" onchange="onDateInputChange()" class="w-4 h-4 accent-zen-600 rounded" />
+          <span>所選月份為閏月</span>
+        </label>
+        <span id="leapHintText" class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 ml-auto">請先選擇農曆年份</span>
+      </div>
+
+      <!-- 歷史日光節約時間（夏令時間）自動辨識提示條 -->
+      <div id="dstNoticeBox" class="hidden mb-4 p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300/80 dark:border-amber-700/70 flex flex-wrap items-center justify-between gap-2.5">
+        <div class="text-sm text-amber-900 dark:text-amber-200 flex items-start gap-2">
+          <span class="text-base leading-none mt-0.5">⏰</span>
+          <span id="dstNoticeText">偵測到出生日期落在歷史日光節約時間期間，當時時鐘曾撥快 1 小時。</span>
+        </div>
+        <label class="inline-flex items-center gap-2 text-sm font-medium text-amber-950 dark:text-amber-100 cursor-pointer select-none bg-white/85 dark:bg-amber-900/50 px-3 py-1.5 rounded-xl border border-amber-200 dark:border-amber-700">
+          <input type="checkbox" id="inputApplyDst" checked class="w-4 h-4 accent-amber-600 rounded" />
+          <span>自動扣減 1 小時日光節約時間</span>
+        </label>
+      </div>
+
+      <!-- 出生地點（台灣 22 縣市置頂 + 港澳與主要華人城市搜尋 + 自訂經度） -->
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 mb-4">
+        <div class="sm:col-span-7 relative" id="cityPickerWrap">
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="inputCitySearch" class="block text-xs sm:text-sm font-medium text-stone-600 dark:text-stone-300">出生縣市（支援台灣全縣市與各地搜尋）<span class="text-rose-500">*</span></label>
+            <button type="button" onclick="selectCustomLng()" class="text-xs text-zen-700 dark:text-sandal-300 hover:underline font-medium">手動輸入經度</button>
+          </div>
+          <div class="relative">
+            <input type="text" id="inputCitySearch" autocomplete="off"
+              placeholder="輸入縣市名稱搜尋（如：台北、台中、高雄、花蓮）"
+              onfocus="openCityDropdown()" oninput="onCitySearchInput()"
+              class="w-full pl-3.5 pr-9 py-2.5 rounded-xl bg-ivory/75 dark:bg-stone-800/70 border border-warmborder dark:border-warmborder-dark text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-zen-600/35" />
+            <button type="button" id="clearCityBtn" onclick="clearCitySelection()" aria-label="清除所選縣市"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-stone-200/80 dark:bg-stone-700 text-stone-600 dark:text-stone-200 text-sm leading-none flex items-center justify-center hover:bg-stone-300 dark:hover:bg-stone-600">×</button>
+          </div>
+          <input type="hidden" id="inputCity" value="" />
+          <div id="cityDropdown" class="hidden absolute left-0 right-0 top-full mt-1.5 z-40 max-h-64 overflow-y-auto rounded-2xl bg-card dark:bg-card-dark border border-warmborder dark:border-warmborder-dark shadow-xl divide-y divide-warmborder/60 dark:divide-warmborder-dark/70"></div>
+        </div>
+        <div id="customLngWrap" class="hidden sm:col-span-5">
+          <label for="inputLongitude" class="block text-xs sm:text-sm font-medium text-stone-600 dark:text-stone-300 mb-1.5">自訂東經度 (73°E – 135°E) <span class="text-rose-500">*</span></label>
+          <input type="number" id="inputLongitude" step="0.01" min="73" max="135" placeholder="例如：121.56"
+            class="w-full px-3 py-2.5 rounded-xl bg-ivory/75 dark:bg-stone-800/70 border border-warmborder dark:border-warmborder-dark text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-zen-600/35" />
+        </div>
+        <div id="selectedLngInfoWrap" class="sm:col-span-5 flex items-end">
+          <div id="selectedLngInfo" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory/50 dark:bg-stone-800/50 border border-warmborder/80 dark:border-warmborder-dark text-xs sm:text-sm text-stone-500 dark:text-stone-400 truncate">
+            選好出生地後自動換算真太陽時
+          </div>
+        </div>
+      </div>
+
+      <!-- 性別與晚子時規則 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+        <div>
+          <label class="block text-xs sm:text-sm font-medium text-stone-600 dark:text-stone-300 mb-1.5">性別（用來推算遇緣歲數區間）<span class="text-rose-500">*</span></label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" id="btnMale" onclick="setGender('male')"
+              class="py-2.5 rounded-xl text-sm sm:text-base font-medium transition-all border">男</button>
+            <button type="button" id="btnFemale" onclick="setGender('female')"
+              class="py-2.5 rounded-xl text-sm sm:text-base font-medium transition-all border">女</button>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs sm:text-sm font-medium text-stone-600 dark:text-stone-300 mb-1.5">晚上 23 點出生規則（維持預設即可）</label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <label class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl border border-warmborder dark:border-warmborder-dark bg-ivory/75 dark:bg-stone-800/70 text-xs sm:text-sm cursor-pointer select-none">
+              <input type="radio" name="ziRule" value="next" checked class="accent-zen-600" />
+              <span>23:00 換日</span>
+            </label>
+            <label class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl border border-warmborder dark:border-warmborder-dark bg-ivory/75 dark:bg-stone-800/70 text-xs sm:text-sm cursor-pointer select-none">
+              <input type="radio" name="ziRule" value="same" class="accent-zen-600" />
+              <span>分早晚子時</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- 行內表單驗證提示 -->
+      <div id="formErrorMsg" class="hidden mb-4 px-4 py-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-200 text-sm"></div>
+
+      <!-- 送出與清除按鈕 -->
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+        <button type="button" onclick="runCalculation()"
+          class="sm:col-span-9 py-3.5 rounded-2xl bg-gradient-to-r from-zen-600 to-zen-700 hover:from-zen-700 hover:to-zen-800 text-white font-semibold tracking-[0.18em] text-base sm:text-lg shadow-md shadow-zen-700/20 active:scale-[0.99] transition-all">
+          觀 照 因 緣 · 產 生 指 南
+        </button>
+        <button type="button" onclick="resetAll()"
+          class="sm:col-span-3 py-3.5 rounded-2xl bg-ivory dark:bg-stone-800 border border-warmborder dark:border-warmborder-dark text-stone-700 dark:text-stone-200 hover:bg-stone-200/60 dark:hover:bg-stone-700 text-sm sm:text-base font-medium transition">
+          清空重填
+        </button>
+      </div>
+
+      <p id="emptyGuideHint" class="mt-3 text-center text-xs sm:text-sm text-stone-500 dark:text-stone-400">
+        所有運算都在您自己的裝置上完成，不會上傳或留存任何個人生辰資料。
+      </p>
+    </section>
+
+    <!-- ==================== 頂部快捷操作列（測算後顯示） ==================== -->
+    <div id="topActionBar" class="no-print hidden flex flex-wrap items-center justify-between gap-2.5 mb-5 px-1">
+      <div class="text-sm text-stone-600 dark:text-stone-300 font-medium">您的專屬修心指南已產生</div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <button type="button" onclick="exportLongImage()"
+          class="px-4 py-2 rounded-xl bg-zen-600 hover:bg-zen-700 text-white text-xs sm:text-sm font-medium shadow-sm transition">
+          儲存長圖
+        </button>
+        <button type="button" onclick="copyBriefReport()"
+          class="px-4 py-2 rounded-xl bg-card dark:bg-card-dark border border-warmborder dark:border-warmborder-dark text-zen-700 dark:text-sandal-200 hover:bg-zen-50 dark:hover:bg-zen-900/30 text-xs sm:text-sm font-medium transition">
+          複製文字簡報
+        </button>
+        <button type="button" onclick="resetAll()"
+          class="px-3.5 py-2 rounded-xl bg-card dark:bg-card-dark border border-warmborder dark:border-warmborder-dark text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800 text-xs sm:text-sm transition">
+          重測一位
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== 結果總容器（初始嚴格隱藏） ==================== -->
+    <div id="exportContainer" class="space-y-7 hidden">
+
+      <!-- ==================== 區塊一：精簡四柱因緣底色 + 完整白話展開關聯訊號 ==================== -->
+      <section class="soft-card bg-card dark:bg-card-dark rounded-3xl border border-warmborder dark:border-warmborder-dark p-4 sm:p-6">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+          <h2 class="font-serif text-lg sm:text-xl font-bold text-stone-900 dark:text-stone-50 flex items-center gap-2">
+            <span class="text-sandal-500">◈</span> 你的出生因緣簡盤
+          </h2>
+          <span id="metaBadge" class="text-xs sm:text-sm px-3 py-1 rounded-full bg-sandal-50 dark:bg-sandal-700/25 text-sandal-700 dark:text-sandal-200 border border-sandal-200/80 dark:border-sandal-700/60 font-medium"></span>
+        </div>
+
+        <div id="jieQiWarningBox" class="hidden mb-4 p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-sm text-amber-900 dark:text-amber-200 leading-relaxed"></div>
+
+        <!-- 精簡四柱條 -->
+        <div id="compactPillarsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 mb-4"></div>
+
+        <!-- 五行底色 + 胎元 + 展開每一個關聯因緣訊號的白話解讀 -->
+        <div id="compactBaziSummary" class="p-4 rounded-2xl bg-ivory/80 dark:bg-stone-800/55 border border-warmborder/80 dark:border-warmborder-dark space-y-3.5"></div>
+      </section>
+
+      <!-- ==================== 區塊二：綜合修學契機、五維心性雷達圖與深層老習慣 ==================== -->
+      <section class="soft-card bg-card dark:bg-card-dark rounded-3xl border border-warmborder dark:border-warmborder-dark p-4 sm:p-6">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-stone-900 dark:text-stone-50 flex items-center gap-2">
+            <span class="text-zen-600 dark:text-sandal-400">◆</span> 當下心性根器與學佛契機
+          </h2>
+          <span id="rootTierBadge" class="text-xs sm:text-sm font-semibold px-3.5 py-1 rounded-full"></span>
+        </div>
+
+        <!-- 第一層：核心結論視覺主卡 -->
+        <div id="overallAffinityBanner" class="mb-6 rounded-2xl overflow-hidden border border-zen-200 dark:border-zen-800/80 bg-gradient-to-br from-zen-50/90 via-ivory/80 to-sandal-50/90 dark:from-zen-900/40 dark:via-stone-800/60 dark:to-sandal-700/20"></div>
+
+        <!-- 第二層：左圖右卡對稱排版 -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+          <div class="md:col-span-5 p-4 rounded-2xl bg-ivory/75 dark:bg-stone-800/45 border border-warmborder dark:border-warmborder-dark flex flex-col items-center">
+            <div class="text-sm font-bold text-stone-800 dark:text-stone-100 mb-1">五維先天心性圖譜</div>
+            <div id="radarChartWrap" class="w-full max-w-[290px]"></div>
+
+            <div id="radarTopPills" class="w-full mt-3 pt-3 border-t border-warmborder/80 dark:border-warmborder-dark"></div>
+
+            <button type="button" onclick="toggleDimLegend()"
+              class="no-print mt-3 text-xs sm:text-sm font-medium text-zen-700 dark:text-sandal-300 hover:underline flex items-center gap-1">
+              <span id="dimLegendBtnText">展開查看全部五個面向的意思</span>
+              <span id="dimLegendArrow" class="inline-block transition-transform">▼</span>
+            </button>
+            <div id="dimLegendBox" class="hidden mt-3 pt-3 border-t border-warmborder/70 dark:border-warmborder-dark w-full space-y-2 text-xs sm:text-sm text-stone-700 dark:text-stone-200 leading-relaxed text-left"></div>
+          </div>
+
+          <div id="rootInsightWrap" class="md:col-span-7 space-y-4"></div>
+        </div>
+
+        <div id="meritFirstSpotlight" class="hidden mt-5 p-4 sm:p-5 rounded-2xl bg-amber-50/90 dark:bg-amber-950/35 border-l-4 border-amber-500 text-sm sm:text-base text-stone-800 dark:text-stone-100 leading-relaxed"></div>
+      </section>
+
+      <!-- ==================== 區塊三：三大主流傳承入門方向（去排名化、無百分比、全白話） ==================== -->
+      <section class="soft-card bg-card dark:bg-card-dark rounded-3xl border border-warmborder dark:border-warmborder-dark p-4 sm:p-6">
+        <div class="mb-3">
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-stone-900 dark:text-stone-50 flex items-center gap-2">
+            <span class="text-zen-600 dark:text-sandal-400">◆</span> 三大主流傳承的入門方向參考
+          </h2>
+          <p class="text-sm sm:text-base text-stone-600 dark:text-stone-300 mt-1.5 leading-relaxed">
+            每個人居住的環境不同，身邊方便親近的道場與法師也各有因緣。以下分別從<strong>南傳、漢傳、藏傳</strong>三大主流傳承出發，為你挑出各自最貼近你個性的入門法門。無論身邊更方便接觸哪一種，都可以安心從那裡起步。
+          </p>
+        </div>
+
+        <div id="threeTraditionsCardsWrap" class="space-y-4 mb-5"></div>
+
+        <div id="startWayWrap" class="mb-6 p-4 sm:p-5 rounded-2xl bg-zen-50/85 dark:bg-zen-900/35 border-l-4 border-zen-600 dark:border-sandal-400"></div>
+
+        <!-- 通用科普 Tips 卡片（虛線便籤風，明確區分非個人測算結果） -->
+        <div class="tips-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full bg-sandal-600 text-white text-xs font-semibold">💡 學佛科普 Tips</span>
+              <h3 class="font-serif text-base sm:text-lg font-bold text-stone-900 dark:text-stone-50">為什麼會有南傳、藏傳、漢傳的差別？</h3>
+            </div>
+            <span class="text-xs text-sandal-700 dark:text-sandal-300">通用佛學常識 · 非個人測算結果</span>
+          </div>
+
+          <div class="space-y-2.5 text-sm sm:text-base text-stone-700 dark:text-stone-200 leading-8">
+            <p>佛法本來就沒有高低貴賤之分，只是佛陀當年看到不同地方、不同個性的人需要不同的引導，就像醫師依體質開藥方一樣，用大家最容易聽進去的「方便法門」說法。後來流傳到各地，自然融入了當地的文化與生活風貌：</p>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li><strong class="text-stone-900 dark:text-stone-50">南傳佛教：</strong>保留並融合了古印度與東南亞氣候環境下的生活習慣，風格樸實簡明，特別注重日常戒行與靜坐觀呼吸；</li>
+              <li><strong class="text-stone-900 dark:text-stone-50">藏傳佛教：</strong>傳入雪域高原後吸收了當地原始苯教的文化色彩與藝術表達，善用觀想、持誦與步驟嚴密的實修體系；</li>
+              <li><strong class="text-stone-900 dark:text-stone-50">漢傳佛教：</strong>傳入漢地後深深融合了老子道家的自然清淨與孔子儒家的中庸倫理，發展出禪宗、淨土、真言宗等貼近日常生活的法門。</li>
+            </ul>
+            <p class="font-medium text-stone-900 dark:text-stone-50 pt-1">
+              這些外在形式的不同，全都是幫助大家入門的「方便法」。只要教導的核心是<strong>直指本心</strong>，並且符合佛教最根本的<strong>「三法印」</strong>（也就是：看清世間萬物都在變化無常、不死抓著「我」的執念不放、追求內心真正的平靜安穩），那就都是佛陀的正法，完全可以安心修學。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 區塊四：三大傳承獨立客製書單 + 明師伴讀推薦 ==================== -->
+      <section class="soft-card bg-card dark:bg-card-dark rounded-3xl border border-warmborder dark:border-warmborder-dark p-4 sm:p-6">
+        <div class="mb-4">
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-stone-900 dark:text-stone-50 flex items-center gap-2">
+            <span class="text-zen-600 dark:text-sandal-400">◆</span> 契機經典書單與明師講解推薦
+          </h2>
+          <p class="text-sm sm:text-base text-stone-600 dark:text-stone-300 mt-1.5 leading-relaxed">
+            依照<strong>南傳、漢傳、藏傳</strong>三大傳承分別為你整理書單。不必貪多，挑一本你現在最方便取得、翻開看得順眼的，細水長流地讀進去就好。
+          </p>
+        </div>
+
+        <!-- 讀經小貼士（學佛科普 Tips） -->
+        <div class="tips-card rounded-2xl p-4 sm:p-5 mb-5 space-y-2 text-sm sm:text-base text-stone-700 dark:text-stone-200 leading-8">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-zen-700 text-white text-xs font-semibold">💡 學佛科普 Tips</span>
+              <span class="font-serif font-bold text-stone-900 dark:text-stone-50">讀經為什麼建議搭配明師講解？</span>
+            </div>
+            <span class="text-xs text-sandal-700 dark:text-sandal-300">通用讀經常識</span>
+          </div>
+          <p>古人說<strong>「佛法無人說，雖智不能解」</strong>。古文經典字字凝練，自己硬啃很容易卡關或誤會意思。讀經的根本目的是為了契合自心、從文字裡照見自己的念頭，因此很推薦搭配正信明師的講經影片、音檔或白話講記一起聽讀，在 YouTube 或 Podcast 裡直接搜尋法師名字與經名就能找到。</p>
+          <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-300 pt-1 border-t border-dashed border-sandal-300/70 dark:border-sandal-700/50">
+            * 特別註明：因為本工具資料庫篇幅有限，以下僅列舉部分大家熟悉的正信古今大德，無法把所有善知識都列齊；有興趣的朋友完全可以順著自己的因緣，自行上網搜尋更多正信法師與老師的講解來聽。
+          </p>
+        </div>
+
+        <div id="scripturesByTraditionWrap" class="space-y-5"></div>
+      </section>
+
+      <!-- ==================== 區塊五：把修心融入日常（含六祖借書照心柔化版） ==================== -->
+      <section class="soft-card bg-card dark:bg-card-dark rounded-3xl border border-warmborder dark:border-warmborder-dark p-4 sm:p-6">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-stone-900 dark:text-stone-50 flex items-center gap-2">
+            <span class="text-zen-600 dark:text-sandal-400">◆</span> 把修心融入過日子（日常小建議）
+          </h2>
+          <span class="text-xs sm:text-sm px-3 py-1 rounded-full bg-zen-50 dark:bg-zen-900/50 text-zen-700 dark:text-zen-200 border border-zen-200 dark:border-zen-800">不刻意打卡 · 隨緣練習</span>
+        </div>
+
+        <div id="dailyPracticeWrap" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- ==================== 區塊六：特別說明 · 寫在最後（台灣白話通用寄語，虛線科普風） ==================== -->
+      <section class="tips-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-2.5 py-0.5 rounded-full bg-sandal-600 text-white text-xs font-semibold">📌 特別說明</span>
+            <h2 class="font-serif text-lg sm:text-xl font-bold text-stone-900 dark:text-stone-50">寫在最後（通用寄語）</h2>
+          </div>
+          <span class="text-xs text-sandal-700 dark:text-sandal-300">送給每一位有緣人 · 非個人測算結果</span>
+        </div>
+
+        <div class="space-y-3 text-sm sm:text-base text-stone-700 dark:text-stone-200 leading-8">
+          <p>學佛很講究一句話：方法沒有高低貴賤，<strong>只要適合現在的自己、做起來順手不費力，就是最好的方法。</strong>上面整理的傳承、宗派和書單，並不是替人生貼標籤、下定論，而是順著你現在的個性習慣和生活節奏，幫你挑出一條最容易入門、最聽得進去的參考方向。</p>
+          <p>真正的佛法，從來不是燒香求神拜佛、指望憑空得保佑，也不用躲進深山脫離現實生活，而是<strong>在過日子的一點一滴裡，看住自己的脾氣與念頭</strong>。八字照出來的，只是你帶到今生的底子；而從今天開始，你的每一次存好心、忍住一次急脾氣、順手幫別人一把，都是在親手替自己累積新的福氣與清醒。願你帶著輕鬆平常心，把這些古老的智慧活成日常裡的安穩與自在。</p>
+        </div>
+
+        <div id="closingSpecialNote" class="p-4 sm:p-5 rounded-2xl border text-sm sm:text-base leading-8"></div>
+      </section>
+
+      <!-- ==================== 底部操作按鈕 ==================== -->
+      <div class="no-print space-y-3 pt-1 pb-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button type="button" id="saveImgBtn" onclick="exportLongImage()"
+            class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-zen-600 to-zen-700 hover:from-zen-700 hover:to-zen-800 text-white font-semibold tracking-widest text-base shadow-md shadow-zen-700/20 active:scale-[0.99] transition-all">
+            一鍵儲存修心長圖
+          </button>
+          <button type="button" onclick="copyBriefReport()"
+            class="w-full py-3.5 rounded-2xl bg-sandal-50 dark:bg-sandal-700/25 hover:bg-sandal-100 dark:hover:bg-sandal-700/40 border border-sandal-200 dark:border-sandal-700 text-stone-800 dark:text-sandal-100 font-semibold tracking-widest text-base active:scale-[0.99] transition-all">
+            複製文字版簡報
+          </button>
+        </div>
+        <button type="button" onclick="resetAll()"
+          class="w-full py-3 rounded-2xl bg-card dark:bg-card-dark border border-warmborder dark:border-warmborder-dark text-stone-700 dark:text-stone-200 hover:bg-ivory dark:hover:bg-stone-800 text-sm sm:text-base font-medium transition">
+          清空重填，測算下一位
+        </button>
+      </div>
+    </div>
+
+    <footer class="no-print text-center text-xs sm:text-sm text-stone-400 dark:text-stone-500 py-5">
+      Vikivi Manase 四柱因緣與佛學修心指南 · 傳統文化與修心參考 · 純前端本機運算
+    </footer>
+  </div>
+<script>
+/* ============================================================================
+ * 一、基礎曆法常數、台灣 22 縣市與各地經度表、歷史日光節約時間表
+ * ============================================================================ */
+
+const STEMS = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
+const BRANCHES = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+const ZODIACS = ['鼠', '牛', '虎', '兔', '龍', '蛇', '馬', '羊', '猴', '雞', '狗', '豬'];
+const STEM_WX = ['木', '木', '火', '火', '土', '土', '金', '金', '水', '水'];
+const BRANCH_WX = ['水', '土', '木', '木', '土', '火', '火', '土', '金', '金', '土', '水'];
+const WX_ORDER = ['木', '火', '土', '金', '水'];
+const WX_IDX = { '木': 0, '火': 1, '土': 2, '金': 3, '水': 4 };
+
+const WX_COLOR_CLASS = {
+  '木': 'text-wx-wood', '火': 'text-wx-fire', '土': 'text-wx-earth', '金': 'text-wx-metal', '水': 'text-wx-water'
+};
+
+const HIDDEN_STEMS = {
+  '子': ['癸'],
+  '丑': ['己', '癸', '辛'],
+  '寅': ['甲', '丙', '戊'],
+  '卯': ['乙'],
+  '辰': ['戊', '乙', '癸'],
+  '巳': ['丙', '戊', '庚'],
+  '午': ['丁', '己'],
+  '未': ['己', '丁', '乙'],
+  '申': ['庚', '壬', '戊'],
+  '酉': ['辛'],
+  '戌': ['戊', '辛', '丁'],
+  '亥': ['壬', '甲']
+};
+
+const CHANGSHENG_NAMES = ['長生', '沐浴', '冠帶', '臨官', '帝旺', '衰', '病', '死', '墓', '絕', '胎', '養'];
+const CHANGSHENG_START = [11, 6, 2, 9, 2, 9, 5, 0, 8, 3];
+
+const NAYIN_30 = [
+  '海中金', '爐中火', '大林木', '路旁土', '劍鋒金',
+  '山頭火', '澗下水', '城牆土', '白蠟金', '楊柳木',
+  '泉中水', '屋上土', '霹靂火', '松柏木', '長流水',
+  '砂中金', '山下火', '平地木', '壁上土', '金箔金',
+  '覆燈火', '天河水', '大驛土', '釵釧金', '桑柘木',
+  '大溪水', '沙中土', '天上火', '石榴木', '大海水'
+];
+
+// 兼容 lunar-javascript 回傳的簡體/英文鍵值，統一轉為繁體節氣顯示名稱
+const JIE_KEY_NORM = {
+  '小寒': '小寒', 'XIAO_HAN': '小寒',
+  '立春': '立春', 'LI_CHUN': '立春',
+  '惊蛰': '驚蟄', '驚蟄': '驚蟄', 'JING_ZHE': '驚蟄',
+  '清明': '清明', 'QING_MING': '清明',
+  '立夏': '立夏', 'LI_XIA': '立夏',
+  '芒种': '芒種', '芒種': '芒種', 'MANG_ZHONG': '芒種',
+  '小暑': '小暑', 'XIAO_SHU': '小暑',
+  '立秋': '立秋', 'LI_QIU': '立秋',
+  '白露': '白露', 'BAI_LU': '白露',
+  '寒露': '寒露', 'HAN_LU': '寒露',
+  '立冬': '立冬', 'LI_DONG': '立冬',
+  '大雪': '大雪', 'DA_XUE': '大雪'
+};
+const JIE_TO_MONTH_ZHI = {
+  '小寒': 1, '立春': 2, '驚蟄': 3, '清明': 4, '立夏': 5, '芒種': 6,
+  '小暑': 7, '立秋': 8, '白露': 9, '寒露': 10, '立冬': 11, '大雪': 0
+};
+
+// 台灣完整 22 縣市（置頂）＋ 港澳及主要華人城市（UTC+8 區域，東經 120° 基準）
+const REGION_CITY_RAW = [
+  '台灣北部:台北市,121.56|新北市,121.46|基隆市,121.74|桃園市,121.30|新竹市,120.97|新竹縣,121.01|宜蘭縣,121.75',
+  '台灣中部:苗栗縣,120.82|台中市,120.68|彰化縣,120.54|南投縣,120.69|雲林縣,120.54',
+  '台灣南部:嘉義市,120.45|嘉義縣,120.29|台南市,120.23|高雄市,120.30|屏東縣,120.49',
+  '台灣東部與離島:花蓮縣,121.60|台東縣,121.15|澎湖縣,119.57|金門縣,118.32|連江縣（馬祖）,119.95',
+  '港澳地區:香港,114.17|澳門,113.54',
+  '大陸主要城市:北京,116.40|上海,121.47|天津,117.20|重慶,106.55|廣州,113.26|深圳,114.06|廈門,118.09|福州,119.30|泉州,118.68|杭州,120.15|蘇州,120.62|南京,118.80|寧波,121.55|溫州,120.70|青島,120.38|濟南,117.12|武漢,114.30|長沙,112.94|鄭州,113.62|合肥,117.23|南昌,115.86|成都,104.07|昆明,102.71|貴陽,106.63|西安,108.94|蘭州,103.83|瀋陽,123.43|大連,121.61|哈爾濱,126.64|南寧,108.37|海口,110.20|拉薩,91.11|烏魯木齊,87.62|喀什,75.99|西寧,101.78|呼和浩特,111.75'
+];
+
+const ALL_CITIES = [];
+const CITY_MAP = {};
+REGION_CITY_RAW.forEach((row, pIdx) => {
+  const [group, rest] = row.split(':');
+  const isTW = group.startsWith('台灣');
+  const isCN = group.startsWith('大陸');
+  rest.split('|').forEach((item, cIdx) => {
+    const [cityName, lngStr] = item.split(',');
+    const lng = parseFloat(lngStr);
+    const id = `c_${pIdx}_${cIdx}`;
+    const display = isTW ? `台灣 · ${cityName}` : (group === '港澳地區' ? cityName : `大陸 · ${cityName}`);
+    const normKey = `${group}${cityName}`.replace(/臺/g, '台').toLowerCase();
+    const obj = { id, group, name: cityName, display, lng, isTW, isCN, searchKey: normKey };
+    ALL_CITIES.push(obj);
+    CITY_MAP[id] = obj;
+  });
+});
+
+// 搜尋框空白時直接置頂呈現台灣全數主要縣市，點一下就能選
+const FEATURED_CITY_NAMES = [
+  '台北市', '新北市', '桃園市', '台中市', '台南市', '高雄市',
+  '基隆市', '新竹市', '新竹縣', '苗栗縣', '彰化縣', '南投縣',
+  '雲林縣', '嘉義市', '嘉義縣', '屏東縣', '宜蘭縣', '花蓮縣',
+  '台東縣', '澎湖縣', '金門縣', '連江縣（馬祖）', '香港', '澳門'
+];
+const FEATURED_CITIES = FEATURED_CITY_NAMES.map(n => ALL_CITIES.find(c => c.name === n)).filter(Boolean);
+
+// 台灣歷史日光節約時間（夏令時間）精確區間（1945–1961、1974–1975、1979）
+const TW_DST_RANGES = [
+  { year: 1945, start: [1945, 5, 1, 0, 0], end: [1945, 10, 1, 0, 0], label: '台灣 1945年5月1日–9月30日' },
+  { year: 1946, start: [1946, 5, 15, 0, 0], end: [1946, 10, 1, 0, 0], label: '台灣 1946年5月15日–9月30日' },
+  { year: 1947, start: [1947, 4, 15, 0, 0], end: [1947, 11, 1, 0, 0], label: '台灣 1947年4月15日–10月31日' },
+  { year: 1948, start: [1948, 5, 1, 0, 0], end: [1948, 10, 1, 0, 0], label: '台灣 1948年5月1日–9月30日' },
+  { year: 1949, start: [1949, 5, 1, 0, 0], end: [1949, 10, 1, 0, 0], label: '台灣 1949年5月1日–9月30日' },
+  { year: 1950, start: [1950, 5, 1, 0, 0], end: [1950, 10, 1, 0, 0], label: '台灣 1950年5月1日–9月30日' },
+  { year: 1951, start: [1951, 5, 1, 0, 0], end: [1951, 10, 1, 0, 0], label: '台灣 1951年5月1日–9月30日' },
+  { year: 1952, start: [1952, 3, 1, 0, 0], end: [1952, 11, 1, 0, 0], label: '台灣 1952年3月1日–10月31日' },
+  { year: 1953, start: [1953, 4, 1, 0, 0], end: [1953, 11, 1, 0, 0], label: '台灣 1953年4月1日–10月31日' },
+  { year: 1954, start: [1954, 4, 1, 0, 0], end: [1954, 11, 1, 0, 0], label: '台灣 1954年4月1日–10月31日' },
+  { year: 1955, start: [1955, 4, 1, 0, 0], end: [1955, 10, 1, 0, 0], label: '台灣 1955年4月1日–9月30日' },
+  { year: 1956, start: [1956, 4, 1, 0, 0], end: [1956, 10, 1, 0, 0], label: '台灣 1956年4月1日–9月30日' },
+  { year: 1957, start: [1957, 4, 1, 0, 0], end: [1957, 10, 1, 0, 0], label: '台灣 1957年4月1日–9月30日' },
+  { year: 1958, start: [1958, 4, 1, 0, 0], end: [1958, 10, 1, 0, 0], label: '台灣 1958年4月1日–9月30日' },
+  { year: 1959, start: [1959, 4, 1, 0, 0], end: [1959, 10, 1, 0, 0], label: '台灣 1959年4月1日–9月30日' },
+  { year: 1960, start: [1960, 6, 1, 0, 0], end: [1960, 10, 1, 0, 0], label: '台灣 1960年6月1日–9月30日' },
+  { year: 1961, start: [1961, 6, 1, 0, 0], end: [1961, 10, 1, 0, 0], label: '台灣 1961年6月1日–9月30日' },
+  { year: 1974, start: [1974, 4, 1, 0, 0], end: [1974, 10, 1, 0, 0], label: '台灣 1974年4月1日–9月30日' },
+  { year: 1975, start: [1975, 4, 1, 0, 0], end: [1975, 10, 1, 0, 0], label: '台灣 1975年4月1日–9月30日' },
+  { year: 1979, start: [1979, 7, 1, 0, 0], end: [1979, 10, 1, 0, 0], label: '台灣 1979年7月1日–9月30日' }
+];
+
+// 大陸 1986–1991 歷史夏令時間區間（僅在選擇大陸城市時自動比對）
+const CN_DST_RANGES = [
+  { year: 1986, start: [1986, 5, 4, 2, 0], end: [1986, 9, 14, 2, 0], label: '大陸 1986年5月4日–9月14日' },
+  { year: 1987, start: [1987, 4, 12, 2, 0], end: [1987, 9, 13, 2, 0], label: '大陸 1987年4月12日–9月13日' },
+  { year: 1988, start: [1988, 4, 10, 2, 0], end: [1988, 9, 11, 2, 0], label: '大陸 1988年4月10日–9月11日' },
+  { year: 1989, start: [1989, 4, 16, 2, 0], end: [1989, 9, 17, 2, 0], label: '大陸 1989年4月16日–9月17日' },
+  { year: 1990, start: [1990, 4, 15, 2, 0], end: [1990, 9, 16, 2, 0], label: '大陸 1990年4月15日–9月16日' },
+  { year: 1991, start: [1991, 4, 14, 2, 0], end: [1991, 9, 15, 2, 0], label: '大陸 1991年4月14日–9月15日' }
+];
+
+const APP_STATE = {
+  calendarType: 'solar',
+  gender: null,
+  lastResult: null
+};
+
+/* ============================================================================
+ * 二、台灣白話釋義庫：關聯因緣訊號（含童子/四墓庫）、五維根器、三大傳承宗派與經典明師庫
+ * ============================================================================ */
+
+const STAR_DHARMA_EXPLAIN = {
+  '童子': {
+    short: '帶著一顆敏感清澈的「赤子心」',
+    desc: '這是民間常聽到的傳統符號，千萬別輕信「前世是童子、一定要花錢燒紙人換替身」這類嚇人的俗信。從修心來看，它代表你骨子裡很乾淨細膩，對世俗功利容易有一種抽離感，走進清靜的道場或聽到鐘聲、經文時，常常會莫名覺得安心親切。'
+  },
+  '華蓋': {
+    short: '喜歡安靜獨處，自帶靜心慧根',
+    desc: '心裡天生留著一塊安靜的小角落，不太喜歡無意義的熱鬧應酬，對古文化、人生哲理和向內觀察自己很有共鳴，是很典型的靜修善緣訊號。'
+  },
+  '太極貴人': {
+    short: '悟性高，愛琢磨人生背後的道理',
+    desc: '看事情不愛只停在表面，對因果規律、生命意義充滿好奇，聽懂佛學道理時往往一點就通，很容易開竅。'
+  },
+  '天乙貴人': {
+    short: '遇事常有好老師、好朋友適時點撥',
+    desc: '在人生迷惘或學佛卡關的時候，常常能遇到正派有見地的法師、一本好書或聊得來的善友拉你一把，少走很多冤枉路。'
+  },
+  '文昌': {
+    short: '讀書條理清楚，聽講容易抓到重點',
+    desc: '閱讀理解和整理思路的能力不錯，面對篇幅較長的經典或系統講解不會發怵，很適合先聽懂道理、再踏踏實實照著練習。'
+  },
+  '天德貴人': {
+    short: '心地寬厚正派，自帶厚實福氣底子',
+    desc: '骨子裡善良正直、不愛佔人便宜，這本身就是非常紮實的福德底子。平日存好心做好事，靜下心來學佛時，內心特別容易感到踏實安穩。'
+  },
+  '月德貴人': {
+    short: '待人溫和包容，容易廣結善緣',
+    desc: '個性裡帶著柔和與體諒，不太會跟人硬碰硬。這種溫和的脾氣和好人緣，本身就是修心路上很難得的資糧。'
+  },
+  '羊刃': {
+    short: '有魄力敢擔當，下定決心執行力很強',
+    desc: '生命能量充沛、做事果斷不拖泥帶水；在修心上只要找對方向，調整老習慣與持續練習的毅力比一般人強，重點在於把這股衝勁轉成穩穩的定力。'
+  },
+  '驛馬': {
+    short: '愛走動善變通，適合在過日子裡練心',
+    desc: '性子偏活絡，不喜歡死板沉悶，往往在走動交流與實際歷練中更能打開眼界，非常適合把日常生活直接當作修心道場。'
+  },
+  '空亡': {
+    short: '看得淡得失，容易體悟「放下」',
+    desc: '雖然平常也很認真生活，但常會在某個瞬間突然看淡名利輸贏、覺得「其實也就這樣」。這份天然的清醒感，反而讓你更容易懂佛法說的「無常與放下」。'
+  },
+  '獨處星': {
+    short: '耐得住一個人靜一靜、沉澱情緒',
+    desc: '不需要靠外界的熱鬧來填滿自己，習慣在安靜獨處時消化心情、反觀內在。這份獨立沉靜的底色，正是培養專注與覺察念頭的好土壤。'
+  },
+  '乾宮天門(戌亥)': {
+    short: '對心靈成長與高遠智慧有天然嚮往',
+    desc: '傳統象法中「戌、亥」對應乾宮天門，命盤同時出現這兩個字，通常代表你對心靈探索、生命意義特別有感覺，內在的善根種子很容易被喚醒。'
+  },
+  '四墓庫(辰戌丑未)': {
+    short: '深層記憶與潛意識容量深厚',
+    desc: '辰、戌、丑、未在傳統命理裡主「收藏與沉澱」，命盤中佔得較多時，代表你潛意識裡累積的感悟很深，對傳統文化或清靜境界常有一種莫名的「似曾相識感」。'
+  }
+};
+
+const RADAR_DIM_EXPLAIN = {
+  intuition: {
+    name: '般若直覺',
+    short: '一眼看透核心、不愛繞彎子的悟性',
+    desc: '意思是不必死背一大堆名詞與規矩，聽懂關鍵道理就能立刻抓住重點。這項分數高的人，往往讀幾句直白的話就能豁然開朗，在直指本心的修心方式裡最容易找到共鳴。'
+  },
+  analysis: {
+    name: '邏輯思辨',
+    short: '愛問為什麼、想通了才會真正信服',
+    desc: '意思是習慣把事情的來龍去脈理清楚，不盲從、不人云亦云。這項分數高的人，特別適合先把「煩惱與情緒是怎麼來的」弄明白，一旦理通了，信心就會非常穩固。'
+  },
+  stillness: {
+    name: '靜定定力',
+    short: '能靜下心、不容易被外界牽著走的定盤',
+    desc: '意思是耐得住安靜獨處，坐下來聽聽呼吸、抄幾行經文或安靜散步時，心很容易沉澱下來。這項分數高的人，透過簡單的靜心練習就能體會到身心放鬆的輕安。'
+  },
+  compassion: {
+    name: '慈悲行願',
+    short: '心腸軟、有擔當，越幫人心裡越亮堂',
+    desc: '意思是對身邊人的辛苦特別能感同身受，也樂意照顧家庭、幫忙他人、廣結善緣。這項分數高的人，越是在日常做事助人中，心量越寬、福氣越厚，最容易生起歡喜心。'
+  },
+  transformation: {
+    name: '轉化魄力',
+    short: '遇到挫折敢面對，能把情緒化作定力',
+    desc: '意思是生命精力充沛、情緒感受也很直接，碰到壓力或委屈不會只躲著低落，而是有一股敢突破的勁頭。這項分數高的人，只要學會用對方法疏導情緒，往往在歷練中成長最快。'
+  }
+};
+
+const TRADITION_META = {
+  theravada: {
+    key: 'theravada',
+    name: '南傳上座部',
+    badgeCls: 'bg-zen-600 text-white',
+    cardBg: 'bg-zen-50/65 dark:bg-zen-900/25',
+    borderCls: 'border-zen-200 dark:border-zen-800/80',
+    accentBorder: 'border-l-zen-600 dark:border-l-zen-500'
+  },
+  mahayana: {
+    key: 'mahayana',
+    name: '漢傳大乘',
+    badgeCls: 'bg-sandal-600 text-white',
+    cardBg: 'bg-sandal-50/70 dark:bg-sandal-700/15',
+    borderCls: 'border-sandal-200 dark:border-sandal-700/60',
+    accentBorder: 'border-l-sandal-500 dark:border-l-sandal-400'
+  },
+  vajrayana: {
+    key: 'vajrayana',
+    name: '藏傳佛教',
+    badgeCls: 'bg-plum-600 text-white',
+    cardBg: 'bg-plum-50/65 dark:bg-plum-900/25',
+    borderCls: 'border-plum-200 dark:border-plum-800/80',
+    accentBorder: 'border-l-plum-600 dark:border-l-plum-400'
+  }
+};
+
+const SCHOOLS_DB = [
+  // ---- 南傳上座部 ----
+  {
+    id: 'theravada_vipassana',
+    traditionKey: 'theravada',
+    name: '正念內觀（從觀察呼吸與念頭入手）',
+    tagline: '步驟清清楚楚 · 不講玄虛 · 馬上就能練',
+    intro: '南傳上座部最經典的實修方法。不靠繁複儀軌，直接從觀察自己的一呼一吸、身體的冷暖緊繃開始，像旁觀者一樣看著念頭來了又走，慢慢練出穩定的專注力，看淡焦慮與煩惱。',
+    primaryClassic: 'satipatthana',
+    dailyFocus: '每天找安靜的 5–10 分鐘坐下來，什麼都不用強求，只專心感受呼吸進出鼻尖；分心了就輕輕拉回來，不跟自己較勁。'
+  },
+  {
+    id: 'theravada_forest',
+    traditionKey: 'theravada',
+    name: '森林禪與慈心觀（在日常起居中鬆弛修心）',
+    tagline: '樸實自然 · 柔和緊繃情緒 · 貼近日常生活',
+    intro: '源自泰國森林禪師（如阿姜查尊者）的平實風格，把走路、吃飯、做家事都變成放鬆覺察的練習；再配合南傳很有名的「慈心觀」（在心裡溫和祝福自己和身邊人平安），特別能化開內心的焦躁與委屈。',
+    primaryClassic: 'ajahn_chah',
+    dailyFocus: '平時散步時專心感受腳底踩在地上的踏實感；睡前花 3 分鐘，在心裡先祝自己安穩自在，再祝家人朋友平安無煩惱。'
+  },
+
+  // ---- 漢傳大乘（含唐密真言宗與漢傳心密） ----
+  {
+    id: 'mahayana_zhenyan',
+    traditionKey: 'mahayana',
+    name: '唐密真言宗（胎藏界與金剛界）與漢傳心密',
+    tagline: '大悲包容 + 果決轉化 · 把充沛精力化作清淨定力',
+    intro: '這是漢傳體系裡與藏傳金剛乘直接對等的法脈，以「胎藏界」（長養本具的慈悲包容）與「金剛界」（煉出果斷通透的智慧）為兩翼。雖然唐密古法脈曾在中土一度式微中斷，但唐代不空大師的譯著、空海和尚（弘法大師）留下的完整典籍非常豐富；近代上海靜安寺（持松法師一脈）也持續致力傳承真言宗文化，同時近代元音老人一脈融通禪宗與密法的漢傳心密著述，也很適合現代人作為參考。',
+    primaryClassic: 'zhenyan_corpus',
+    dailyFocus: '不必乾坐著硬壓念頭，可以配合緩慢深呼吸輕聲持誦短咒或聖號，讓聲音與氣息把胸口的悶躁帶走，最後安靜體會片刻清朗。'
+  },
+  {
+    id: 'mahayana_chan',
+    traditionKey: 'mahayana',
+    name: '禪宗（生活禪 · 在日常裡看清自心）',
+    tagline: '不搞死板框框 · 直白通透 · 喝茶做事皆是修心',
+    intro: '漢傳佛教最具中土文化韻味的法門，融匯了佛家智慧與老莊的灑脫，在台灣由聖嚴法師、星雲大師、淨慧長老等大德大力弘揚「人間生活禪」。不要求人躲進深山，而是教人在工作、泡茶、與人相處的一瞬間回頭照照自己的念頭，看破多餘的執著與計較。',
+    primaryClassic: 'platform_sutra',
+    dailyFocus: '每天挑一件最普通的小事（像是泡茶、洗碗、散步），全神貫注只做這件事，留意自己心裡是不是又在胡思亂想。'
+  },
+  {
+    id: 'mahayana_pureland',
+    traditionKey: 'mahayana',
+    name: '淨土宗（專心持念 · 極簡穩心）',
+    tagline: '最單純省力 · 用一個清淨念頭替代萬千雜念',
+    intro: '漢傳流傳最廣、老少咸宜的平實法門。不要求啃艱深理論，核心就是用一句平穩專注的佛號，把停不下來的胡思亂想收攏回來。對平時用腦太累、心事很重的人來說，是最踏實的安心港灣。',
+    primaryClassic: 'mituo_yaojie',
+    dailyFocus: '早晚靜坐或散步時，用平穩舒緩的節奏在心裡默念佛號 5–10 分鐘，念頭飄走了就溫和拉回來，心裡會慢慢變得安穩。'
+  },
+  {
+    id: 'mahayana_weishi',
+    traditionKey: 'mahayana',
+    name: '唯識宗（佛學心理學 · 拆解情緒底層邏輯）',
+    tagline: '條理極為清晰 · 先搞懂原理、再徹底安心',
+    intro: '唐代玄奘大師傳回的核心學問，像一份極為精密的東方心理說明書，把人的感官、執念與潛意識習慣拆解得清清楚楚，專門回答「煩惱到底是從哪裡冒出來的」，最合愛講道理、重邏輯之人的胃口。',
+    primaryClassic: 'weishi',
+    dailyFocus: '睡前花 5 分鐘回顧今天最讓你起情緒的一件小事：分清楚「實際發生了什麼」和「我自己大腦加了多少戲」，慢慢練出清醒抽離感。'
+  },
+  {
+    id: 'mahayana_tiantai_huayan',
+    traditionKey: 'mahayana',
+    name: '天台 / 華嚴宗（先靜後觀 · 打開人生大格局）',
+    tagline: '兼顧理論與實修 · 既有靜心步驟、又拓寬心量',
+    intro: '天台宗把「怎麼讓心靜下來（止）」和「怎麼看清真相（觀）」整理得步驟分明；華嚴宗則格局宏大，教人學會隨喜讚歎、包容萬物。兩者結合，既能穩住情緒，又能把小我格局越修越寬。',
+    primaryClassic: 'huanyuan_guan',
+    dailyFocus: '試試「先靜後看」：先閉眼靜坐 5 分鐘把心沉穩下來，再用更寬廣的眼光看眼前的煩心事——放到五年十年的人生裡，它其實沒那麼大。'
+  },
+
+  // ---- 藏傳佛教 ----
+  {
+    id: 'vajrayana_gelug',
+    traditionKey: 'vajrayana',
+    name: '格魯派（菩提道次第 · 一步步穩紮穩打）',
+    tagline: '路線圖非常清楚 · 重邏輯聞思 · 穩妥不走偏',
+    intro: '由宗喀巴大師創立，在台灣透過日常老和尚宣講《菩提道次第廣論》廣為人知。最大特色是把佛法整理成由淺入深的清晰階梯，先教人珍惜當下、修養品行、培養善意，再一步步深入靜修，像爬樓梯一樣每一步都踩得很踏實。',
+    primaryClassic: 'lamrim',
+    dailyFocus: '每天聽或看一小段白話修心講解，合上書安靜思惟 5 分鐘，對照今天遇到的事問自己：「如果換個更寬容的角度看，會怎麼樣？」'
+  },
+  {
+    id: 'vajrayana_nyingma_kagyu',
+    traditionKey: 'vajrayana',
+    name: '寧瑪 / 噶舉派（觀修轉化 · 安住當下清醒）',
+    tagline: '不壓抑情緒 · 借呼吸持誦把煩躁化作清澈覺知',
+    intro: '寧瑪派重視生動的前行故事與直接安住當下清醒；噶舉派看重實修體驗。這兩派非常擅長處理「精力很旺、情緒起伏大」的困擾——不硬憋，而是用觀想、呼吸與柔和持誦把煩躁直接轉化成明亮的定力。',
+    primaryClassic: 'wuran_zhiguan',
+    dailyFocus: '心情躁動時，配合深長吐氣輕聲持誦六字大明咒，或安靜觀想柔和清涼的光，感受緊繃一點點化開，最後安靜待一分鐘。'
+  },
+  {
+    id: 'vajrayana_sakya',
+    traditionKey: 'vajrayana',
+    name: '薩迦派（遠離執著 · 在逆境與人際裡練心）',
+    tagline: '很接地氣的轉念心法 · 把委屈與壓力化作養分',
+    intro: '以「遠離四種執著」和藏傳很實用的「修心七要」聞名。特別適合在忙碌人際、職場壓力與起起伏伏的日子裡練心——教你怎麼在別人冒犯自己或事情不順時，第一時間轉念，把逆境變成長心量的好機會。',
+    primaryClassic: 'lojong',
+    dailyFocus: '遇到不順心或覺得委屈時，先停 3 秒做三次慢呼吸，在心裡告訴自己：「這是老天送來幫我練耐心、擴心量的好機會。」'
+  }
+];
+
+/* ============================================================================
+ * 三、三大傳承經典與正信明師講解庫（收錄《大正藏》諸經論與台灣熟悉之大德）
+ * ============================================================================ */
+
+const SCRIPTURES_DB = {
+  // ---------------- 漢傳大乘（含真言宗與禪密） ----------------
+  zhenyan_corpus: {
+    title: '《大日經》《金剛頂經》導讀與空海和尚著作（《即身成佛義》《般若心經秘鍵》）',
+    traditionKey: 'mahayana',
+    tag: '唐密真言 · 胎藏大悲與金剛大智',
+    core: '《大日經》與《金剛頂經》（俱收於《大正藏》）是唐密真言宗的根本典籍，一重本具大悲包容、一重果決智慧轉化。初讀直接從空海和尚的提綱導讀與近代禪密白話著述入手最容易懂。',
+    howToRead: '不必急著追求繁複儀軌，先讀懂「自心本具光明與慈悲」的道理，再配合呼吸與溫和持誦在日常裡體會靜定。',
+    masters: '唐代不空大師譯本、空海和尚（弘法大師）著作白話導讀、上海靜安寺（持松法師一脈）唐密文化著述、元音老人《佛法修證心要》／《略論明心見性》'
+  },
+  platform_sutra: {
+    title: '《六祖壇經》（收於《大正藏》）',
+    traditionKey: 'mahayana',
+    tag: '生活禪經典 · 直白接地氣',
+    core: '漢傳最具生命力的佛學經典，語氣像長輩聊天一樣生動直接，打破「必須遠離塵世才能修行」的誤解，告訴你修心就在日常起心動念處。',
+    howToRead: '不用逐字背誦，當作看一位大智慧者的對談錄，哪一句觸動了你平時的執念，就停下來多回味一會兒。',
+    masters: '聖嚴法師《六祖壇經》講記、星雲大師《六祖壇經講話》、淨慧長老《生活禪鑰》／《壇經》開示、體佛法師《六祖壇經》講經影片、宣化上人淺釋'
+  },
+  diamond_heart: {
+    title: '《金剛經》與《心經》（收於《大正藏》）',
+    traditionKey: 'mahayana',
+    tag: '破執總綱 · 佛道共尊',
+    core: '佛家與道家都極為推崇的智慧經典。《心經》僅 260 字，隨時都能穩心；《金剛經》核心教你「認真做事，但別死抓著得失不放」，專治內耗和鑽牛角尖。',
+    howToRead: '平時心亂時，先安靜抄一遍或慢讀幾遍《心經》；有空再搭配明師講解聽《金剛經》，體會放下包袱的暢快感。',
+    masters: '聖嚴法師《金剛經》《心經》講記、星雲大師《金剛經講話》、印順導師《般若經講記》、體佛法師《金剛經》全套影片、淨慧長老《心經》開示、夢參老和尚講記、元音老人《心經》開示'
+  },
+  yuanjue_sutra: {
+    title: '《大方廣圓覺經》（收於《大正藏》）',
+    traditionKey: 'mahayana',
+    tag: '直指清淨 · 多種靜心路數',
+    core: '以十二位菩薩輪流提問的方式展開，直接回答一般人「為什麼會有煩惱」「怎麼靜坐觀心」等實修問題，把安靜、觀照、禪定講得非常透徹。',
+    howToRead: '全經篇幅適中、問答結構清楚，推薦每天聽明師講一集，跟著經文裡的問答一步步對照自己的念頭。',
+    masters: '聖嚴法師《圓覺經》講記、體佛法師《圓覺經》講經影片、夢參老和尚《圓覺經》講記、南懷瑾先生《圓覺經略說》'
+  },
+  huanyuan_guan: {
+    title: '《修華嚴奧旨妄盡還源觀》（收於《大正藏》）',
+    traditionKey: 'mahayana',
+    tag: '華嚴精華 · 格局宏闊凝練',
+    core: '華嚴宗祖師法藏大師寫的一篇精煉短論，把浩瀚的《華嚴經》濃縮成「回到清淨本心」與日常待人處事的「四德」（隨緣、柔和、謙下等），短小精悍卻氣象非凡。',
+    howToRead: '全文不長但含義很深，建議先聽白話細講，重點把裡面的「柔和質直、隨緣妙用」用在待人接物上。',
+    masters: '淨空法師《修華嚴奧旨妄盡還源觀》細講全集、體佛法師《妄盡還源觀》講經影片'
+  },
+  zuishang_xuemai: {
+    title: '《最上乘論》與《達摩血脈論》（收於《大正藏》）',
+    traditionKey: 'mahayana',
+    tag: '禪宗短論 · 直破向外求佛',
+    core: '《最上乘論》（五祖弘忍）與《達摩血脈論》都是字數少、直切要害的禪宗入門短論，直接點破「向外求神拜佛沒用，守住自己的清淨本心才是真佛」。',
+    howToRead: '特別適合沒耐心看長篇經典的人，搭配現代白話講解讀完，能立刻建立乾淨俐落的學佛正見。',
+    masters: '體佛法師《最上乘論》《達摩血脈論》講經影片、聖嚴法師禪宗祖師著作導讀、繼程法師禪門典籍講記、宣化上人淺釋'
+  },
+  zhengdao_ge: {
+    title: '《永嘉證道歌》（收於《大正藏》）',
+    traditionKey: 'mahayana',
+    tag: '禪修長詩 · 灑脫破執',
+    core: '唐代永嘉大師悟道後一氣呵成寫就的長詩，讀起來朗朗上口、氣勢瀟灑，專治瞻前顧後、死守教條，讀完讓人心裡敞亮痛快。',
+    howToRead: '可以當作優美的古詩輕聲朗讀幾遍，再聽明師逐句講裡面的修心故事，既紓壓又開智慧。',
+    masters: '宣化上人《永嘉大師證道歌》淺釋、聖嚴法師《證道歌》講記、元音老人明心見性開示、南懷瑾先生講記'
+  },
+  mituo_yaojie: {
+    title: '《阿彌陀經要解》（彌陀要解）與《彌陀疏鈔》',
+    traditionKey: 'mahayana',
+    tag: '淨土雙璧 · 極簡安心',
+    core: '分別是蕅益大師與蓮池大師為《阿彌陀經》寫的經典詳解。《要解》精煉直爽、《疏鈔》寬廣圓融，把「怎麼用一句專注佛號安頓浮躁的心」講得清清楚楚。',
+    howToRead: '初學者先從《阿彌陀經》原經與《彌陀要解》的白話講解聽起，不用執著生僻字，重在體會把雜念收回來的安寧感。',
+    masters: '淨界法師《阿彌陀經要解》細講、淨空法師《彌陀要解》《彌陀疏鈔》及《無量壽經》講解、黃念祖居士《大經解》／《淨修捷要報恩談》、大安法師講解'
+  },
+  puxian_xingyuan: {
+    title: '《華嚴經 · 普賢行願品》（收於《大正藏》）',
+    traditionKey: 'mahayana',
+    tag: '宏闊行願 · 廣結善緣',
+    core: '用十大行願教人怎麼把心量打開——禮敬他人、多說讚美、隨喜別人的好、順應大眾需要，是打開格局與廣積福德的重要經典。',
+    howToRead: '平時最容易先做到的一條叫「隨喜功德」：看到別人優秀或順利，打從心裡替人高興，福氣與好人緣會自然變好。',
+    masters: '本煥長老一生實修《普賢行願品》行持開示錄、夢參老和尚《華嚴經》講記、淨空法師《華嚴經》講解、星雲大師人間佛教開示'
+  },
+  dizang_liaofan: {
+    title: '《了凡四訓》與《地藏菩薩本願經》',
+    traditionKey: 'mahayana',
+    tag: '培福穩基 · 命由我作',
+    core: '《了凡四訓》講透「命運不是定死的，行善改過就能轉運」，搭配《地藏經》談的孝順父母與點滴善行，能帶給人很強的踏實感與底氣，最適合築基攢福氣。',
+    howToRead: '建議先讀白話版《了凡四訓》，讀完就能馬上在生活裡做小善事；《地藏經》當作孝道與因果故事慢慢品讀即可。',
+    masters: '夢參老和尚《地藏經》講記、淨空法師《了凡四訓》與《地藏經》講解、宣化上人淺釋、星雲大師因果觀開示'
+  },
+  vimalakirti: {
+    title: '《維摩詰所說經》（收於《大正藏》）',
+    traditionKey: 'mahayana',
+    tag: '紅塵修心 · 在家典範',
+    core: '主角維摩詰是一位既懂經商、又通人情世故的在家居士，教人如何在忙碌職場與家庭瑣事裡保持「心淨則國土淨」，特別貼合現代生活。',
+    howToRead: '先聽白話導讀裡的《佛國品》與《方便品》，感受什麼叫「在世間認真做事，心裡卻不黏著煩惱」。',
+    masters: '聖嚴法師《維摩經》講記、星雲大師《維摩經》白話講義、體佛法師《維摩詰所說經》講解、濟群法師導讀'
+  },
+  surangama: {
+    title: '《楞嚴經》核心選讀（七處徵心 / 耳根圓通）',
+    traditionKey: 'mahayana',
+    tag: '開慧定心 · 降伏急躁',
+    core: '被古人譽為「開慧的楞嚴」，像剝洋蔥一樣層層追問「我們的心到底在哪裡」，專門對治胡思亂想、脾氣急躁和定不住神。',
+    howToRead: '整部經篇幅較長，千萬別一開始就硬背全文，先聽明師講「七處徵心」和「耳根圓通」兩段，跟著練習聽安靜的聲音來靜心。',
+    masters: '淨界法師《楞嚴經要義》／修學應用、宣化上人《大佛頂首楞嚴經淺釋》、圓瑛大師《楞嚴經講義》'
+  },
+  weishi: {
+    title: '《八識規矩頌》與《百法明門論》（收於《大正藏》）',
+    traditionKey: 'mahayana',
+    tag: '心智地圖 · 邏輯透徹',
+    core: '像一份精密的東方心理說明書，把人的感官反應、壞情緒、好心態與潛意識種子分門別類理得清清楚楚，特別對愛講邏輯之人的胃口。',
+    howToRead: '把它們當成認識自己情緒的工具書，搭配現代老師的圖解與白話講解一起看，很容易有「原來我平時是這樣起煩惱的」頓悟。',
+    masters: '慈航法師《八識規矩頌》／《成唯識論》講話、淨界法師《唯識學概要》、印順導師《唯識學探源》、于凌波居士唯識白話講記'
+  },
+
+  // ---------------- 藏傳佛教 ----------------
+  wuran_zhiguan: {
+    title: '《無染覺性直觀自行解脫之道》（蓮花生大士造）',
+    traditionKey: 'vajrayana',
+    tag: '直指心性 · 安住當下清醒',
+    core: '藏傳寧瑪派一篇極為清澈的短篇法要，不繞繁瑣概念，直接教你「不追已經過去的念頭、不迎還沒來的擔憂，安住在當下清清楚楚的覺知裡」，情緒自然就會散開。',
+    howToRead: '篇幅不長，建議配合溫和的漢藏互參講解來聽，平時心亂時翻出來讀幾行，感受放下評判、回到當下的輕快。',
+    masters: '諾那華藏精舍白話導讀、創古仁波切大圓滿／大手印開示；漢藏互參推薦元音老人《恆河大手印》講記'
+  },
+  shantideva: {
+    title: '《入菩薩行論》（寂天菩薩造）',
+    traditionKey: 'vajrayana',
+    tag: '藏傳瑰寶 · 專治急躁瞋恨',
+    core: '藏傳四大教派共同推崇的修心長詩，文筆優美又非常懂人性。裡面的《安忍品》堪稱最溫柔也最犀利的「消氣指南」，把人為什麼愛發火拆解得讓人心服口服。',
+    howToRead: '最推薦直接從第六品《安忍品》讀起，家裡或職場遇到讓人火冒三丈的事，翻開讀幾句往往就能把火氣降下來。',
+    masters: '索達吉堪布《入行論廣解》（通俗易懂、網路好找全集）、益西彭措堪布講解、如性法師《入菩薩行論》講記'
+  },
+  lamrim: {
+    title: '《菩提道次第廣論 / 略論》（宗喀巴大師造）',
+    traditionKey: 'vajrayana',
+    tag: '系統地圖 · 一步步穩妥入門',
+    core: '把浩瀚佛法整理成從入門到深入的清晰路線圖，從珍惜人生、管好日常言行講起，一步一腳印，最適合怕學亂、喜歡有章法的人。',
+    howToRead: '不用一口氣讀完，先聽前半部關於「怎麼過好當下每一天、怎麼看待順逆境」的音檔講解，聽起來就像聊天一樣親切。',
+    masters: '日常老和尚《菩提道次第廣論》音檔（台灣廣受推崇的白話入門）、益西彭措堪布講記、智敏上師開示'
+  },
+  lojong: {
+    title: '《修心七要》與《遠離四種執著》',
+    traditionKey: 'vajrayana',
+    tag: '逆境轉念 · 日常實用口訣',
+    core: '藏傳很接地氣的日常修心口訣（例如「吃虧自己擔、好處讓給人」「把不順當成練心的好機會」），句句短小有力，專治心裡的糾結、委屈與人際摩擦。',
+    howToRead: '把裡面的短句存進手機備忘錄或寫成案頭小卡，每天看一條，遇到堵心的事拿來照照自己，轉念效果非常快。',
+    masters: '索達吉堪布《修心七要》講解、宗薩欽哲仁波切修心開示、詠給·明就仁波切《開心禪》系列'
+  },
+  kunzang: {
+    title: '《普賢上師言教》（華智仁波切著）',
+    traditionKey: 'vajrayana',
+    tag: '生動故事 · 潤物細無聲',
+    core: '全書穿插大量鮮活有趣的古代故事與生活比喻，讀起來一點也不枯燥，不知不覺就能幫人看淡比較心與焦慮感，把發心擺正。',
+    howToRead: '當作睡前故事書慢慢翻，每次讀三五頁，體會書裡提醒我們珍惜當下與廣行善事的溫暖心意。',
+    masters: '索達吉堪布《大圓滿前行廣釋》、益西彭措堪布《普賢上師言教講記》'
+  },
+  thirtyseven: {
+    title: '《佛子行三十七頌》（無著賢菩薩造）',
+    traditionKey: 'vajrayana',
+    tag: '37首短偈 · 零門檻修心',
+    core: '整篇只有三十七首四句小詩，把平時怎麼待人接物、怎麼面對誇獎與批評、怎麼管住壞脾氣全寫進去了，溫潤動人、幾乎沒有閱讀門檻。',
+    howToRead: '每天早起讀 2–3 首，不用背，只挑一首今天試著在生活裡做一做，特別適合累積福氣、涵養善根。',
+    masters: '索達吉堪布《佛子行三十七頌》講記、益西彭措堪布講解、法鼓山／中台相關白話導讀'
+  },
+
+  // ---------------- 南傳上座部 ----------------
+  satipatthana: {
+    title: '《大念處經》與《入出息念經》（白話導讀）',
+    traditionKey: 'theravada',
+    tag: '正念源頭 · 專治心神散亂',
+    core: '南傳內觀與如今風行全球的「正念減壓」都源自這兩部經。它們教人從最簡單的呼吸與身體感受練起，慢慢看清念頭來去，是讓大腦停下內耗的實作寶典。',
+    howToRead: '別一開始就硬啃古文譯本，建議先聽現代南傳禪師的白話講解，每天邊聽邊實練 5–10 分鐘觀呼吸。',
+    masters: '瑪欣德尊者《大念處經講記》、帕奧禪師《證悟涅槃的唯一之道》、隆波帕默尊者《四念處》白話影片、葛印卡老師《生活的藝術》'
+  },
+  dhammapada: {
+    title: '《法句經》（Dhammapada）',
+    traditionKey: 'theravada',
+    tag: '樸實短句 · 老少咸宜入門',
+    core: '收錄佛陀最平實直白的人生短句（如「諸惡莫作，眾善奉行，自淨其意」），沒有艱澀詞彙，像一本隨時可以翻開的清醒日曆。',
+    howToRead: '早起或喝茶時隨手翻讀 3–5 句，覺得哪句說進了心坎裡，就在心裡默念兩遍，帶著它過好今天。',
+    masters: '印順導師《佛法概論》互參、瑪欣德尊者／性空法師《法句經》導讀、了參法師白話譯注與《法句經故事集》'
+  },
+  metta: {
+    title: '《慈經》（Metta Sutta）與《阿含經》選讀',
+    traditionKey: 'theravada',
+    tag: '溫和慈心 · 化開緊繃焦慮',
+    core: '《慈經》篇幅極短，核心就是教人用溫暖、不敵對的心態看待自己與萬物，對平時容易緊繃、愛苛責自己或容易跟人較勁的人特別有安撫力。',
+    howToRead: '睡前輕聲讀一遍白話譯文，鬆開緊鎖的眉頭與肩膀，帶著善意安靜入睡。',
+    masters: '瑪欣德尊者《慈心禪》開示、菩提比丘《佛陀的啟示》／《中部》導讀、溫宗堃老師早期佛法課程、印順導師《雜阿含經論會編》導讀'
+  },
+  ajahn_chah: {
+    title: '《靜止的流水》（阿姜查森林禪開示錄）',
+    traditionKey: 'theravada',
+    tag: '生活譬喻 · 毫無距離感',
+    core: '泰國森林禪師阿姜查的日常談話錄，全用杯子、樹葉、流水這些身邊平常物件講透「放下執著」的智慧，讀起來如沐春風、完全沒有說教味。',
+    howToRead: '放在床頭或手機裡，心情煩躁時隨手翻開一篇短文讀完，常常讀著讀著心裡就鬆下來了。',
+    masters: '阿姜查尊者開示錄（《靜止的流水》《森林裡的一棵樹》）、隆波帕默尊者《禪修入門》影片、德寶法師《觀呼吸》'
+  }
+};
+
+/* ============================================================================
+ * 四、介面初始化、長輩大字切換、空態表單控制與縣市模糊搜尋
+ * ============================================================================ */
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.remove('opacity-0');
+  el.classList.add('opacity-100');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => {
+    el.classList.remove('opacity-100');
+    el.classList.add('opacity-0');
+  }, 2600);
+}
+
+function showFormError(msg) {
+  const box = document.getElementById('formErrorMsg');
+  if (!msg) {
+    box.classList.add('hidden');
+    box.textContent = '';
+    return;
+  }
+  box.textContent = '⚠️ ' + msg;
+  box.classList.remove('hidden');
+  showToast(msg);
+}
+
+function toggleIntroGuide() {
+  const body = document.getElementById('introGuideBody');
+  const icon = document.getElementById('introArrowIcon');
+  const label = document.getElementById('introToggleLabel');
+  const hidden = body.classList.toggle('hidden');
+  icon.classList.toggle('rotate-180', !hidden);
+  label.textContent = hidden ? '展開' : '收合';
+}
+
+function toggleDimLegend() {
+  const box = document.getElementById('dimLegendBox');
+  const arrow = document.getElementById('dimLegendArrow');
+  const txt = document.getElementById('dimLegendBtnText');
+  const hidden = box.classList.toggle('hidden');
+  arrow.classList.toggle('rotate-180', !hidden);
+  txt.textContent = hidden ? '展開查看全部五個面向的意思' : '收合五個面向的意思';
+}
+
+function toggleElderFont() {
+  const isElder = document.documentElement.classList.toggle('elder-mode');
+  document.getElementById('fontToggleLabel').textContent = isElder ? '標準字' : '長輩大字';
+  try { localStorage.setItem('vm_buddhist_elder_tw', isElder ? '1' : '0'); } catch (e) {}
+  showToast(isElder ? '已切換為長輩大字模式，閱讀更輕鬆' : '已恢復標準字級');
+}
+
+function toggleTheme() {
+  const isDark = document.documentElement.classList.toggle('dark');
+  document.getElementById('themeIcon').textContent = isDark ? '☀' : '☾';
+  try { localStorage.setItem('vm_buddhist_theme_tw', isDark ? 'dark' : 'light'); } catch (e) {}
+  if (APP_STATE.lastResult) {
+    renderRadarChart(APP_STATE.lastResult.guide.radar);
+  }
+}
+
+function initUI() {
+  try {
+    if (localStorage.getItem('vm_buddhist_theme_tw') === 'dark') {
+      document.documentElement.classList.add('dark');
+      document.getElementById('themeIcon').textContent = '☀';
+    }
+    if (localStorage.getItem('vm_buddhist_elder_tw') === '1') {
+      document.documentElement.classList.add('elder-mode');
+      document.getElementById('fontToggleLabel').textContent = '標準字';
+    }
+  } catch (e) {}
+
+  setTimeout(() => {
+    if (typeof Solar === 'undefined' || typeof Lunar === 'undefined') {
+      document.getElementById('libErrorBanner').classList.remove('hidden');
+    }
+  }, 1500);
+
+  const ySel = document.getElementById('inputYear');
+  ySel.innerHTML = '<option value="">請選擇年份</option>';
+  for (let y = 2030; y >= 1920; y--) {
+    const opt = document.createElement('option');
+    opt.value = String(y);
+    const roc = y - 1911;
+    opt.textContent = roc > 0 ? `${y}年（民國${roc}年）` : `${y}年`;
+    ySel.appendChild(opt);
+  }
+
+  const mSel = document.getElementById('inputMonth');
+  mSel.innerHTML = '<option value="">請選擇月份</option>';
+  for (let m = 1; m <= 12; m++) {
+    const opt = document.createElement('option');
+    opt.value = String(m);
+    opt.textContent = m + '月';
+    mSel.appendChild(opt);
+  }
+
+  populateDayOptions('');
+
+  const hSel = document.getElementById('inputHour');
+  hSel.innerHTML = '<option value="">請選擇時</option>';
+  for (let h = 0; h <= 23; h++) {
+    const opt = document.createElement('option');
+    opt.value = String(h);
+    opt.textContent = String(h).padStart(2, '0') + '時';
+    hSel.appendChild(opt);
+  }
+
+  const minSel = document.getElementById('inputMinute');
+  minSel.innerHTML = '<option value="">請選擇分</option>';
+  for (let mi = 0; mi <= 59; mi++) {
+    const opt = document.createElement('option');
+    opt.value = String(mi);
+    opt.textContent = String(mi).padStart(2, '0') + '分';
+    minSel.appendChild(opt);
+  }
+
+  document.addEventListener('click', (e) => {
+    const wrap = document.getElementById('cityPickerWrap');
+    const dd = document.getElementById('cityDropdown');
+    if (wrap && dd && !wrap.contains(e.target)) dd.classList.add('hidden');
+  });
+
+  setCalendarType('solar');
+  setGender(null);
+  document.getElementById('exportContainer').classList.add('hidden');
+  document.getElementById('topActionBar').classList.add('hidden');
+}
+
+function populateDayOptions(preserveVal) {
+  const yVal = document.getElementById('inputYear').value;
+  const mVal = document.getElementById('inputMonth').value;
+  const dSel = document.getElementById('inputDay');
+
+  let maxDays = 31;
+  if (APP_STATE.calendarType === 'solar') {
+    if (yVal && mVal) maxDays = new Date(parseInt(yVal, 10), parseInt(mVal, 10), 0).getDate();
+  } else {
+    maxDays = 30;
+  }
+
+  dSel.innerHTML = '<option value="">請選擇日期</option>';
+  for (let d = 1; d <= maxDays; d++) {
+    const opt = document.createElement('option');
+    opt.value = String(d);
+    opt.textContent = d + '日';
+    dSel.appendChild(opt);
+  }
+  if (preserveVal && parseInt(preserveVal, 10) <= maxDays) {
+    dSel.value = preserveVal;
+  }
+}
+
+function setCalendarType(type) {
+  APP_STATE.calendarType = type;
+  const tabSolar = document.getElementById('tabSolar');
+  const tabLunar = document.getElementById('tabLunar');
+  const activeCls = 'bg-zen-600 text-white border-zen-600 shadow-sm';
+  const inactiveCls = 'bg-ivory/75 dark:bg-stone-800/60 text-stone-700 dark:text-stone-300 border-warmborder dark:border-warmborder-dark hover:border-zen-500';
+
+  tabSolar.className = 'py-3 rounded-xl text-sm sm:text-base font-medium transition-all border ' + (type === 'solar' ? activeCls : inactiveCls);
+  tabLunar.className = 'py-3 rounded-xl text-sm sm:text-base font-medium transition-all border ' + (type === 'lunar' ? activeCls : inactiveCls);
+
+  document.getElementById('leapMonthRow').classList.toggle('hidden', type !== 'lunar');
+  populateDayOptions(document.getElementById('inputDay').value);
+  onDateInputChange();
+}
+
+function setGender(g) {
+  APP_STATE.gender = g;
+  const btnM = document.getElementById('btnMale');
+  const btnF = document.getElementById('btnFemale');
+  const activeCls = 'bg-zen-600 text-white border-zen-600 shadow-sm';
+  const inactiveCls = 'bg-ivory/75 dark:bg-stone-800/60 text-stone-700 dark:text-stone-300 border-warmborder dark:border-warmborder-dark hover:border-zen-500';
+
+  btnM.className = 'py-2.5 rounded-xl text-sm sm:text-base font-medium transition-all border ' + (g === 'male' ? activeCls : inactiveCls);
+  btnF.className = 'py-2.5 rounded-xl text-sm sm:text-base font-medium transition-all border ' + (g === 'female' ? activeCls : inactiveCls);
+  if (g) showFormError('');
+}
+
+function renderCityDropdown(queryStr) {
+  const dd = document.getElementById('cityDropdown');
+  const qRaw = (queryStr || '').trim().replace(/臺/g, '台').toLowerCase();
+  const q = qRaw.replace(/[\s·省市縣區]/g, '');
+
+  let list = [];
+  let heading = '';
+  if (!qRaw) {
+    list = FEATURED_CITIES;
+    heading = `台灣全縣市與港澳快捷選項（亦支援搜尋大陸主要城市，共 ${ALL_CITIES.length} 地）`;
+  } else {
+    list = ALL_CITIES.filter(c =>
+      c.searchKey.includes(qRaw) || (q && c.searchKey.includes(q)) || c.display.replace(/臺/g, '台').toLowerCase().includes(qRaw)
+    ).slice(0, 40);
+    heading = list.length > 0 ? `符合結果（${list.length}）` : '找不到該地名，可點擊下方手動輸入經度';
+  }
+
+  const itemsHtml = list.map(c => {
+    const diff = ((c.lng - 120) * 4).toFixed(1);
+    return `
+      <button type="button" onmousedown="event.preventDefault(); selectCity('${c.id}')"
+        class="w-full px-3.5 py-2.5 text-left hover:bg-zen-50 dark:hover:bg-zen-900/40 flex items-center justify-between gap-2 text-sm transition">
+        <span class="font-medium text-stone-800 dark:text-stone-100">${c.display}</span>
+        <span class="text-xs text-stone-400 dark:text-stone-500 shrink-0">${c.lng.toFixed(2)}°E (${diff >= 0 ? '+' : ''}${diff}分)</span>
+      </button>
+    `;
+  }).join('');
+
+  dd.innerHTML = `
+    <div class="px-3.5 py-2 text-xs text-stone-500 dark:text-stone-400 bg-ivory/80 dark:bg-stone-800/80 sticky top-0">${heading}</div>
+    ${itemsHtml}
+    <button type="button" onmousedown="event.preventDefault(); selectCustomLng()"
+      class="w-full px-3.5 py-2.5 text-left bg-sandal-50/75 dark:bg-sandal-700/20 hover:bg-sandal-100 dark:hover:bg-sandal-700/35 text-xs sm:text-sm font-medium text-sandal-700 dark:text-sandal-200 flex items-center justify-between">
+      <span>自訂經度（手動輸入東經 73°E – 135°E）</span>
+      <span>→</span>
+    </button>
+  `;
+  dd.classList.remove('hidden');
+}
+
+function openCityDropdown() {
+  const input = document.getElementById('inputCitySearch');
+  const curId = document.getElementById('inputCity').value;
+  renderCityDropdown(curId && CITY_MAP[curId] && input.value === CITY_MAP[curId].display ? '' : input.value);
+}
+
+function onCitySearchInput() {
+  const val = document.getElementById('inputCitySearch').value;
+  document.getElementById('inputCity').value = '';
+  document.getElementById('clearCityBtn').classList.toggle('hidden', !val);
+  document.getElementById('customLngWrap').classList.add('hidden');
+  document.getElementById('selectedLngInfoWrap').classList.remove('hidden');
+  document.getElementById('selectedLngInfo').textContent = '請從下拉清單點選縣市，或選擇手動輸入經度';
+  renderCityDropdown(val);
+}
+
+function selectCity(cityId) {
+  const c = CITY_MAP[cityId];
+  if (!c) return;
+  document.getElementById('inputCity').value = c.id;
+  document.getElementById('inputCitySearch').value = c.display;
+  document.getElementById('clearCityBtn').classList.remove('hidden');
+  document.getElementById('cityDropdown').classList.add('hidden');
+  document.getElementById('customLngWrap').classList.add('hidden');
+  document.getElementById('selectedLngInfoWrap').classList.remove('hidden');
+  const lngDiff = ((c.lng - 120) * 4).toFixed(1);
+  document.getElementById('selectedLngInfo').innerHTML =
+    `<span class="text-stone-800 dark:text-stone-100 font-medium">${c.display}</span> · ${c.lng.toFixed(2)}°E（經度差 ${lngDiff >= 0 ? '+' : ''}${lngDiff}分）`;
+  onDateInputChange();
+}
+
+function selectCustomLng() {
+  document.getElementById('inputCity').value = '__custom__';
+  document.getElementById('inputCitySearch').value = '自訂東經度（手動輸入）';
+  document.getElementById('clearCityBtn').classList.remove('hidden');
+  document.getElementById('cityDropdown').classList.add('hidden');
+  document.getElementById('customLngWrap').classList.remove('hidden');
+  document.getElementById('selectedLngInfoWrap').classList.add('hidden');
+  document.getElementById('inputLongitude').focus();
+  onDateInputChange();
+}
+
+function clearCitySelection() {
+  document.getElementById('inputCity').value = '';
+  document.getElementById('inputCitySearch').value = '';
+  document.getElementById('clearCityBtn').classList.add('hidden');
+  document.getElementById('customLngWrap').classList.add('hidden');
+  document.getElementById('selectedLngInfoWrap').classList.remove('hidden');
+  document.getElementById('selectedLngInfo').textContent = '選好出生地後自動換算真太陽時';
+  document.getElementById('inputCitySearch').focus();
+  renderCityDropdown('');
+  onDateInputChange();
+}
+
+function checkHistoricalDST(y, m, d, h, mi) {
+  const cityId = document.getElementById('inputCity').value;
+  const cityObj = cityId && CITY_MAP[cityId] ? CITY_MAP[cityId] : null;
+  const ranges = (cityObj && cityObj.isCN) ? CN_DST_RANGES : TW_DST_RANGES;
+  const ts = Date.UTC(y, m - 1, d, h, mi, 0);
+  for (const r of ranges) {
+    if (r.year === y) {
+      const sTs = Date.UTC(r.start[0], r.start[1] - 1, r.start[2], r.start[3], r.start[4], 0);
+      const eTs = Date.UTC(r.end[0], r.end[1] - 1, r.end[2], r.end[3], r.end[4], 0);
+      if (ts >= sTs && ts < eTs) return r;
+    }
+  }
+  return null;
+}
+
+function onDateInputChange() {
+  showFormError('');
+  const yVal = document.getElementById('inputYear').value;
+  const mVal = document.getElementById('inputMonth').value;
+  populateDayOptions(document.getElementById('inputDay').value);
+  const dVal = document.getElementById('inputDay').value;
+  const hVal = document.getElementById('inputHour').value;
+  const miVal = document.getElementById('inputMinute').value;
+
+  if (APP_STATE.calendarType === 'lunar') {
+    const hint = document.getElementById('leapHintText');
+    const leapCb = document.getElementById('inputIsLeap');
+    if (yVal && typeof LunarYear !== 'undefined') {
+      try {
+        const leapM = LunarYear.fromYear(parseInt(yVal, 10)).getLeapMonth();
+        if (leapM > 0) {
+          hint.textContent = `${yVal}年有閏${leapM}月`;
+          if (mVal && parseInt(mVal, 10) !== leapM) leapCb.checked = false;
+        } else {
+          hint.textContent = `${yVal}年無閏月`;
+          leapCb.checked = false;
+        }
+      } catch (e) {}
+    } else {
+      hint.textContent = '請先選擇農曆年份';
+    }
+  }
+
+  const dstBox = document.getElementById('dstNoticeBox');
+  if (!yVal || !mVal || !dVal) {
+    dstBox.classList.add('hidden');
+    return;
+  }
+
+  let checkY = parseInt(yVal, 10), checkM = parseInt(mVal, 10), checkD = parseInt(dVal, 10);
+  const checkH = hVal !== '' ? parseInt(hVal, 10) : 12;
+  const checkMi = miVal !== '' ? parseInt(miVal, 10) : 0;
+
+  if (APP_STATE.calendarType === 'lunar' && typeof Lunar !== 'undefined') {
+    try {
+      const isLeap = document.getElementById('inputIsLeap').checked;
+      const leapM = LunarYear.fromYear(checkY).getLeapMonth();
+      const lm = (isLeap && leapM === checkM) ? -checkM : checkM;
+      const sol = Lunar.fromYmd(checkY, lm, checkD).getSolar();
+      checkY = sol.getYear(); checkM = sol.getMonth(); checkD = sol.getDay();
+    } catch (e) {
+      dstBox.classList.add('hidden');
+      return;
+    }
+  }
+
+  const dstHit = checkHistoricalDST(checkY, checkM, checkD, checkH, checkMi);
+  if (dstHit) {
+    dstBox.classList.remove('hidden');
+    document.getElementById('dstNoticeText').textContent =
+      `偵測到所選日期落在 ${dstHit.label} 日光節約時間（夏令時間）期間，當時時鐘曾撥快 1 小時。`;
+  } else {
+    dstBox.classList.add('hidden');
+  }
+}
+
+/* ============================================================================
+ * 五、高精度天文曆法、真太陽時與四柱因緣提取引擎（UTC+8 基準東經 120°）
+ * ============================================================================ */
+
+function makeStdUtcMs(y, m, d, h, mi, s = 0) {
+  return Date.UTC(y, m - 1, d, h, mi, s);
+}
+
+function msToParts(ms) {
+  const dt = new Date(ms);
+  return {
+    y: dt.getUTCFullYear(),
+    m: dt.getUTCMonth() + 1,
+    d: dt.getUTCDate(),
+    h: dt.getUTCHours(),
+    mi: dt.getUTCMinutes(),
+    s: dt.getUTCSeconds()
+  };
+}
+
+function fmtParts(p, withSec = false) {
+  const base = `${p.y}年${String(p.m).padStart(2, '0')}月${String(p.d).padStart(2, '0')}日 ${String(p.h).padStart(2, '0')}:${String(p.mi).padStart(2, '0')}`;
+  return withSec ? `${base}:${String(p.s).padStart(2, '0')}` : base;
+}
+
+function getDayOfYear(y, m, d) {
+  return Math.floor((Date.UTC(y, m - 1, d) - Date.UTC(y, 0, 1)) / 86400000) + 1;
+}
+
+function calcTrueSolarTime(stdParts, longitude) {
+  const N = getDayOfYear(stdParts.y, stdParts.m, stdParts.d);
+  const B = (2 * Math.PI * (N - 81)) / 365;
+  const eotMin = 9.87 * Math.sin(2 * B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B);
+  const lngOffsetMin = (longitude - 120) * 4;
+  const totalOffsetMin = lngOffsetMin + eotMin;
+  const stdMs = makeStdUtcMs(stdParts.y, stdParts.m, stdParts.d, stdParts.h, stdParts.mi, stdParts.s);
+  const tstMs = stdMs + Math.round(totalOffsetMin * 60000);
+  return { tstParts: msToParts(tstMs), tstMs, lngOffsetMin, eotMin, totalOffsetMin };
+}
+
+function getExactJieListAround(year) {
+  const map = new Map();
+  for (let yy = year - 1; yy <= year + 1; yy++) {
+    const sampleLunar = Solar.fromYmd(yy, 6, 15).getLunar();
+    const table = sampleLunar.getJieQiTable();
+    for (const key in table) {
+      const normName = JIE_KEY_NORM[key];
+      if (!normName) continue;
+      const sol = table[key];
+      const ms = makeStdUtcMs(sol.getYear(), sol.getMonth(), sol.getDay(), sol.getHour(), sol.getMinute(), sol.getSecond());
+      const uid = `${sol.getYear()}-${normName}`;
+      if (!map.has(uid)) {
+        map.set(uid, {
+          name: normName,
+          year: sol.getYear(),
+          ms,
+          parts: { y: sol.getYear(), m: sol.getMonth(), d: sol.getDay(), h: sol.getHour(), mi: sol.getMinute(), s: sol.getSecond() },
+          monthZhiIdx: JIE_TO_MONTH_ZHI[normName]
+        });
+      }
+    }
+  }
+  return Array.from(map.values()).sort((a, b) => a.ms - b.ms);
+}
+
+function getDayGanZhiIndex(y, m, d) {
+  const a = Math.floor((14 - m) / 12);
+  const yy = y + 4800 - a;
+  const mm = m + 12 * a - 3;
+  const jdn = d + Math.floor((153 * mm + 2) / 5) + 365 * yy + Math.floor(yy / 4) - Math.floor(yy / 100) + Math.floor(yy / 400) - 32045;
+  const idx60 = ((jdn + 49) % 60 + 60) % 60;
+  return { ganIdx: idx60 % 10, zhiIdx: idx60 % 12, idx60 };
+}
+
+function getJiaZiIdx(ganIdx, zhiIdx) {
+  for (let i = 0; i < 60; i++) {
+    if (i % 10 === ganIdx && i % 12 === zhiIdx) return i;
+  }
+  return 0;
+}
+
+function getNaYin(ganIdx, zhiIdx) {
+  return NAYIN_30[Math.floor(getJiaZiIdx(ganIdx, zhiIdx) / 2)];
+}
+
+function getTenGod(dmGanIdx, targetGanIdx) {
+  const dmWx = WX_IDX[STEM_WX[dmGanIdx]];
+  const tgWx = WX_IDX[STEM_WX[targetGanIdx]];
+  const samePol = (dmGanIdx % 2) === (targetGanIdx % 2);
+  const diff = (tgWx - dmWx + 5) % 5;
+  if (diff === 0) return samePol ? '比肩' : '劫財';
+  if (diff === 1) return samePol ? '食神' : '傷官';
+  if (diff === 2) return samePol ? '偏財' : '正財';
+  if (diff === 3) return samePol ? '七殺' : '正官';
+  return samePol ? '偏印' : '正印';
+}
+
+function getChangSheng(dmGanIdx, zhiIdx) {
+  const start = CHANGSHENG_START[dmGanIdx];
+  const isYang = dmGanIdx % 2 === 0;
+  const offset = isYang ? (zhiIdx - start + 12) % 12 : (start - zhiIdx + 12) % 12;
+  return CHANGSHENG_NAMES[offset];
+}
+
+function getXunKong(ganIdx, zhiIdx) {
+  const startZhi = (zhiIdx - ganIdx + 12) % 12;
+  return [(startZhi + 10) % 12, (startZhi + 11) % 12];
+}
+
+const isChong = (a, b) => Math.abs(a - b) === 6;
+const isChuanHai = (a, b) => [[0,7],[1,6],[2,5],[3,4],[8,11],[9,10]].some(p => (p[0]===a&&p[1]===b)||(p[0]===b&&p[1]===a));
+const isXing = (a, b) => {
+  if ((a===0&&b===3)||(a===3&&b===0)) return true;
+  if (a===b && [4,6,9,11].includes(a)) return true;
+  const s1 = [2,5,8], s2 = [1,7,10];
+  if (s1.includes(a)&&s1.includes(b)&&a!==b) return true;
+  if (s2.includes(a)&&s2.includes(b)&&a!==b) return true;
+  return false;
+};
+const isStemChong = (a, b) => [[0,6],[1,7],[2,8],[3,9]].some(p => (p[0]===a&&p[1]===b)||(p[0]===b&&p[1]===a));
+
+function detectTriads(zhiArr) {
+  const set = new Set(zhiArr);
+  const res = [];
+  if (set.has(2) && set.has(6) && set.has(10)) res.push({ name: '寅午戌三合火局', wx: '火' });
+  if (set.has(8) && set.has(0) && set.has(4)) res.push({ name: '申子辰三合水局', wx: '水' });
+  if (set.has(5) && set.has(9) && set.has(1)) res.push({ name: '巳酉丑三合金局', wx: '金' });
+  if (set.has(11) && set.has(3) && set.has(7)) res.push({ name: '亥卯未三合木局', wx: '木' });
+  return res;
+}
+
+function computeBaZiBase(stdParts, tstParts, ziRule, gender) {
+  const stdMs = makeStdUtcMs(stdParts.y, stdParts.m, stdParts.d, stdParts.h, stdParts.mi, stdParts.s);
+
+  const jieList = getExactJieListAround(stdParts.y);
+  let prevJie = null, nextJie = null;
+  for (let i = 0; i < jieList.length; i++) {
+    if (jieList[i].ms <= stdMs) prevJie = jieList[i];
+    else { nextJie = jieList[i]; break; }
+  }
+
+  let jieQiWarning = null;
+  if (prevJie && (stdMs - prevJie.ms) <= 30 * 60 * 1000) {
+    const mins = Math.round((stdMs - prevJie.ms) / 60000);
+    jieQiWarning = `出生時刻剛過「${prevJie.name}」交節僅 ${mins} 分鐘（精確交節：${fmtParts(prevJie.parts, true)}），已嚴格按天文定氣法切入新月柱。`;
+  } else if (nextJie && (nextJie.ms - stdMs) <= 30 * 60 * 1000) {
+    const mins = Math.round((nextJie.ms - stdMs) / 60000);
+    jieQiWarning = `出生時刻距離「${nextJie.name}」交節僅差 ${mins} 分鐘（精確交節：${fmtParts(nextJie.parts, true)}），已嚴格按天文定氣法保留在上一月柱。`;
+  }
+
+  const liChunThisYear = jieList.find(j => j.name === '立春' && j.year === stdParts.y);
+  const baziYear = (liChunThisYear && stdMs < liChunThisYear.ms) ? (stdParts.y - 1) : stdParts.y;
+  const yearGanIdx = ((baziYear - 4) % 10 + 10) % 10;
+  const yearZhiIdx = ((baziYear - 4) % 12 + 12) % 12;
+
+  const monthZhiIdx = prevJie.monthZhiIdx;
+  const yinGanStart = ((yearGanIdx % 5) * 2 + 2) % 10;
+  const monthGanIdx = (yinGanStart + (monthZhiIdx - 2 + 12) % 12) % 10;
+
+  let dayBase = { ...tstParts };
+  if (tstParts.h === 23 && ziRule === 'next') {
+    const nd = msToParts(makeStdUtcMs(tstParts.y, tstParts.m, tstParts.d, 12, 0, 0) + 86400000);
+    dayBase.y = nd.y; dayBase.m = nd.m; dayBase.d = nd.d;
+  }
+  const dayGZ = getDayGanZhiIndex(dayBase.y, dayBase.m, dayBase.d);
+  const dayGanIdx = dayGZ.ganIdx;
+  const dayZhiIdx = dayGZ.zhiIdx;
+
+  const hourZhiIdx = Math.floor((tstParts.h + 1) / 2) % 12;
+  const hourGanIdx = ((dayGanIdx % 5) * 2 + hourZhiIdx) % 10;
+  const xunKong = getXunKong(dayGanIdx, dayZhiIdx);
+
+  const taiYuanGan = (monthGanIdx + 1) % 10;
+  const taiYuanZhi = (monthZhiIdx + 3) % 12;
+  const taiYuanStr = `${STEMS[taiYuanGan]}${BRANCHES[taiYuanZhi]}（${getNaYin(taiYuanGan, taiYuanZhi)}）`;
+
+  const rawPillars = [
+    { label: '年柱', ganIdx: yearGanIdx, zhiIdx: yearZhiIdx },
+    { label: '月柱', ganIdx: monthGanIdx, zhiIdx: monthZhiIdx },
+    { label: '日柱', ganIdx: dayGanIdx, zhiIdx: dayZhiIdx, isDay: true },
+    { label: '時柱', ganIdx: hourGanIdx, zhiIdx: hourZhiIdx }
+  ];
+
+  const triadKey = (z) => [2,6,10].includes(z) ? '火' : ([8,0,4].includes(z) ? '水' : ([5,9,1].includes(z) ? '金' : '木'));
+  const taiJiMap = { 0:[0,6], 1:[0,6], 2:[3,9], 3:[3,9], 4:[4,10,1,7], 5:[4,10,1,7], 6:[2,11], 7:[2,11], 8:[5,8], 9:[5,8] };
+  const huagaiMap = { '火': 10, '水': 4, '金': 1, '木': 7 };
+  const tianYiMap = { 0:[1,7], 4:[1,7], 6:[1,7], 1:[0,8], 5:[0,8], 2:[11,9], 3:[11,9], 7:[6,2], 8:[3,5], 9:[3,5] };
+  const wenChangMap = [5, 6, 8, 9, 8, 9, 11, 0, 2, 3];
+  const yangRenMap = { 0:3, 2:6, 4:6, 6:9, 8:0 };
+  const yimaMap = { '火': 8, '水': 2, '金': 11, '木': 5 };
+  const tianDeRule = {
+    2:{t:'g',v:3}, 3:{t:'z',v:8}, 4:{t:'g',v:8}, 5:{t:'g',v:7}, 6:{t:'z',v:11}, 7:{t:'g',v:0},
+    8:{t:'g',v:9}, 9:{t:'z',v:2}, 10:{t:'g',v:2}, 11:{t:'g',v:1}, 0:{t:'z',v:5}, 1:{t:'g',v:6}
+  };
+  const yueDeStem = { '火': 2, '水': 8, '木': 0, '金': 6 }[triadKey(monthZhiIdx)];
+  const guChenZhi = [11,0,1].includes(yearZhiIdx) ? 2 : ([2,3,4].includes(yearZhiIdx) ? 5 : ([5,6,7].includes(yearZhiIdx) ? 8 : 11));
+  const guaSuZhi  = [11,0,1].includes(yearZhiIdx) ? 10 : ([2,3,4].includes(yearZhiIdx) ? 1 : ([5,6,7].includes(yearZhiIdx) ? 4 : 7));
+
+  const seasonTongzi = ([2,3,4].includes(monthZhiIdx) || [8,9,10].includes(monthZhiIdx)) ? [2, 0] : [3, 7, 4];
+  const yearNaYinWx = getNaYin(yearGanIdx, yearZhiIdx).slice(-1);
+  const nayinTongziMap = { '金': [6, 3], '木': [6, 3], '水': [9, 10], '火': [9, 10], '土': [4, 5] };
+  const nayinTongzi = nayinTongziMap[yearNaYinWx] || [];
+
+  const dharmaStarsMap = new Map();
+  const pillars = rawPillars.map((p, idx) => {
+    const zhiChar = BRANCHES[p.zhiIdx];
+    const hidden = HIDDEN_STEMS[zhiChar].map(st => {
+      const sIdx = STEMS.indexOf(st);
+      return { stem: st, wx: STEM_WX[sIdx], tenGod: getTenGod(dayGanIdx, sIdx) };
+    });
+    const tags = [];
+    const pushTag = (name) => {
+      if (!tags.includes(name)) tags.push(name);
+      if (!dharmaStarsMap.has(name)) dharmaStarsMap.set(name, new Set());
+      dharmaStarsMap.get(name).add(`${p.label}·${zhiChar}`);
+    };
+
+    if ((idx === 2 || idx === 3) && (seasonTongzi.includes(p.zhiIdx) || nayinTongzi.includes(p.zhiIdx))) pushTag('童子');
+    if (taiJiMap[dayGanIdx].includes(p.zhiIdx) || taiJiMap[yearGanIdx].includes(p.zhiIdx)) pushTag('太極貴人');
+    if (huagaiMap[triadKey(yearZhiIdx)] === p.zhiIdx || huagaiMap[triadKey(dayZhiIdx)] === p.zhiIdx) pushTag('華蓋');
+    if (tianYiMap[dayGanIdx].includes(p.zhiIdx) || tianYiMap[yearGanIdx].includes(p.zhiIdx)) pushTag('天乙貴人');
+    if (wenChangMap[dayGanIdx] === p.zhiIdx || wenChangMap[yearGanIdx] === p.zhiIdx) pushTag('文昌');
+    const td = tianDeRule[monthZhiIdx];
+    if (td && ((td.t === 'g' && p.ganIdx === td.v) || (td.t === 'z' && p.zhiIdx === td.v))) pushTag('天德貴人');
+    if (p.ganIdx === yueDeStem) pushTag('月德貴人');
+    if (yangRenMap[dayGanIdx] === p.zhiIdx) pushTag('羊刃');
+    if (yimaMap[triadKey(yearZhiIdx)] === p.zhiIdx || yimaMap[triadKey(dayZhiIdx)] === p.zhiIdx) pushTag('驛馬');
+    if (!p.isDay && xunKong.includes(p.zhiIdx)) pushTag('空亡');
+    if (p.zhiIdx === guChenZhi || p.zhiIdx === guaSuZhi) pushTag('獨處星');
+
+    return {
+      ...p,
+      gan: STEMS[p.ganIdx],
+      zhi: zhiChar,
+      ganWx: STEM_WX[p.ganIdx],
+      zhiWx: BRANCH_WX[p.zhiIdx],
+      tenGod: p.isDay ? '日主' : getTenGod(dayGanIdx, p.ganIdx),
+      changSheng: getChangSheng(dayGanIdx, p.zhiIdx),
+      hidden,
+      naYin: getNaYin(p.ganIdx, p.zhiIdx),
+      tags
+    };
+  });
+
+  const dharmaStars = new Set(dharmaStarsMap.keys());
+
+  const wxWeight = { '木': 0, '火': 0, '土': 0, '金': 0, '水': 0 };
+  const branchWeights = [12, 42, 18, 12];
+  const stemWeights = [4, 5, 3, 4];
+
+  pillars.forEach((p, idx) => {
+    wxWeight[p.ganWx] += stemWeights[idx];
+    const bw = branchWeights[idx];
+    const ratios = p.hidden.length === 1 ? [1.0] : (p.hidden.length === 2 ? [0.72, 0.28] : [0.62, 0.24, 0.14]);
+    p.hidden.forEach((h, hi) => { wxWeight[h.wx] += bw * ratios[hi]; });
+  });
+
+  const natalBranches = pillars.map(p => p.zhiIdx);
+  const natalTriads = detectTriads(natalBranches);
+  natalTriads.forEach(t => { wxWeight[t.wx] += 10; });
+
+  const totalW = Object.values(wxWeight).reduce((a, b) => a + b, 0);
+  const wxPct = {};
+  let wxPctSum = 0;
+  WX_ORDER.forEach(w => {
+    wxPct[w] = Math.round((wxWeight[w] / totalW) * 100);
+    wxPctSum += wxPct[w];
+  });
+  if (wxPctSum !== 100) {
+    const topWx = WX_ORDER.slice().sort((a, b) => wxWeight[b] - wxWeight[a])[0];
+    wxPct[topWx] += (100 - wxPctSum);
+  }
+
+  const dmWx = STEM_WX[dayGanIdx];
+  const resWx = WX_ORDER[(WX_IDX[dmWx] + 4) % 5];
+  const outWx = WX_ORDER[(WX_IDX[dmWx] + 1) % 5];
+  const weaWx = WX_ORDER[(WX_IDX[dmWx] + 2) % 5];
+  const offWx = WX_ORDER[(WX_IDX[dmWx] + 3) % 5];
+
+  let supportScore = (wxWeight[dmWx] + wxWeight[resWx]) / totalW * 100;
+  let dryEarthPts = 0, wetEarthPts = 0;
+  pillars.forEach((p, idx) => {
+    const earthInP = p.hidden.reduce((acc, h, hi) => {
+      const ratios = p.hidden.length === 1 ? [1.0] : (p.hidden.length === 2 ? [0.72, 0.28] : [0.62, 0.24, 0.14]);
+      return h.wx === '土' ? acc + branchWeights[idx] * ratios[hi] : acc;
+    }, 0);
+    if (p.zhi === '未' || p.zhi === '戌') dryEarthPts += earthInP;
+    if (p.zhi === '辰' || p.zhi === '丑') wetEarthPts += earthInP;
+  });
+
+  const isSummer = [5, 6, 7].includes(monthZhiIdx);
+  const isWinter = [11, 0, 1].includes(monthZhiIdx);
+  const isSpring = [2, 3, 4].includes(monthZhiIdx);
+  const isAutumn = [8, 9, 10].includes(monthZhiIdx);
+
+  if (dmWx === '火') {
+    if (dryEarthPts > 0) supportScore += (dryEarthPts / totalW) * 100 * 0.52;
+    if (wetEarthPts > 0) supportScore -= (wetEarthPts / totalW) * 100 * 0.25;
+    if (pillars[1].changSheng === '臨官' || pillars[1].changSheng === '帝旺') supportScore += 6.5;
+  } else if (dmWx === '水') {
+    if (wetEarthPts > 0) supportScore += (wetEarthPts / totalW) * 100 * 0.50;
+    if (dryEarthPts > 0) supportScore -= (dryEarthPts / totalW) * 100 * 0.28;
+    if (pillars[1].changSheng === '臨官' || pillars[1].changSheng === '帝旺') supportScore += 6.0;
+  } else if (dmWx === '金') {
+    if (dryEarthPts > 0 && (isSummer || wxPct['火'] >= 24)) supportScore -= (dryEarthPts / totalW) * 100 * 0.45;
+    if (wetEarthPts > 0 && !isWinter) supportScore += (wetEarthPts / totalW) * 100 * 0.20;
+    if (pillars[1].changSheng === '臨官' || pillars[1].changSheng === '帝旺') supportScore += 5.5;
+  } else if (dmWx === '木') {
+    if (natalBranches.includes(4)) supportScore += 3.5;
+    if (pillars[1].changSheng === '臨官' || pillars[1].changSheng === '帝旺') supportScore += 5.5;
+  } else if (dmWx === '土') {
+    if (isSummer && dryEarthPts > 0) supportScore += 4.5;
+    if (isWinter && wetEarthPts > 0) supportScore -= 3.0;
+  }
+
+  let strengthTier = '中和';
+  if (supportScore < 36) strengthTier = '偏弱';
+  else if (supportScore < 45) strengthTier = '中和偏弱';
+  else if (supportScore < 52) strengthTier = '中和';
+  else if (supportScore < 62) strengthTier = '中和偏強';
+  else strengthTier = '偏強';
+
+  const tgFreq = {};
+  const hiddenTgFreq = {};
+  pillars.forEach((p, idx) => {
+    if (!p.isDay) tgFreq[p.tenGod] = (tgFreq[p.tenGod] || 0) + (idx === 1 ? 2.2 : 1.5);
+    p.hidden.forEach((h, hi) => {
+      const w = (idx === 1 ? 2.8 : 1.4) * (hi === 0 ? 1.0 : (hi === 1 ? 0.45 : 0.25));
+      tgFreq[h.tenGod] = (tgFreq[h.tenGod] || 0) + w;
+      hiddenTgFreq[h.tenGod] = (hiddenTgFreq[h.tenGod] || 0) + w;
+    });
+  });
+
+  let clashCount = 0;
+  let dayBranchClashed = false;
+  for (let i = 0; i < 4; i++) {
+    for (let j = i + 1; j < 4; j++) {
+      const a = pillars[i].zhiIdx, b = pillars[j].zhiIdx;
+      if (isChong(a, b)) {
+        clashCount += 2;
+        if (i === 2 || j === 2) dayBranchClashed = true;
+      } else if (isXing(a, b) || isChuanHai(a, b)) {
+        clashCount += 1;
+        if (i === 2 || j === 2) dayBranchClashed = true;
+      }
+    }
+  }
+  const hasTianMen = natalBranches.includes(10) && natalBranches.includes(11);
+  const hasXuOrHai = natalBranches.includes(10) || natalBranches.includes(11);
+  const siKuPillars = pillars.filter(p => [1, 4, 7, 10].includes(p.zhiIdx)).map(p => `${p.label}·${p.zhi}`);
+  const siKuCount = siKuPillars.length;
+
+  const isYangYear = yearGanIdx % 2 === 0;
+  const isForward = (isYangYear && gender === 'male') || (!isYangYear && gender === 'female');
+  const targetJie = isForward ? nextJie : prevJie;
+  const diffMin = Math.abs(targetJie.ms - stdMs) / 60000;
+  let totalLunarDays = Math.round(diffMin / 12.0);
+  let startYears = Math.floor(totalLunarDays / 360);
+  let remDays = totalLunarDays % 360;
+  let startMonths = Math.floor(remDays / 30);
+  let startDays = remDays % 30;
+  if (startDays >= 30) { startDays -= 30; startMonths++; }
+  if (startMonths >= 12) { startMonths -= 12; startYears++; }
+
+  const exactStartDate = new Date(Date.UTC(stdParts.y + startYears, stdParts.m - 1 + startMonths, stdParts.d + startDays));
+  const firstDayunYear = exactStartDate.getUTCFullYear();
+  const curYear = new Date().getFullYear();
+
+  const allDayun = [];
+  let curDayun = null;
+  for (let i = 1; i <= 10; i++) {
+    const step = isForward ? i : -i;
+    const gIdx = (monthGanIdx + step + 120) % 10;
+    const zIdx = (monthZhiIdx + step + 120) % 12;
+    const sYear = firstDayunYear + (i - 1) * 10;
+    const eYear = sYear + 9;
+    const sAge = sYear - stdParts.y + 1;
+    const eAge = eYear - stdParts.y + 1;
+    let dyClash = 0;
+    pillars.forEach(p => {
+      if (isStemChong(gIdx, p.ganIdx) && isChong(zIdx, p.zhiIdx)) dyClash += 2;
+      else if (isChong(zIdx, p.zhiIdx) || isXing(zIdx, p.zhiIdx) || isChuanHai(zIdx, p.zhiIdx)) dyClash += 1;
+    });
+
+    const mainHiddenStem = HIDDEN_STEMS[BRANCHES[zIdx]][0];
+    const zhiMainGod = getTenGod(dayGanIdx, STEMS.indexOf(mainHiddenStem));
+    const dyStars = [];
+    if (huagaiMap[triadKey(yearZhiIdx)] === zIdx || huagaiMap[triadKey(dayZhiIdx)] === zIdx) dyStars.push('華蓋');
+    if (taiJiMap[dayGanIdx].includes(zIdx) || taiJiMap[yearGanIdx].includes(zIdx)) dyStars.push('太極貴人');
+    if (tianYiMap[dayGanIdx].includes(zIdx) || tianYiMap[yearGanIdx].includes(zIdx)) dyStars.push('天乙貴人');
+    if (xunKong.includes(zIdx)) dyStars.push('空亡');
+
+    const dyObj = {
+      step: i,
+      ganIdx: gIdx, zhiIdx: zIdx,
+      pillar: STEMS[gIdx] + BRANCHES[zIdx],
+      tenGod: getTenGod(dayGanIdx, gIdx),
+      zhiMainGod,
+      startYear: sYear, endYear: eYear,
+      sAge, eAge,
+      dyClash,
+      dyStars,
+      isPressured: dyClash >= 2,
+      isCurrent: curYear >= sYear && curYear <= eYear,
+      ganWx: STEM_WX[gIdx], zhiWx: BRANCH_WX[zIdx]
+    };
+    allDayun.push(dyObj);
+    if (dyObj.isCurrent) curDayun = dyObj;
+  }
+  if (!curDayun) {
+    curDayun = curYear < allDayun[0].startYear ? { ...allDayun[0], notStarted: true } : allDayun[allDayun.length - 1];
+  }
+
+  return {
+    pillars, dmGanIdx: dayGanIdx, dmWx, dayPillar: STEMS[dayGanIdx] + BRANCHES[dayZhiIdx],
+    zodiac: ZODIACS[yearZhiIdx], xunKong: xunKong.map(i => BRANCHES[i]).join(''),
+    taiYuanStr, wxPct, strengthTier, supportScore, tgFreq, hiddenTgFreq,
+    dharmaStars, dharmaStarsMap, clashCount, dayBranchClashed,
+    hasTianMen, hasXuOrHai, siKuCount, siKuPillars, natalTriads,
+    isSummer, isWinter, isSpring, isAutumn,
+    jieQiWarning, curDayun, allDayun,
+    relWx: { resWx, outWx, weaWx, offWx }
+  };
+}
+
+/* ============================================================================
+ * 六、佛學修學契機核心推演引擎（融合累世與當下綜合評分 + 等流習氣 + 唐密真言宗）
+ * ============================================================================ */
+
+function computeBuddhistGuide(bazi) {
+  const getTG = (k) => bazi.tgFreq[k] || 0;
+  const getHidTG = (k) => bazi.hiddenTgFreq[k] || 0;
+  const hasStar = (s) => bazi.dharmaStars.has(s);
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.round(v)));
+
+  const zhengYin  = getTG('正印');
+  const pianYin   = getTG('偏印');
+  const yinTotal  = zhengYin + pianYin;
+  const shiShen   = getTG('食神');
+  const shangGuan = getTG('傷官');
+  const shiShang  = shiShen + shangGuan;
+  const zhengGuan = getTG('正官');
+  const qiSha     = getTG('七殺');
+  const zhengCai  = getTG('正財');
+  const pianCai   = getTG('偏財');
+  const caiTotal  = zhengCai + pianCai;
+  const biJian    = getTG('比肩');
+  const jieCai    = getTG('劫財');
+  const biJie     = biJian + jieCai;
+
+  const isWeak = bazi.strengthTier === '偏弱' || bazi.strengthTier === '中和偏弱';
+  const isStrong = bazi.strengthTier === '偏強' || bazi.strengthTier === '中和偏強';
+  const isHotDry = (bazi.wxPct['火'] + bazi.wxPct['土'] >= 54 || (bazi.isSummer && bazi.wxPct['火'] >= 26)) && bazi.wxPct['水'] <= 20;
+  const isColdWet = (bazi.isWinter && bazi.wxPct['火'] <= 18) || (bazi.wxPct['水'] >= 34 && bazi.wxPct['火'] <= 15);
+  const isEarthHeavy = bazi.wxPct['土'] >= 30;
+  const isMetalWood = bazi.wxPct['金'] >= 25 && bazi.wxPct['木'] >= 23 && bazi.wxPct['水'] <= 14;
+  const isWaterFire = bazi.wxPct['水'] >= 24 && bazi.wxPct['火'] >= 24;
+
+  // 1. 五維先天心性雷達
+  const intuition = clamp(
+    42 + pianYin * 9.2 + shiShang * 4.5 + (hasStar('華蓋') ? 9 : 0) + (hasStar('太極貴人') ? 9 : 0) + (hasStar('童子') ? 7 : 0) + (hasStar('空亡') ? 6 : 0) + (bazi.hasTianMen ? 6 : 0) + (bazi.wxPct['水'] >= 20 && bazi.wxPct['木'] >= 20 ? 5 : 0),
+    36, 96
+  );
+  const analysis = clamp(
+    42 + (shangGuan >= 1.5 && yinTotal >= 1.5 ? 14 : 0) + zhengGuan * 5 + pianYin * 4.5 + (hasStar('文昌') ? 11 : 0) + (bazi.wxPct['金'] >= 22 ? 9 : 0) + (bazi.wxPct['水'] >= 20 ? 6 : 0) - (isHotDry ? 4 : 0),
+    36, 96
+  );
+  const stillness = clamp(
+    46 + zhengYin * 7 + zhengGuan * 5 + (bazi.wxPct['土'] >= 20 && bazi.wxPct['土'] <= 34 ? 8 : 0) + (hasStar('華蓋') ? 8 : 0) + (hasStar('童子') ? 5 : 0) + (hasStar('獨處星') ? 7 : 0) - bazi.clashCount * 5 - (isHotDry ? 7 : 0) - (hasStar('驛馬') ? 5 : 0),
+    34, 95
+  );
+  const compassion = clamp(
+    44 + zhengYin * 7.5 + shiShen * 7 + (hasStar('天乙貴人') ? 8 : 0) + (hasStar('天德貴人') ? 9 : 0) + (hasStar('月德貴人') ? 8 : 0) + (bazi.wxPct['木'] >= 20 ? 6 : 0) + (bazi.wxPct['火'] >= 18 && bazi.wxPct['火'] <= 34 ? 5 : 0) + (isStrong ? 5 : 0),
+    36, 96
+  );
+  const transformation = clamp(
+    38 + qiSha * 9 + shangGuan * 5.5 + (hasStar('羊刃') ? 12 : 0) + (hasStar('驛馬') ? 7 : 0) + bazi.clashCount * 6 + (isWaterFire ? 9 : 0) + (isStrong ? 6 : 0),
+    34, 96
+  );
+
+  const radar = [
+    { key: 'intuition', label: '般若直覺', score: intuition },
+    { key: 'analysis', label: '邏輯思辨', score: analysis },
+    { key: 'stillness', label: '靜定定力', score: stillness },
+    { key: 'compassion', label: '慈悲行願', score: compassion },
+    { key: 'transformation', label: '轉化魄力', score: transformation }
+  ];
+
+  // 2. 獨立核定綜合修學契機總評（融合累世種子底色與當下因緣，非五維均值）
+  let pastSeedScore = 0;
+  pastSeedScore += Math.min(12, getHidTG('正印') * 3.5 + getHidTG('偏印') * 4.5 + getHidTG('食神') * 2.0);
+  if (hasStar('童子')) pastSeedScore += 5.0;
+  if (hasStar('華蓋')) pastSeedScore += 5.0;
+  if (hasStar('太極貴人')) pastSeedScore += 5.0;
+  if (hasStar('天德貴人') || hasStar('月德貴人')) pastSeedScore += 4.5;
+  if (hasStar('空亡') || hasStar('獨處星')) pastSeedScore += 3.0;
+  if (bazi.hasTianMen) pastSeedScore += 4.5;
+  else if (bazi.hasXuOrHai) pastSeedScore += 2.0;
+  if (bazi.siKuCount >= 2) pastSeedScore += 3.5;
+  pastSeedScore = Math.min(26, pastSeedScore);
+
+  let presentScore = 0;
+  presentScore += Math.min(10, yinTotal * 2.2 + (zhengGuan >= 1.5 && zhengYin >= 1.5 ? 2.5 : 0));
+  if ((bazi.wxPct['水'] >= 18 && bazi.wxPct['木'] >= 18) || (bazi.wxPct['金'] >= 18 && bazi.wxPct['水'] >= 18)) presentScore += 4;
+  else if (bazi.strengthTier === '中和') presentScore += 3.5;
+  else if (!isHotDry && !isColdWet) presentScore += 2;
+
+  if (bazi.curDayun) {
+    const dyYin = bazi.curDayun.tenGod === '正印' || bazi.curDayun.tenGod === '偏印' || bazi.curDayun.zhiMainGod === '正印' || bazi.curDayun.zhiMainGod === '偏印';
+    if (dyYin) presentScore += 4;
+    if (bazi.curDayun.dyStars.includes('華蓋') || bazi.curDayun.dyStars.includes('太極貴人')) presentScore += 3;
+    if (bazi.curDayun.isPressured) presentScore += 2;
+  }
+  if (bazi.clashCount >= 1 && bazi.clashCount <= 4) presentScore += 2;
+
+  const worldlyRatio = caiTotal + biJie;
+  let worldlyPull = 0;
+  if (caiTotal >= 4.2 && yinTotal < 1.2) worldlyPull += 8;
+  if (worldlyRatio >= 7.5 && yinTotal < 1.6) worldlyPull += 6;
+  if (bazi.clashCount >= 3 && yinTotal < 1.5) worldlyPull += 3;
+
+  const overallScore = clamp(52 + pastSeedScore + presentScore - worldlyPull, 60, 95);
+  const isMeritFirst = (overallScore < 70) || (pastSeedScore < 9 && worldlyRatio >= 6.8 && yinTotal < 1.4);
+
+  let overallEval = {
+    level: '慧根清朗 · 一步步越學越順',
+    note: '合看你帶來的底子與眼下的生活節奏，你既有腳踏實地的定力，也聽得進修心的道理；每天花一點零碎時間讀幾句書、靜一靜，很容易感受到內心的清淨與踏實。'
+  };
+  if (isMeritFirst) {
+    overallEval = {
+      level: '生活打拚正濃 · 先積福氣再靜心',
+      note: '眼下你的心思大多放在打拚事業、照顧家庭與人情往來上，暫時沒那麼容易靜坐啃長篇經書。這完全沒關係——對你來說目前最順手、最見效的修行，就是平常多做好事、存好心、說柔和的話、廣結善緣；福氣累積厚了，清淨與智慧自然水到渠成。'
+    };
+  } else if (overallScore >= 86) {
+    overallEval = {
+      level: '累世善根深厚 · 聽法極易開竅',
+      note: '合看你潛意識裡的底色與現前因緣，你天生帶著很深的清淨善根，對人生無常與向內觀照自己特別有共鳴。只要挑對順手的入門方法，往往比一般人更快嚐到心安自在的甜頭。'
+    };
+  } else if (worldlyRatio >= 5.2 || compassion >= 78) {
+    overallEval = {
+      level: '在日常煙火裡練心 · 善緣越積越厚',
+      note: '合看你的累世底色與眼下節奏，你的修心道場不在深山老林，就在熱熱鬧鬧的工作、家庭與助人裡。帶著善意與覺察去過好每一天，福氣和定力都會一起增長。'
+    };
+  }
+
+  let rootTier = {
+    label: '智信兼備 · 循序漸進',
+    badgeCls: 'bg-zen-100 text-zen-800 dark:bg-zen-900/60 dark:text-zen-200 border border-zen-200 dark:border-zen-700',
+    isMeritFirst: false
+  };
+  if (isMeritFirst) {
+    rootTier = {
+      label: '生活正濃 · 培福先行',
+      badgeCls: 'bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200 border border-amber-200 dark:border-amber-700',
+      isMeritFirst: true
+    };
+  } else if (overallScore >= 86) {
+    rootTier = {
+      label: '善根深契 · 靜悟易入',
+      badgeCls: 'bg-plum-100 text-plum-800 dark:bg-plum-900/60 dark:text-plum-200 border border-plum-200 dark:border-plum-700',
+      isMeritFirst: false
+    };
+  } else if (worldlyRatio >= 5.2 || compassion >= 78) {
+    rootTier = {
+      label: '入世練心 · 廣結善緣',
+      badgeCls: 'bg-sandal-100 text-sandal-700 dark:bg-sandal-700/35 dark:text-sandal-200 border border-sandal-200 dark:border-sandal-700',
+      isMeritFirst: false
+    };
+  }
+
+  // 3. 推算「有機會接觸或深入佛法的歲數區間」
+  const candidateWindows = bazi.allDayun
+    .filter(d => d.eAge >= 18 && d.sAge <= 76)
+    .map(d => {
+      let pts = 0;
+      const reasons = [];
+      const isYinStem = d.tenGod === '正印' || d.tenGod === '偏印';
+      const isYinBranch = d.zhiMainGod === '正印' || d.zhiMainGod === '偏印';
+      if (isYinStem || isYinBranch) {
+        pts += isYinStem && isYinBranch ? 26 : 18;
+        reasons.push('這十年心境更容易沉澱下來，特別容易碰到好書、好老師，或者突然很想靜心讀點經典');
+      }
+      if (d.dyStars.includes('華蓋') || d.dyStars.includes('太極貴人')) {
+        pts += 15;
+        reasons.push('對人生意義與心靈成長的好奇心明顯變強，聽人聊起修心話題會特別有共鳴');
+      }
+      if (d.dyStars.includes('空亡') || d.dyStars.includes('天乙貴人')) {
+        pts += 10;
+        reasons.push(d.dyStars.includes('天乙貴人') ? '容易遇到正派有智慧的善知識與良師益友適時點撥' : '對世俗輸贏多了一份看淡與清醒，更容易聽懂「放下」的道理');
+      }
+      if (d.zhi === '戌' || d.zhi === '亥') {
+        pts += 11;
+        reasons.push('內心世界變得更沉穩深邃，很適合在這個階段深化靜心與涵養脾氣');
+      } else if (['辰', '丑', '未'].includes(d.zhi)) {
+        pts += 7;
+        reasons.push('思緒慢慢沉澱厚重，適合細水長流地安頓身心、多累積福德');
+      }
+      if (d.dyClash >= 2) {
+        pts += 13;
+        reasons.push('剛好遇上生活節奏轉換或重要歷練，往往會讓人開始向內找安寧，成為結下深厚佛緣的轉捩點');
+      }
+      if (d.tenGod === '食神' || d.tenGod === '傷官') {
+        pts += 8;
+        reasons.push('感受力與體悟力舒展，容易從日常小事與經典文字裡讀出味道');
+      }
+      if (d.sAge >= 24 && d.sAge <= 62) pts += 5;
+
+      const reasonText = reasons.length > 0
+        ? reasons.slice(0, 2).join('；') + '。'
+        : '這十年整體日子相對平穩，很適合在安穩作息裡保持每天讀幾句好書、行善靜心的習慣。';
+
+      return { ...d, pts, reasonText };
+    });
+
+  const topAgeWindows = candidateWindows
+    .sort((a, b) => b.pts - a.pts)
+    .slice(0, 2)
+    .sort((a, b) => a.sAge - b.sAge);
+
+  // 4. 獨立「深層老習慣（等流習氣）」與日常轉念解藥
+  let deepHabit = {
+    title: '心裡裝的事太多，容易反覆胡思亂想',
+    remedyKey: 'simplify',
+    habitDesc: '潛意識裡習慣替大家操心、提前把各種最壞狀況都在腦子裡演一遍，表面看著平靜，其實大腦一直停不下來，特別耗神。',
+    antidote: '練習「做減法」：每天只盯住眼前這一步，念頭又開始亂飛時，深呼吸把注意力拉回手邊正在做的事，或是輕聲默念幾句佛號把雜念收回來。'
+  };
+
+  if (isHotDry || (qiSha >= 2.6 && bazi.wxPct['火'] >= 24)) {
+    deepHabit = {
+      title: '性子偏急、遇事愛硬扛，容易一時上火',
+      remedyKey: 'cool_patience',
+      habitDesc: '帶著一股直爽敢扛事的勁頭來到今生，但潛意識裡也藏著「怕拖拉、愛較真」的急性子。碰到辦事拖延、不合預期或覺得委屈時，胸口那股火容易一下子衝上來。',
+      antidote: '練習「三秒降溫」：覺得火氣往上湧時，先閉嘴停 3 秒、慢慢吐一口長氣，在心裡默念「先別急著回嘴，等氣平了再說」。忍住這一瞬間，就是很紮實的修心。'
+    };
+  } else if (isEarthHeavy || biJie >= 4.2) {
+    deepHabit = {
+      title: '主見很穩、認準的事很難輕易放手',
+      remedyKey: 'let_go',
+      habitDesc: '骨子裡帶著重原則、能吃苦的厚重底色，但潛意識裡也容易「鑽牛角尖」，對認定的對錯、得失與面子抓得太緊，不知不覺替自己的心套上厚殼子。',
+      antidote: '練習「主動鬆手」：每天挑一件無傷大雅的小事，刻意順著別人的意思來一次、不爭輸贏，體會看看「不較勁反而更輕鬆」的感覺。'
+    };
+  } else if (isColdWet || (isWeak && bazi.curDayun && bazi.curDayun.isPressured)) {
+    deepHabit = {
+      title: '心思細膩敏感，壓力一大容易自己悶著累',
+      remedyKey: 'grounding',
+      habitDesc: '感受力特別敏銳，別人一句無心的話也能在心裡轉很久；碰到生活壓力時容易先懷疑自己、缺少踏實托底的安全感。',
+      antidote: '練習「溫和照顧自己」：別把外界的壞情緒都攬成自己的錯；早睡、曬太陽、每天記一件值得開心的小事，再用簡單規律的聽經或持念把自己穩穩托住。'
+    };
+  } else if (isMetalWood || bazi.clashCount >= 2) {
+    deepHabit = {
+      title: '心裡常在兩頭拉扯，容易跟自己和親近的人擰巴',
+      remedyKey: 'harmonize',
+      habitDesc: '潛意識裡同時裝著「想要自由突破」和「追求完美規矩」兩股勁，對自己標準高，對親近的人也容易求好心切，常一邊心軟、一邊又忍不住較勁。',
+      antidote: '練習「柔軟換位」：允許自己和家人都做到八十分就好；心裡開始挑剔較勁時，把評判換成一句溫和體諒，心結一下子就鬆開了。'
+    };
+  } else if (caiTotal >= 4.0) {
+    deepHabit = {
+      title: '操心外務多，心思容易跟著外界輸贏跑',
+      remedyKey: 'detachment',
+      habitDesc: '帶著很強的現實行動力與人情敏銳度，平時大多數精力都花在工作、照顧人情和忙事務上，很少留給自己安靜喘口氣的空白。',
+      antidote: '練習「忙裡留白」：把做好本分、善待客戶與家人當作累積福氣；每天睡前留出 5 分鐘放下手機，什麼帳都不算，只安安靜靜陪自己待一會兒。'
+    };
+  }
+
+  deepHabit.relationNote = bazi.dayBranchClashed
+    ? '（另外在親密關係與家庭相處上，容易碰到特別考驗耐心的深緣——把拌嘴和磨合當成練脾氣、學慈悲的好課堂，感情反而會越處越穩。）'
+    : '';
+
+  // 5. 內部演算 10 個跨傳承宗派相應度（僅供靜默排序，絕不顯示百分比與名次）
+  const scoreMap = {};
+  const reasonMap = {};
+  const scoreSchool = (id, affinityPts, remedyPts, starPts, reasonStr) => {
+    scoreMap[id] = Math.round(affinityPts * 0.45 + remedyPts * 0.35 + starPts * 0.20);
+    reasonMap[id] = reasonStr;
+  };
+
+  scoreSchool(
+    'theravada_vipassana',
+    52 + zhengGuan * 7.5 + (bazi.wxPct['金'] >= 20 ? 12 : 0) + (analysis >= 70 ? 10 : 0) + (isWeak ? 8 : 0),
+    50 + (deepHabit.remedyKey === 'cool_patience' || deepHabit.remedyKey === 'simplify' ? 22 : 10) + (bazi.clashCount >= 2 ? 12 : 0),
+    55 + (hasStar('文昌') ? 10 : 0) + (hasStar('獨處星') ? 12 : 0) + (bazi.curDayun && bazi.curDayun.isPressured ? 10 : 0),
+    `不繞玄虛、步驟一目了然，既合你重條理求實的個性，又能借觀察呼吸直接把紛雜念頭安穩下來。`
+  );
+  scoreSchool(
+    'theravada_forest',
+    52 + shiShen * 8.5 + zhengYin * 6 + (bazi.wxPct['木'] >= 20 ? 10 : 0) + (bazi.wxPct['土'] >= 20 ? 8 : 0),
+    50 + (deepHabit.remedyKey === 'harmonize' || deepHabit.remedyKey === 'detachment' ? 22 : 12) + (isMeritFirst ? 18 : 0),
+    55 + (hasStar('天德貴人') || hasStar('月德貴人') ? 14 : 0) + (hasStar('童子') ? 8 : 0) + (hasStar('驛馬') ? 6 : 0),
+    `風格最樸實親切、貼近日常生活，配合溫和的「慈心觀」練習，最能潤物無聲地化開緊繃情緒，讓你在平常日子裡感到清涼自在。`
+  );
+
+  scoreSchool(
+    'mahayana_zhenyan',
+    48 + qiSha * 8.8 + (compassion >= 76 && transformation >= 74 ? 22 : 0) + (isHotDry || isWaterFire ? 14 : 0) + (bazi.dayPillar === '丙戌' ? 12 : 0),
+    50 + (deepHabit.remedyKey === 'cool_patience' || deepHabit.remedyKey === 'harmonize' || deepHabit.remedyKey === 'let_go' ? 22 : 10),
+    52 + (hasStar('羊刃') ? 14 : 0) + (hasStar('華蓋') ? 10 : 0) + (hasStar('天德貴人') || hasStar('月德貴人') ? 12 : 0) + (hasStar('童子') ? 10 : 0) + (bazi.siKuCount >= 2 ? 8 : 0),
+    `你同時具備很強的慈悲擔當與能量轉化魄力，硬憋著乾坐反而容易覺得悶；唐密真言宗（胎藏界長養大悲、金剛界煉出大智）與漢傳心密正擅長借持誦與觀想，把這股充沛活力直接轉為穩穩的定慧。`
+  );
+  scoreSchool(
+    'mahayana_chan',
+    50 + pianYin * 10 + shangGuan * 7.5 + shiShen * 4 + (intuition >= 74 ? 12 : 0),
+    50 + (deepHabit.remedyKey === 'let_go' || deepHabit.remedyKey === 'harmonize' ? 22 : 10) + (isEarthHeavy ? 8 : 0),
+    52 + (hasStar('華蓋') ? 14 : 0) + (hasStar('太極貴人') ? 14 : 0) + (hasStar('空亡') ? 10 : 0) + (hasStar('童子') ? 8 : 0) + (bazi.hasTianMen ? 10 : 0),
+    `你天生直覺敏銳、不喜歡被死板框框束縛，禪宗不繞彎子、在日常生活裡回頭照見自心的風格，最容易讓你一聽就通。`
+  );
+  scoreSchool(
+    'mahayana_pureland',
+    52 + zhengYin * 8.5 + (bazi.wxPct['土'] >= 22 ? 12 : 0) + (isWeak ? 14 : 0),
+    52 + (deepHabit.remedyKey === 'simplify' || deepHabit.remedyKey === 'grounding' ? 26 : 10) + (isMeritFirst ? 18 : 0),
+    54 + (hasStar('天乙貴人') ? 12 : 0) + (hasStar('天德貴人') ? 12 : 0) + (hasStar('月德貴人') ? 12 : 0) + (bazi.curDayun && bazi.curDayun.isPressured ? 12 : 0),
+    `大道至簡、老少咸宜，不用費神去啃複雜理論，最適合在用腦過度或心事重重的時候，用一句專心持念把心穩穩安頓下來。`
+  );
+  scoreSchool(
+    'mahayana_weishi',
+    48 + (shangGuan >= 1.5 && yinTotal >= 1.5 ? 18 : 0) + pianYin * 6 + zhengGuan * 5 + (bazi.wxPct['金'] + bazi.wxPct['水'] >= 42 ? 14 : 0),
+    48 + (deepHabit.remedyKey === 'simplify' || deepHabit.remedyKey === 'harmonize' ? 18 : 10) + (analysis >= 76 ? 12 : 0),
+    50 + (hasStar('文昌') ? 18 : 0) + (hasStar('太極貴人') ? 10 : 0),
+    `你習慣先把底層道理弄清楚再真正信服，唯識宗把念頭與情緒的來龍去脈講得明明白白，最合你愛講邏輯、重條理的習慣。`
+  );
+  scoreSchool(
+    'mahayana_tiantai_huayan',
+    52 + (bazi.strengthTier === '中和' ? 16 : 0) + (zhengGuan >= 1.6 && zhengYin >= 1.6 ? 16 : 0) + (bazi.natalTriads.length > 0 ? 14 : 0) + ([2,4,8].includes(bazi.dmGanIdx) ? 10 : 0),
+    50 + (deepHabit.remedyKey === 'detachment' || deepHabit.remedyKey === 'let_go' ? 18 : 12) + (isStrong ? 10 : 0),
+    52 + (hasStar('天乙貴人') ? 10 : 0) + (hasStar('文昌') ? 8 : 0) + (bazi.siKuCount >= 2 ? 10 : 0),
+    `你的格局視野寬廣、懂得顧全大局，天台的靜心步驟配合華嚴寬廣包容的氣象，既能幫心定下來，又能把人生心量越修越大。`
+  );
+
+  scoreSchool(
+    'vajrayana_gelug',
+    50 + zhengGuan * 7 + zhengYin * 7 + (bazi.wxPct['土'] >= 20 ? 8 : 0) + (bazi.wxPct['金'] >= 20 ? 8 : 0) + (analysis >= 72 ? 10 : 0),
+    50 + (deepHabit.remedyKey === 'grounding' || deepHabit.remedyKey === 'detachment' ? 20 : 12) + (isColdWet ? 10 : 0),
+    52 + (hasStar('文昌') ? 14 : 0) + (hasStar('天乙貴人') ? 10 : 0) + (hasStar('天德貴人') ? 10 : 0),
+    `路線圖非常清楚，先從珍惜當下、修養品行和聽懂道理開始，一步一腳印往上走，讓你每一步都覺得踏實安心。`
+  );
+  scoreSchool(
+    'vajrayana_nyingma_kagyu',
+    48 + qiSha * 9 + shangGuan * 6 + pianYin * 5 + (isWaterFire ? 14 : 0) + (transformation >= 70 ? 12 : 0),
+    50 + (deepHabit.remedyKey === 'cool_patience' || deepHabit.remedyKey === 'harmonize' ? 24 : 10) + (isHotDry ? 12 : 0),
+    50 + (hasStar('羊刃') ? 16 : 0) + (hasStar('驛馬') ? 10 : 0) + (hasStar('童子') ? 10 : 0) + (hasStar('太極貴人') ? 10 : 0) + (bazi.hasTianMen ? 10 : 0),
+    `你精力充沛、情感與行動力鮮明，單靠硬坐壓抑情緒反而容易悶；寧瑪與噶舉派善用呼吸、持誦與安住當下清醒，能把強烈的情緒能量直接轉為定力。`
+  );
+  scoreSchool(
+    'vajrayana_sakya',
+    50 + (qiSha >= 1.6 && (yinTotal >= 1.6 || shiShen >= 1.6) ? 18 : 0) + biJie * 4 + caiTotal * 4 + (bazi.clashCount >= 2 ? 12 : 0),
+    50 + (deepHabit.remedyKey === 'let_go' || deepHabit.remedyKey === 'cool_patience' ? 22 : 12) + (bazi.curDayun && bazi.curDayun.isPressured ? 16 : 0),
+    52 + (hasStar('驛馬') ? 10 : 0) + (hasStar('華蓋') ? 8 : 0) + (bazi.siKuCount >= 2 ? 10 : 0),
+    `最擅長在忙碌人際、職場壓力與起伏日子裡練心，用極為直接的轉念口訣，幫你把遇到的不順與委屈直接變成擴大心量的養分。`
+  );
+
+  const buildTraditionEntry = (tKey) => {
+    const candidates = SCHOOLS_DB
+      .filter(s => s.traditionKey === tKey)
+      .map(s => ({ ...s, _score: scoreMap[s.id], reason: reasonMap[s.id] }))
+      .sort((a, b) => b._score - a._score);
+    const sortWeight = candidates[0]._score * 0.72 + (candidates[1] ? candidates[1]._score : candidates[0]._score) * 0.28;
+    return {
+      ...TRADITION_META[tKey],
+      _sortWeight: sortWeight,
+      primarySchool: candidates[0],
+      altSchool: candidates[1] || null
+    };
+  };
+
+  // 底層靜默排序：最合適的置頂，前台零百分比、零名次、零排序暗示
+  const orderedTraditions = ['theravada', 'mahayana', 'vajrayana']
+    .map(buildTraditionEntry)
+    .sort((a, b) => b._sortWeight - a._sortWeight);
+
+  const topTradition = orderedTraditions[0];
+  const primarySchool = topTradition.primarySchool;
+
+  // 6. 現階段最適合你的修心起步方式（台灣親切大白話）
+  let startWay = null;
+  if (isMeritFirst) {
+    startWay = {
+      title: '先從日常累積福氣、廣結善緣開始',
+      badge: '培福養根 · 最貼近生活',
+      why: '眼下你的心思主要花在工作、家庭與世俗奔忙上，硬逼自己每天長時間靜坐啃經書，反而容易覺得枯燥有壓力。',
+      how: '對你來說現在最管用的修心，就是把過日子當成道場：多做好事、孝順長輩、說話留餘地、方便時幫人一把、廣結善緣。等福氣厚了、心裡自然想靜一靜時，再翻開經典自然水到渠成。'
+    };
+  } else if ((topTradition.key === 'vajrayana' || primarySchool.id === 'mahayana_zhenyan') && transformation >= 72) {
+    startWay = {
+      title: '邊動邊靜，把起伏情緒化作定力',
+      badge: '以動制靜 · 疏導轉化',
+      why: '你的生命精力充沛、情緒反應也快，如果一開始就逼自己乾坐著「什麼都別想」，心裡反而容易越坐越浮躁。',
+      how: '更適合讓身體、呼吸與聲音一起配合來靜心——像是散步經行、放慢深呼吸、溫和地輕聲持誦幾分鐘，或是透過禮拜伸展先讓緊繃鬆開，再安靜感受那份清亮與踏實。'
+    };
+  } else if (isWeak || topTradition.key === 'theravada' || (bazi.curDayun && bazi.curDayun.isPressured)) {
+    startWay = {
+      title: '先照顧好自己，把內心穩住',
+      badge: '先穩自己 · 減少內耗',
+      why: '你現在很容易被外界瑣事與別人的情緒消耗精力。就像划船載人之前得先把自己的船穩住一樣，現階段最重要的是先讓自己心裡踏實清涼。',
+      how: '建議從每天 5–10 分鐘安靜觀察呼吸、按時睡覺、少滑消耗情緒的手機訊息做起。先把自己的情緒底盤養穩，心裡有餘力了，再去多照顧身邊人會輕鬆很多。'
+    };
+  } else {
+    startWay = {
+      title: '在日常做事與助人中練心',
+      badge: '生活即道場 · 越幫人越敞亮',
+      why: '你本身的精力底盤比較足，也自帶照顧別人、扛責任的熱心腸，越是在熱騰騰的現實生活與助人中，越容易練出真智慧。',
+      how: '不用刻意躲開職場與家庭，把做好份內工作、體諒家人、順手幫人解圍都當成修心；遇到不順心時悄悄忍住急脾氣、不計較輸贏，每天再留幾分鐘靜靜回看自心，就是很實在的功夫。'
+    };
+  }
+
+  // 7. 三大傳承獨立客製書單
+  const pickBook = (id, role, fitReason) => ({ ...SCRIPTURES_DB[id], role, fitReason });
+
+  const buildBooksForTradition = (tradEntry) => {
+    const tKey = tradEntry.key;
+    const sc = tradEntry.primarySchool;
+
+    if (tKey === 'theravada') {
+      const mainId = isMeritFirst ? 'dhammapada' : sc.primaryClassic;
+      let remId = 'metta';
+      let remReason = '用《慈經》溫和的祝福把心裡緊繃的弦鬆開，化解容易急躁、較勁的老習慣。';
+      if (deepHabit.remedyKey === 'simplify' || deepHabit.remedyKey === 'grounding') {
+        remId = mainId === 'satipatthana' ? 'ajahn_chah' : 'satipatthana';
+        remReason = remId === 'satipatthana'
+          ? '針對愛操心、停不下來胡思亂想的習慣，借觀察呼吸把注意力穩穩拉回當下。'
+          : '用阿姜查大師貼近生活的溫和譬喻，幫你在輕鬆閱讀裡放下精神緊繃。';
+      } else if (deepHabit.remedyKey === 'let_go' || deepHabit.remedyKey === 'detachment') {
+        remId = mainId === 'ajahn_chah' ? 'dhammapada' : 'ajahn_chah';
+        remReason = '用平實生動的生活故事講透「放下執著」，讀完讓人心裡輕鬆不少。';
+      } else if (mainId === 'metta') {
+        remId = 'dhammapada';
+      }
+      return {
+        tradition: tradEntry,
+        books: [
+          pickBook(mainId, '入門主讀', isMeritFirst ? '全是簡短好懂的人生箴言，毫無門檻，每天讀三五句就能長養善心。' : `最貼合南傳「${sc.name.split('（')[0]}」的入門切口，實實在在、翻開就能用。`),
+          pickBook(remId, '日常調心', remReason)
+        ]
+      };
+    }
+
+    if (tKey === 'mahayana') {
+      let mainId = isMeritFirst ? 'dizang_liaofan' : sc.primaryClassic;
+      let remId = 'diamond_heart';
+      let remReason = '《心經》簡短定心，《金剛經》掃除執念，平時心裡悶或放不下時讀幾句最管用。';
+
+      if (isMeritFirst) {
+        remId = 'diamond_heart';
+        remReason = '配合《了凡四訓》在日常多行善事，閒下來安靜抄一遍 260 字《心經》，就能悄悄種下清淨慧根。';
+      } else if (sc.id === 'mahayana_zhenyan') {
+        remId = deepHabit.remedyKey === 'cool_patience' ? 'yuanjue_sutra' : 'diamond_heart';
+        remReason = remId === 'yuanjue_sutra'
+          ? '《圓覺經》把清淨本心與多種靜心方法講得透徹溫和，能好好平衡高能量帶來的急躁感。'
+          : '配以《金剛經》《心經》的般若智慧打底，讓你的熱忱擔當更添一份清醒灑脫。';
+      } else if (sc.id === 'mahayana_chan') {
+        remId = (intuition >= 80 && deepHabit.remedyKey === 'let_go') ? 'zuishang_xuemai' : (deepHabit.remedyKey === 'cool_patience' ? 'yuanjue_sutra' : 'zhengdao_ge');
+        remReason = remId === 'zuishang_xuemai'
+          ? '《最上乘論》與《達摩血脈論》字少意深，直接破除向外求佛的迷思，最合你直來直往的悟性。'
+          : (remId === 'yuanjue_sutra'
+            ? '用《圓覺經》清涼系統的問答幫心降溫定神，避免只重直覺而浮躁。'
+            : '用瀟灑暢快的《永嘉證道歌》打破拘謹與反覆糾結，讀起來十分舒暢。');
+      } else if (sc.id === 'mahayana_tiantai_huayan') {
+        remId = 'puxian_xingyuan';
+        remReason = '搭配《普賢行願品》練習隨喜讚歎與廣結善緣，把寬闊格局真正落回每天待人接物中。';
+      } else if (deepHabit.remedyKey === 'cool_patience') {
+        remId = mainId === 'surangama' ? 'yuanjue_sutra' : 'surangama';
+        remReason = '針對心火偏浮、容易上火的習慣，借《楞嚴經》收攝心神的理路幫自己穩住定力。';
+      } else if (deepHabit.remedyKey === 'grounding') {
+        remId = mainId === 'dizang_liaofan' ? 'mituo_yaojie' : 'dizang_liaofan';
+        remReason = '結合《了凡四訓》與《地藏經》培福穩基，為敏感易累的階段補足踏實安全感。';
+      } else if (deepHabit.remedyKey === 'detachment') {
+        remId = mainId === 'vimalakirti' ? 'diamond_heart' : 'vimalakirti';
+        remReason = '學維摩詰居士在忙碌工作與人情裡保持「心淨不亂」，特別貼合現實打拚的日子。';
+      }
+
+      return {
+        tradition: tradEntry,
+        books: [
+          pickBook(mainId, '入門主讀', isMeritFirst ? '從「命由我作、多行善事」講起，最貼近生活也最讓人有信心。' : `最契合漢傳「${sc.name.split('（')[0]}」的修心路數，讀起來順暢有共鳴。`),
+          pickBook(remId, '日常調心', remReason)
+        ]
+      };
+    }
+
+    // vajrayana
+    let mainId = isMeritFirst ? 'thirtyseven' : sc.primaryClassic;
+    let remId = 'shantideva';
+    let remReason = '《入菩薩行論·安忍品》把人為什麼生氣、怎麼消氣寫得太透徹了，日常一翻就很有感。';
+    if (isMeritFirst) {
+      remId = 'kunzang';
+      remReason = '整本書用生動故事講道理，一點也不枯燥，最適合在輕鬆閱讀裡長養善心。';
+    } else if (sc.id === 'vajrayana_nyingma_kagyu') {
+      remId = deepHabit.remedyKey === 'cool_patience' ? 'shantideva' : 'kunzang';
+      remReason = remId === 'shantideva'
+        ? '配以《入菩薩行論》修習溫柔安忍，幫你把高漲情緒化作溫和定力。'
+        : '用《普賢上師言教》生動的前行故事把基礎打穩，讓直指心性的觀修更踏實。';
+    } else if (deepHabit.remedyKey === 'let_go' || deepHabit.remedyKey === 'harmonize') {
+      remId = mainId === 'lojong' ? 'thirtyseven' : 'lojong';
+      remReason = '用藏傳最精煉的轉念口訣，幫你在日常人際摩擦裡迅速鬆開糾結與執念。';
+    } else if (deepHabit.remedyKey === 'grounding' || deepHabit.remedyKey === 'simplify') {
+      remId = mainId === 'lamrim' ? 'thirtyseven' : 'lamrim';
+      remReason = '用清晰穩妥的步驟安頓雜亂思緒，讓你每走一步都心裡有底。';
+    } else if (mainId === 'shantideva') {
+      remId = 'wuran_zhiguan';
+      remReason = '搭配《無染覺性直觀自行解脫之道》，在情緒來去時練習直接安住當下清醒。';
+    }
+    return {
+      tradition: tradEntry,
+      books: [
+        pickBook(mainId, '入門主讀', isMeritFirst ? '只有 37 首溫潤短偈，句句都是過日子的好心法，翻開就能懂。' : `最貼合藏傳「${sc.name.split('（')[0]}」的聽講與練習重點。`),
+        pickBook(remId, '日常調心', remReason)
+      ]
+    };
+  };
+
+  const scripturesByTradition = orderedTraditions.map(buildBooksForTradition);
+
+  // 8. 每日「生活修心」4 條親切白話建議（含六祖「不識本心，學法無益」柔化引導）
+  const sampleBookTitle = scripturesByTradition[0].books[0].title.split('（')[0];
+  const dailyPractices = [
+    {
+      icon: '🌬️',
+      title: '給心留一點安靜空檔',
+      desc: primarySchool.dailyFocus
+    },
+    {
+      icon: '📖',
+      title: '借書照心（隨緣讀幾句）',
+      desc: `讀經或聽明師講解，不是為了完成打卡作業，也不是為了背熟多少大道理，而是借古人的文字當一面鏡子，回過頭來照照自己的念頭與本心。六祖惠能大師曾說「不識本心，學法無益」。剛開始接觸，一時很難馬上照見本心，這完全正常，不用著急。只要在清靜的時候，隨緣從上面書單裡挑一本讀得順眼的（像是${sampleBookTitle}），哪怕只看幾句、聽一小段——哪一句話讓你心裡微微一動，覺得「這不正是我平時的執念嗎」，就停下來慢慢回味一會兒。能把一句文字讀進心裡、照見自己，就已經走在正路上了。`
+    },
+    {
+      icon: '🌿',
+      title: '化解你的「老習慣」小練習',
+      desc: deepHabit.antidote
+    },
+    {
+      icon: '🤝',
+      title: isMeritFirst ? '日行一善 · 先把福氣積厚' : '說話溫和 · 廣結善緣',
+      desc: isMeritFirst
+        ? '每天順手做一件暖心小事：跟家人說一句溫柔的話、對服務人員微笑道謝、順手幫同事搭把手。善根與清淨心，正是在這些樸實善行裡一點一滴長出來的。'
+        : '平時多說柔和體諒的話，看到別人優秀或順利時打從心裡替人高興；睡前安靜許個善念，願今天心裡存下的一點平和，也能帶給家人朋友一份安穩。'
+    }
+  ];
+
+  return {
+    radar,
+    overallScore,
+    overallEval,
+    topAgeWindows,
+    rootTier,
+    isMeritFirst,
+    deepHabit,
+    orderedTraditions,
+    startWay,
+    scripturesByTradition,
+    dailyPractices
+  };
+}
+
+/* ============================================================================
+ * 七、主執行入口與長輩友善白話視圖渲染
+ * ============================================================================ */
+
+function normalizeLunarTW(str) {
+  return (str || '').replace(/腊/g, '臘').replace(/闰/g, '閏');
+}
+
+function runCalculation() {
+  if (typeof Solar === 'undefined' || typeof Lunar === 'undefined') {
+    showFormError('曆法核心模組仍在載入或網路受限，請稍候片刻或重新整理頁面。');
+    return;
+  }
+
+  const yVal = document.getElementById('inputYear').value;
+  const mVal = document.getElementById('inputMonth').value;
+  const dVal = document.getElementById('inputDay').value;
+  const hVal = document.getElementById('inputHour').value;
+  const miVal = document.getElementById('inputMinute').value;
+  const cityVal = document.getElementById('inputCity').value;
+
+  if (!yVal) { showFormError('請選擇出生年份'); document.getElementById('inputYear').focus(); return; }
+  if (!mVal) { showFormError('請選擇出生月份'); document.getElementById('inputMonth').focus(); return; }
+  if (!dVal) { showFormError('請選擇出生日期'); document.getElementById('inputDay').focus(); return; }
+  if (hVal === '') { showFormError('請選擇出生小時（00–23）'); document.getElementById('inputHour').focus(); return; }
+  if (miVal === '') { showFormError('請選擇出生分鐘（00–59）'); document.getElementById('inputMinute').focus(); return; }
+
+  if (!cityVal) {
+    const typed = document.getElementById('inputCitySearch').value.trim().replace(/臺/g, '台').toLowerCase().replace(/[\s·省市縣區]/g, '');
+    const exactHit = typed ? ALL_CITIES.find(c =>
+      c.name.replace(/臺/g, '台').replace(/[市縣]/g, '').toLowerCase() === typed ||
+      c.name.replace(/臺/g, '台').toLowerCase() === typed
+    ) : null;
+    if (exactHit) {
+      selectCity(exactHit.id);
+    } else {
+      showFormError('請從下拉清單選擇出生縣市，或點擊「手動輸入經度」填寫東經度');
+      document.getElementById('inputCitySearch').focus();
+      return;
+    }
+  }
+
+  const finalCityVal = document.getElementById('inputCity').value;
+  let lng, cityName;
+  if (finalCityVal === '__custom__') {
+    lng = parseFloat(document.getElementById('inputLongitude').value.trim());
+    if (isNaN(lng) || lng < 73 || lng > 135) {
+      showFormError('請輸入東經 73.00° – 135.00° 之間的有效經度');
+      document.getElementById('inputLongitude').focus();
+      return;
+    }
+    cityName = `自訂經度 (${lng.toFixed(2)}°E)`;
+  } else {
+    lng = CITY_MAP[finalCityVal].lng;
+    cityName = CITY_MAP[finalCityVal].display;
+  }
+
+  if (!APP_STATE.gender) {
+    showFormError('請選擇性別（男 / 女）以便推算遇緣歲數區間');
+    return;
+  }
+  showFormError('');
+
+  try {
+    const y = parseInt(yVal, 10), m = parseInt(mVal, 10), d = parseInt(dVal, 10);
+    const h = parseInt(hVal, 10), mi = parseInt(miVal, 10);
+    const ziRule = document.querySelector('input[name="ziRule"]:checked').value;
+
+    let rawSolarParts = { y, m, d, h, mi, s: 0 };
+    if (APP_STATE.calendarType === 'lunar') {
+      const isLeap = document.getElementById('inputIsLeap').checked;
+      const leapM = LunarYear.fromYear(y).getLeapMonth();
+      if (isLeap && leapM !== m) {
+        showToast(`${y}年無閏${m}月，已自動改按平月計算`);
+        document.getElementById('inputIsLeap').checked = false;
+      }
+      const lm = (isLeap && leapM === m) ? -m : m;
+      const sol = Lunar.fromYmd(y, lm, d).getSolar();
+      rawSolarParts = { y: sol.getYear(), m: sol.getMonth(), d: sol.getDay(), h, mi, s: 0 };
+    }
+
+    const dstHit = checkHistoricalDST(rawSolarParts.y, rawSolarParts.m, rawSolarParts.d, rawSolarParts.h, rawSolarParts.mi);
+    const applyDst = Boolean(dstHit && document.getElementById('inputApplyDst').checked);
+    let stdMs = makeStdUtcMs(rawSolarParts.y, rawSolarParts.m, rawSolarParts.d, rawSolarParts.h, rawSolarParts.mi, 0);
+    if (applyDst) stdMs -= 3600 * 1000;
+    const stdParts = msToParts(stdMs);
+
+    const tstInfo = calcTrueSolarTime(stdParts, lng);
+    const lunObj = Solar.fromYmdHms(tstInfo.tstParts.y, tstInfo.tstParts.m, tstInfo.tstParts.d, tstInfo.tstParts.h, tstInfo.tstParts.mi, 0).getLunar();
+    const hourZhiStr = BRANCHES[Math.floor((tstInfo.tstParts.h + 1) / 2) % 12];
+    const lunarStr = normalizeLunarTW(`${lunObj.getYearInGanZhi()}年 ${lunObj.getMonth() < 0 ? '閏' : ''}${lunObj.getMonthInChinese()}月${lunObj.getDayInChinese()} ${hourZhiStr}時`);
+
+    const bazi = computeBaZiBase(stdParts, tstInfo.tstParts, ziRule, APP_STATE.gender);
+    const guide = computeBuddhistGuide(bazi);
+
+    APP_STATE.lastResult = { stdParts, applyDst, tstInfo, lng, cityName, lunarStr, bazi, guide };
+
+    document.getElementById('exportContainer').classList.remove('hidden');
+    document.getElementById('topActionBar').classList.remove('hidden');
+    document.getElementById('emptyGuideHint').classList.add('hidden');
+
+    renderCompactBaZi(APP_STATE.lastResult);
+    renderBuddhistGuide(APP_STATE.lastResult);
+
+    showToast('已為您觀照因緣，產生白話修心指南');
+    setTimeout(() => {
+      document.getElementById('topActionBar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 80);
+  } catch (err) {
+    console.error(err);
+    showFormError('輸入的日期無效（例如平年沒有 2 月 29 日，或該農曆月沒有 30 日），請確認後再試一次。');
+  }
+}
+
+/* -------------------- 渲染區塊一：精簡四柱 + 展開關聯訊號 -------------------- */
+function renderCompactBaZi(res) {
+  const { applyDst, tstInfo, cityName, lunarStr, bazi } = res;
+  const gLabel = APP_STATE.gender === 'male' ? '男' : '女';
+  const dyText = bazi.curDayun
+    ? `${bazi.curDayun.notStarted ? '將入' : '當下'} ${bazi.curDayun.pillar}大運(${bazi.curDayun.startYear}–${bazi.curDayun.endYear})`
+    : '';
+  document.getElementById('metaBadge').textContent = `${gLabel} · ${bazi.dayPillar}日主 · ${dyText}`;
+
+  const warnBox = document.getElementById('jieQiWarningBox');
+  if (bazi.jieQiWarning) {
+    warnBox.classList.remove('hidden');
+    warnBox.textContent = '⏱ 交節臨界提示：' + bazi.jieQiWarning;
+  } else {
+    warnBox.classList.add('hidden');
+  }
+
+  document.getElementById('compactPillarsGrid').innerHTML = bazi.pillars.map(p => {
+    const cls = p.isDay
+      ? 'border-2 border-zen-600 dark:border-sandal-400 bg-zen-50/70 dark:bg-zen-900/30'
+      : 'border border-warmborder dark:border-warmborder-dark bg-ivory/65 dark:bg-stone-800/45';
+    const tagsHtml = p.tags.length
+      ? p.tags.slice(0, 3).map(t => `<span class="px-2 py-0.5 rounded bg-sandal-100/90 dark:bg-sandal-700/40 text-sandal-700 dark:text-sandal-200 text-xs leading-tight font-medium">${t}</span>`).join('')
+      : `<span class="text-xs text-stone-400">—</span>`;
+
+    return `
+      <div class="rounded-2xl p-3 text-center ${cls}">
+        <div class="text-xs text-stone-500 dark:text-stone-400">${p.label} · ${p.tenGod}</div>
+        <div class="font-serif text-3xl font-bold leading-tight mt-1">
+          <span class="${WX_COLOR_CLASS[p.ganWx]}">${p.gan}</span><span class="${WX_COLOR_CLASS[p.zhiWx]}">${p.zhi}</span>
+        </div>
+        <div class="mt-2 flex flex-wrap justify-center gap-1">${tagsHtml}</div>
+      </div>
+    `;
+  }).join('');
+
+  const wxStrip = WX_ORDER.map(w => `
+    <span class="inline-flex items-center gap-1 text-sm">
+      <strong class="${WX_COLOR_CLASS[w]}">${w}</strong>
+      <span class="text-stone-700 dark:text-stone-200">${bazi.wxPct[w]}%</span>
+    </span>
+  `).join('<span class="text-stone-300 dark:text-stone-600">·</span>');
+
+  const signalItems = [];
+  bazi.dharmaStarsMap.forEach((locSet, name) => {
+    const info = STAR_DHARMA_EXPLAIN[name];
+    if (info) {
+      signalItems.push({ name, locs: Array.from(locSet).join(' / '), short: info.short, desc: info.desc });
+    }
+  });
+  if (bazi.hasTianMen) {
+    const info = STAR_DHARMA_EXPLAIN['乾宮天門(戌亥)'];
+    signalItems.push({ name: '乾宮天門(戌亥)', locs: '原局戌亥雙見', short: info.short, desc: info.desc });
+  }
+  if (bazi.siKuCount >= 2) {
+    const info = STAR_DHARMA_EXPLAIN['四墓庫(辰戌丑未)'];
+    signalItems.push({ name: '四墓庫(辰戌丑未)', locs: bazi.siKuPillars.join(' / '), short: info.short, desc: info.desc });
+  }
+
+  const pillsHtml = signalItems.length
+    ? signalItems.map(s => `<span class="px-3 py-0.5 rounded-full text-xs sm:text-sm font-medium bg-white dark:bg-card-dark border border-sandal-200 dark:border-sandal-700/60 text-stone-800 dark:text-stone-100">${s.name}</span>`).join(' ')
+    : '<span class="px-3 py-0.5 rounded-full text-xs sm:text-sm font-medium bg-white dark:bg-card-dark border border-warmborder dark:border-warmborder-dark text-stone-700 dark:text-stone-200">平實厚德底色</span>';
+
+  const detailListHtml = signalItems.length
+    ? signalItems.map(s => `
+        <div class="p-3.5 rounded-xl bg-white/90 dark:bg-card-dark/85 border border-warmborder/80 dark:border-warmborder-dark text-sm leading-7">
+          <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1">
+            <span><strong class="text-zen-800 dark:text-sandal-200 text-base">${s.name}</strong><span class="text-sandal-700 dark:text-sandal-300 font-medium ml-1.5">· ${s.short}</span></span>
+            <span class="text-xs text-stone-400 dark:text-stone-500">${s.locs}</span>
+          </div>
+          <p class="text-stone-700 dark:text-stone-200">${s.desc}</p>
+        </div>
+      `).join('')
+    : `
+        <div class="p-3.5 rounded-xl bg-white/90 dark:bg-card-dark/85 border border-warmborder/80 dark:border-warmborder-dark text-sm text-stone-700 dark:text-stone-200 leading-7">
+          <strong class="text-zen-800 dark:text-sandal-200">平實厚德底色：</strong>四柱不帶奇偏之星，代表你為人踏實穩健、不獵奇也不走極端。在日常倫理、多做好事與平實經典裡一步步走，最容易修得長久安穩。
+        </div>
+      `;
+
+  document.getElementById('compactBaziSummary').innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-stone-600 dark:text-stone-300">
+      <span>真太陽時：<strong class="text-stone-900 dark:text-stone-50">${fmtParts(tstInfo.tstParts)}</strong>（${cityName}${applyDst ? '，已扣日光節約時間' : ''}）</span>
+      <span>農曆：${lunarStr}</span>
+    </div>
+    <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-warmborder/70 dark:border-warmborder-dark">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs sm:text-sm text-stone-500 dark:text-stone-400">五行底色：</span>
+        ${wxStrip}
+      </div>
+      <span class="text-xs sm:text-sm text-stone-500 dark:text-stone-400">入胎底氣（胎元）：<strong class="text-stone-800 dark:text-stone-100">${bazi.taiYuanStr}</strong></span>
+    </div>
+    <div class="pt-2.5 border-t border-warmborder/70 dark:border-warmborder-dark space-y-2.5">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-sm font-semibold text-stone-700 dark:text-stone-200">命盤關聯因緣訊號：</span>
+        ${pillsHtml}
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-0.5">
+        ${detailListHtml}
+      </div>
+    </div>
+  `;
+}
+
+/* -------------------- 渲染五維心性根器 SVG 雷達圖 -------------------- */
+function renderRadarChart(radar) {
+  const isDark = document.documentElement.classList.contains('dark');
+  const cx = 150, cy = 142, maxR = 88;
+  const n = radar.length;
+
+  const ptAt = (i, r) => {
+    const ang = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+    return { x: cx + r * Math.cos(ang), y: cy + r * Math.sin(ang) };
+  };
+
+  const gridStroke = isDark ? 'rgba(255,255,255,0.14)' : 'rgba(120,113,108,0.22)';
+  const fillCol = isDark ? 'rgba(194, 155, 95, 0.30)' : 'rgba(66, 96, 77, 0.22)';
+  const strokeCol = isDark ? '#C29B5F' : '#42604D';
+  const labelFill = isDark ? '#e7e5e4' : '#292524';
+  const valFill = isDark ? '#E2CCA9' : '#334C3D';
+
+  const rings = [0.33, 0.66, 1.0].map(f => {
+    const pts = radar.map((_, i) => {
+      const p = ptAt(i, maxR * f);
+      return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
+    }).join(' ');
+    return `<polygon points="${pts}" fill="none" stroke="${gridStroke}" stroke-width="1.2" />`;
+  }).join('');
+
+  const axes = radar.map((_, i) => {
+    const p = ptAt(i, maxR);
+    return `<line x1="${cx}" y1="${cy}" x2="${p.x.toFixed(1)}" y2="${p.y.toFixed(1)}" stroke="${gridStroke}" stroke-width="1.2" />`;
+  }).join('');
+
+  const dataPts = radar.map((item, i) => ptAt(i, (item.score / 100) * maxR));
+  const polyStr = dataPts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+
+  const dotsAndLabels = radar.map((item, i) => {
+    const dp = dataPts[i];
+    const lp = ptAt(i, maxR + 25);
+    const anchor = Math.abs(lp.x - cx) < 10 ? 'middle' : (lp.x > cx ? 'start' : 'end');
+    const lx = anchor === 'start' ? lp.x - 4 : (anchor === 'end' ? lp.x + 4 : lp.x);
+    return `
+      <circle cx="${dp.x.toFixed(1)}" cy="${dp.y.toFixed(1)}" r="4.8" fill="${strokeCol}" stroke="${isDark ? '#1E1C24' : '#FFFFFF'}" stroke-width="2" />
+      <text x="${lx.toFixed(1)}" y="${(lp.y - 3).toFixed(1)}" text-anchor="${anchor}" font-size="13" font-weight="700" fill="${labelFill}">${item.label}</text>
+      <text x="${lx.toFixed(1)}" y="${(lp.y + 13).toFixed(1)}" text-anchor="${anchor}" font-size="12" font-weight="700" fill="${valFill}">${item.score}分</text>
+    `;
+  }).join('');
+
+  document.getElementById('radarChartWrap').innerHTML = `
+    <svg viewBox="0 0 300 284" class="w-full h-auto block select-none">
+      ${rings}
+      ${axes}
+      <polygon points="${polyStr}" fill="${fillCol}" stroke="${strokeCol}" stroke-width="2.4" stroke-linejoin="round" />
+      ${dotsAndLabels}
+    </svg>
+  `;
+}
+
+/* -------------------- 渲染區塊二至六：長輩友善白話修心指南 -------------------- */
+function renderBuddhistGuide(res) {
+  const { guide } = res;
+
+  const badge = document.getElementById('rootTierBadge');
+  badge.className = 'text-xs sm:text-sm font-semibold px-3.5 py-1 rounded-full ' + guide.rootTier.badgeCls;
+  badge.textContent = guide.rootTier.label;
+
+  const ageWindowsHtml = guide.topAgeWindows.map(w => `
+    <div class="p-3.5 rounded-xl bg-white/95 dark:bg-card-dark/90 border ${w.isCurrent ? 'border-zen-600 dark:border-sandal-400 shadow-sm' : 'border-warmborder dark:border-warmborder-dark'}">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+        <span class="font-serif font-bold text-base sm:text-lg text-zen-800 dark:text-sandal-200">
+          約 ${w.sAge}–${w.eAge} 歲
+        </span>
+        <span class="text-xs px-2 py-0.5 rounded-full ${w.isCurrent ? 'bg-zen-600 text-white font-semibold' : 'bg-ivory dark:bg-stone-800 text-stone-500 dark:text-stone-400'}">
+          ${w.isCurrent ? '當下正值此緣' : `${w.startYear}–${w.endYear}年`}
+        </span>
+      </div>
+      <p class="text-sm text-stone-700 dark:text-stone-200 leading-relaxed">${w.reasonText}</p>
+    </div>
+  `).join('');
+
+  document.getElementById('overallAffinityBanner').innerHTML = `
+    <div class="p-4 sm:p-5 bg-zen-700 dark:bg-zen-900/90 text-white flex flex-col sm:flex-row sm:items-center gap-4">
+      <div class="flex items-center gap-4 shrink-0">
+        <div class="w-20 h-20 rounded-2xl bg-white/15 border border-white/25 flex flex-col items-center justify-center">
+          <span class="font-serif text-3xl font-bold leading-none text-sandal-100">${guide.overallScore}</span>
+          <span class="text-xs opacity-90 mt-1">綜合總評</span>
+        </div>
+        <div>
+          <div class="text-xs text-zen-100/85">結合累世底色與當下因緣核定</div>
+          <div class="font-serif text-xl sm:text-2xl font-bold text-white mt-0.5">${guide.overallEval.level}</div>
+        </div>
+      </div>
+      <p class="text-sm sm:text-base text-zen-50/95 leading-7 sm:border-l sm:border-white/20 sm:pl-4">
+        ${guide.overallEval.note}
+      </p>
+    </div>
+    <div class="p-4 sm:p-5">
+      <div class="text-sm font-bold text-zen-800 dark:text-sandal-200 mb-3 flex items-center gap-1.5">
+        <span>⏳</span> 一生中較容易接觸或深入佛法的歲數參考
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        ${ageWindowsHtml}
+      </div>
+    </div>
+  `;
+
+  renderRadarChart(guide.radar);
+  const topTwoDims = [...guide.radar].sort((a, b) => b.score - a.score).slice(0, 2);
+
+  document.getElementById('radarTopPills').innerHTML = `
+    <div class="text-xs font-semibold text-stone-500 dark:text-stone-400 text-center mb-2">你最突出的兩大先天修心入口</div>
+    <div class="grid grid-cols-2 gap-2">
+      ${topTwoDims.map(d => `
+        <div class="px-3 py-2 rounded-xl bg-zen-600/10 dark:bg-sandal-500/20 border border-zen-600/25 dark:border-sandal-400/35 text-center">
+          <div class="font-serif font-bold text-sm sm:text-base text-zen-800 dark:text-sandal-200">${d.label}</div>
+          <div class="text-xs font-semibold text-zen-700 dark:text-sandal-300 mt-0.5">${d.score} 分</div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+
+  document.getElementById('dimLegendBox').innerHTML = Object.values(RADAR_DIM_EXPLAIN).map(d =>
+    `<div class="p-2 rounded-lg bg-white/80 dark:bg-card-dark/70"><strong class="text-zen-800 dark:text-sandal-200">${d.name}：</strong>${d.short}——${d.desc}</div>`
+  ).join('');
+
+  const topDimDetailsHtml = topTwoDims.map(d => {
+    const meta = RADAR_DIM_EXPLAIN[d.key];
+    return `
+      <div class="p-3 rounded-xl bg-white/90 dark:bg-card-dark/85 border border-warmborder/80 dark:border-warmborder-dark">
+        <div class="text-sm sm:text-base font-bold text-zen-800 dark:text-sandal-200 mb-1">
+          【${meta.name}】<span class="font-medium text-sandal-700 dark:text-sandal-300">${meta.short}</span>
+        </div>
+        <p class="text-sm text-stone-700 dark:text-stone-200 leading-7">${meta.desc}</p>
+      </div>
+    `;
+  }).join('');
+
+  const dh = guide.deepHabit;
+  document.getElementById('rootInsightWrap').innerHTML = `
+    <div class="p-4 sm:p-5 rounded-2xl bg-zen-50/65 dark:bg-zen-900/25 border border-zen-200/80 dark:border-zen-800/70 border-l-4 border-l-zen-600 dark:border-l-zen-500 space-y-2.5">
+      <div class="font-serif text-base sm:text-lg font-bold text-zen-900 dark:text-zen-100">
+        你的先天優勢詳解：${topTwoDims.map(d => `【${d.label}】`).join(' 與 ')}
+      </div>
+      <div class="space-y-2.5">${topDimDetailsHtml}</div>
+    </div>
+
+    <div class="p-4 sm:p-5 rounded-2xl bg-sandal-50/85 dark:bg-sandal-700/20 border border-sandal-200 dark:border-sandal-700/60 border-l-4 border-l-sandal-500 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="font-serif text-base sm:text-lg font-bold text-stone-900 dark:text-stone-50">
+          深層老習慣（等流習氣）：${dh.title}
+        </div>
+        <span class="text-xs px-2.5 py-0.5 rounded-full bg-white/90 dark:bg-card-dark text-sandal-700 dark:text-sandal-200 border border-sandal-200 dark:border-sandal-700">帶到今生的性格慣性</span>
+      </div>
+      <p class="text-sm sm:text-base text-stone-700 dark:text-stone-200 leading-7">
+        ${dh.habitDesc}${dh.relationNote ? ' ' + dh.relationNote : ''}
+      </p>
+      <div class="p-3 rounded-xl bg-white/90 dark:bg-card-dark/85 border border-sandal-200/80 dark:border-sandal-700/60 text-sm sm:text-base text-stone-800 dark:text-stone-100 leading-7">
+        <strong class="text-zen-700 dark:text-sandal-300">日常轉念解藥：</strong>${dh.antidote}
+      </div>
+    </div>
+  `;
+
+  const spot = document.getElementById('meritFirstSpotlight');
+  if (guide.isMeritFirst) {
+    spot.classList.remove('hidden');
+    spot.innerHTML = `
+      <div class="flex items-start gap-2.5">
+        <span class="text-xl leading-none mt-0.5">🌱</span>
+        <div>
+          <strong class="text-amber-900 dark:text-amber-200">先累積福氣，就是很好的起點：</strong>
+          眼下不用勉強自己硬啃難懂的古書或長時間靜坐。把每天的<strong>多做好事、存好心、說話溫和、孝順父母、方便時幫人一把、廣結善緣</strong>當成頭等功課；福氣厚了、心穩了，清淨智慧自然就會慢慢發芽。
+        </div>
+      </div>
+    `;
+  } else {
+    spot.classList.add('hidden');
+  }
+
+  // 區塊三：三大傳承平行卡片（零百分比、零排名標籤、視覺完全平等）
+  document.getElementById('threeTraditionsCardsWrap').innerHTML = guide.orderedTraditions.map(tr => {
+    const sc = tr.primarySchool;
+    const altHtml = tr.altSchool
+      ? `<div class="mt-3 pt-2.5 border-t border-warmborder/70 dark:border-warmborder-dark text-sm text-stone-600 dark:text-stone-300">
+           <strong class="text-stone-800 dark:text-stone-100">同傳承也可兼看：</strong>${tr.altSchool.name}（${tr.altSchool.tagline}）
+         </div>`
+      : '';
+
+    return `
+      <div class="p-4 sm:p-5 rounded-2xl border ${tr.borderCls} border-l-4 ${tr.accentBorder} ${tr.cardBg}">
+        <div class="flex flex-wrap items-center gap-2.5 mb-2">
+          <span class="px-3 py-0.5 rounded-full text-xs sm:text-sm font-semibold ${tr.badgeCls}">${tr.name}</span>
+          <h3 class="font-serif text-lg sm:text-xl font-bold text-stone-900 dark:text-stone-50">${sc.name}</h3>
+        </div>
+        <div class="text-sm text-sandal-700 dark:text-sandal-300 font-semibold mb-3">${sc.tagline}</div>
+        <div class="space-y-2.5 text-sm sm:text-base text-stone-700 dark:text-stone-200 leading-8">
+          <p><strong class="text-stone-900 dark:text-stone-50">門派介紹：</strong>${sc.intro}</p>
+          <p class="pt-2.5 border-t border-warmborder/70 dark:border-warmborder-dark">
+            <strong class="text-stone-900 dark:text-stone-50">為什麼適合你：</strong>${sc.reason}
+          </p>
+        </div>
+        ${altHtml}
+      </div>
+    `;
+  }).join('');
+
+  const sw = guide.startWay;
+  document.getElementById('startWayWrap').innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+      <div class="font-serif text-lg font-bold text-zen-800 dark:text-sandal-200 flex items-center gap-2">
+        <span>☸</span> 現階段最適合你的修心起步方式：${sw.title}
+      </div>
+      <span class="text-xs px-3 py-0.5 rounded-full bg-white dark:bg-card-dark border border-zen-200 dark:border-zen-700 text-zen-700 dark:text-zen-200 font-medium">${sw.badge}</span>
+    </div>
+    <p class="text-sm sm:text-base text-stone-700 dark:text-stone-200 leading-8 mb-2"><strong class="text-stone-900 dark:text-stone-50">為什麼這樣起步最順手：</strong>${sw.why}</p>
+    <p class="text-sm sm:text-base text-stone-700 dark:text-stone-200 leading-8"><strong class="text-stone-900 dark:text-stone-50">平時具體怎麼做：</strong>${sw.how}</p>
+  `;
+
+  // 區塊四：三大傳承獨立書單 + 明師講解推薦
+  document.getElementById('scripturesByTraditionWrap').innerHTML = guide.scripturesByTradition.map(group => {
+    const tr = group.tradition;
+    const booksHtml = group.books.map(bk => `
+      <div class="p-4 rounded-xl bg-white/95 dark:bg-card-dark/90 border border-warmborder/85 dark:border-warmborder-dark space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-ivory dark:bg-stone-800 text-zen-800 dark:text-sandal-200 border border-warmborder dark:border-warmborder-dark">${bk.role}</span>
+            <h4 class="font-serif text-base sm:text-lg font-bold text-stone-900 dark:text-stone-50">${bk.title}</h4>
+          </div>
+          <span class="text-xs text-stone-500 dark:text-stone-400">${bk.tag}</span>
+        </div>
+        <p class="text-sm sm:text-base text-stone-700 dark:text-stone-200 leading-7">${bk.core}</p>
+        <div class="text-sm text-stone-700 dark:text-stone-200 leading-7 pt-2 border-t border-warmborder/60 dark:border-warmborder-dark space-y-1">
+          <div><strong class="text-stone-900 dark:text-stone-50">為什麼適合你：</strong>${bk.fitReason}</div>
+          <div><strong class="text-zen-700 dark:text-sandal-300">怎麼讀不費力：</strong>${bk.howToRead}</div>
+        </div>
+        <div class="p-3 rounded-xl bg-sandal-50/85 dark:bg-sandal-700/20 border border-sandal-200/80 dark:border-sandal-700/60 text-xs sm:text-sm text-stone-800 dark:text-stone-100 leading-7">
+          <strong class="text-sandal-700 dark:text-sandal-200">🎧 推薦伴讀明師講解（可自行搜尋影片／音檔）：</strong>${bk.masters}
+        </div>
+      </div>
+    `).join('');
+
+    return `
+      <div class="p-4 sm:p-5 rounded-2xl ${tr.cardBg} border ${tr.borderCls} space-y-3.5">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="px-3 py-0.5 rounded-full text-xs sm:text-sm font-semibold ${tr.badgeCls}">${tr.name}書單</span>
+          <span class="text-xs sm:text-sm text-stone-600 dark:text-stone-300">對應方向：${tr.primarySchool.name}</span>
+        </div>
+        <div class="grid grid-cols-1 gap-3">${booksHtml}</div>
+      </div>
+    `;
+  }).join('');
+
+  // 區塊五：日常「生活修心」建議
+  document.getElementById('dailyPracticeWrap').innerHTML = guide.dailyPractices.map(dp => `
+    <div class="p-4 sm:p-5 rounded-2xl bg-ivory/75 dark:bg-stone-800/45 border border-warmborder dark:border-warmborder-dark">
+      <div class="flex items-center gap-2 font-serif font-bold text-base sm:text-lg text-stone-900 dark:text-stone-50 mb-2">
+        <span>${dp.icon}</span>
+        <span>${dp.title}</span>
+      </div>
+      <p class="text-sm sm:text-base text-stone-700 dark:text-stone-200 leading-8">${dp.desc}</p>
+    </div>
+  `).join('');
+
+  // 區塊六：白話動態寄語分支
+  const specialBox = document.getElementById('closingSpecialNote');
+  if (guide.isMeritFirst) {
+    specialBox.className = 'p-4 sm:p-5 rounded-2xl bg-amber-50/90 dark:bg-amber-950/35 border border-amber-300/80 dark:border-amber-700/70 text-sm sm:text-base text-stone-800 dark:text-stone-100 leading-8 space-y-2';
+    specialBox.innerHTML = `
+      <div class="font-serif font-bold text-base sm:text-lg text-amber-900 dark:text-amber-200">給現階段重心在生活打拚的你</div>
+      <p>從眼前的命盤來看，你現在的心思大多放在打拚事業、照顧家庭與人情往來上，對靜坐、啃經書暫時沒那麼大興趣。這完全沒關係，也一點都不代表和智慧無緣——只是你眼下最適合的起步方式，就是<strong>「先多累積福氣，再慢慢靜心」</strong>。</p>
+      <p>與其勉強自己去背難懂的經文，不如直接把過日子當成最好的修行：<strong>多做好事、存好心、說好話、孝順父母、方便的時候幫別人一把、廣結善緣。</strong>日積月累下來，心量大了、福氣厚了，等哪天心裡自然想靜一靜時，再回頭翻翻書，自然就能讀進心裡去。</p>
+    `;
+  } else {
+    specialBox.className = 'p-4 sm:p-5 rounded-2xl bg-white/85 dark:bg-card-dark/80 border border-warmborder dark:border-warmborder-dark text-sm sm:text-base text-stone-700 dark:text-stone-200 leading-8';
+    specialBox.innerHTML = `
+      <strong class="text-zen-800 dark:text-sandal-200">日常積福小貼士：</strong>
+      不管平常喜不喜歡靜坐、看經書，好日子都離不開好福氣的托底。平時多做點力所能及的好事、說話溫和一點、孝順長輩、多體諒身邊的人、廣結善緣，日子自然越過越順，心裡也會越來越踏實。
+    `;
+  }
+}
+
+/* ============================================================================
+ * 八、匯出長圖、複製文字版簡報（無排名編號）與清空重填
+ * ============================================================================ */
+
+async function exportLongImage() {
+  const btn = document.getElementById('saveImgBtn');
+  const container = document.getElementById('exportContainer');
+  if (!container || container.classList.contains('hidden')) {
+    showToast('請先完成測算後再儲存長圖');
+    return;
+  }
+  if (typeof html2canvas === 'undefined') {
+    showToast('長圖模組離線，已為您開啟列印／另存 PDF 視窗');
+    window.print();
+    return;
+  }
+
+  const origText = btn ? btn.textContent : '一鍵儲存修心長圖';
+  if (btn) { btn.textContent = '正在產生高畫質長圖...'; btn.disabled = true; }
+  showToast('正在產生修心指南高畫質長圖...');
+
+  const noPrintEls = container.querySelectorAll('.no-print');
+  try {
+    noPrintEls.forEach(el => el.style.display = 'none');
+    const isDark = document.documentElement.classList.contains('dark');
+    const canvas = await html2canvas(container, {
+      scale: 2,
+      useCORS: true,
+      backgroundColor: isDark ? '#141318' : '#F7F4EE',
+      windowWidth: Math.max(container.scrollWidth, 860)
+    });
+    noPrintEls.forEach(el => el.style.display = '');
+
+    const link = document.createElement('a');
+    link.download = `四柱因緣與佛學修心指南_${new Date().toISOString().slice(0, 10)}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    showToast('高畫質長圖已產生並開始下載');
+  } catch (err) {
+    console.error(err);
+    noPrintEls.forEach(el => el.style.display = '');
+    showToast('匯出受限，已為您切換為列印／另存 PDF 模式');
+    window.print();
+  } finally {
+    if (btn) { btn.textContent = origText; btn.disabled = false; }
+  }
+}
+
+function copyBriefReport() {
+  if (!APP_STATE.lastResult) {
+    showToast('請先完成測算');
+    return;
+  }
+  const { tstInfo, cityName, lunarStr, bazi, guide } = APP_STATE.lastResult;
+  const fourStr = bazi.pillars.map(p => p.gan + p.zhi).join('  ');
+  const ageStr = guide.topAgeWindows.map(w => `約${w.sAge}–${w.eAge}歲`).join('、');
+  const tradLines = guide.orderedTraditions.map(tr => `• ${tr.name}：${tr.primarySchool.name}`).join('\n');
+  const bookLines = guide.scripturesByTradition.map(g =>
+    `• ${g.tradition.name}：${g.books.map(b => b.title.split('（')[0]).join(' / ')}`
+  ).join('\n');
+
+  const brief = [
+    `【四柱因緣與佛學修心指南 · 文字簡報】`,
+    `真太陽時：${fmtParts(tstInfo.tstParts)}（${cityName}）`,
+    `對應農曆：${lunarStr}`,
+    `出生四柱：${fourStr}（胎元 ${bazi.taiYuanStr}）`,
+    `────────────────`,
+    `【綜合契機總評】${guide.overallScore}分 · ${guide.overallEval.level}`,
+    `【較容易接觸或深入佛法的歲數】${ageStr}`,
+    `【深層老習慣與轉念解藥】${guide.deepHabit.title}`,
+    `解藥：${guide.deepHabit.antidote}`,
+    `────────────────`,
+    `【三大主流傳承入門方向參考（法門平等，隨緣擇入）】`,
+    tradLines,
+    `現階段順手起步方式：${guide.startWay.title}`,
+    `────────────────`,
+    `【三大傳承獨立書單（建議搭配正信明師影片／音檔聽讀）】`,
+    bookLines,
+    `────────────────`,
+    `方法沒有高低貴賤，適合自己就是最好。真正的佛法在日常修心而非求神拜佛，平時多做好事、廣結善緣，心裡自然越過越踏實。`
+  ].join('\n');
+
+  const fallbackCopy = () => {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = brief;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      ta.style.top = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(ok ? '文字簡報已複製到剪貼簿' : '複製未成功，可使用「儲存長圖」');
+    } catch (e) {
+      showToast('目前環境限制自動複製，可使用「儲存長圖」');
+    }
+  };
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(brief)
+      .then(() => showToast('文字簡報已複製到剪貼簿'))
+      .catch(() => fallbackCopy());
+  } else {
+    fallbackCopy();
+  }
+}
+
+function resetAll() {
+  document.getElementById('inputYear').value = '';
+  document.getElementById('inputMonth').value = '';
+  populateDayOptions('');
+  document.getElementById('inputHour').value = '';
+  document.getElementById('inputMinute').value = '';
+  document.getElementById('inputIsLeap').checked = false;
+  document.getElementById('inputCity').value = '';
+  document.getElementById('inputCitySearch').value = '';
+  document.getElementById('clearCityBtn').classList.add('hidden');
+  document.getElementById('cityDropdown').classList.add('hidden');
+  document.getElementById('inputLongitude').value = '';
+  document.getElementById('customLngWrap').classList.add('hidden');
+  document.getElementById('selectedLngInfoWrap').classList.remove('hidden');
+  document.getElementById('selectedLngInfo').textContent = '選好出生地後自動換算真太陽時';
+  document.getElementById('inputApplyDst').checked = true;
+  document.querySelector('input[name="ziRule"][value="next"]').checked = true;
+
+  setCalendarType('solar');
+  setGender(null);
+  showFormError('');
+
+  APP_STATE.lastResult = null;
+  document.getElementById('dstNoticeBox').classList.add('hidden');
+  document.getElementById('exportContainer').classList.add('hidden');
+  document.getElementById('topActionBar').classList.add('hidden');
+  document.getElementById('emptyGuideHint').classList.remove('hidden');
+
+  document.getElementById('inputSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  showToast('已清空重填，可輸入新的生辰重新觀照');
+}
+
+window.addEventListener('DOMContentLoaded', initUI);
+</script>
+</body>
+</html>
