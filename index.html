@@ -232,59 +232,76 @@
         </label>
       </div>
 
-      <!-- 出生地點（台灣 22 縣市置頂 + 港澳與主要華人城市搜尋 + 自訂經度） -->
-      <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 mb-4">
-        <div class="sm:col-span-7 relative" id="cityPickerWrap">
-          <div class="flex items-center justify-between mb-1.5">
-            <label for="inputCitySearch" class="block text-xs sm:text-sm font-medium text-stone-600 dark:text-stone-300">出生縣市（支援台灣全縣市與各地搜尋）<span class="text-rose-500">*</span></label>
-            <button type="button" onclick="selectCustomLng()" class="text-xs text-zen-700 dark:text-sandal-300 hover:underline font-medium">手動輸入經度</button>
+      <!-- 出生地點（台灣全境、港澳及主要華人城市搜尋 + 全球華人手動輸入經緯度） -->
+      <div class="space-y-3 mb-4">
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <div class="sm:col-span-7 relative" id="cityPickerWrap">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <label for="inputCitySearch" class="block text-xs sm:text-sm font-medium text-stone-600 dark:text-stone-300">出生縣市（台灣全境、港澳及主要城市）<span class="text-rose-500">*</span></label>
+              <button type="button" onclick="selectCustomLng()" class="text-xs text-zen-700 dark:text-sandal-300 hover:underline font-semibold shrink-0">手動輸入經緯度</button>
+            </div>
+            <div class="relative">
+              <input type="text" id="inputCitySearch" autocomplete="off"
+                placeholder="輸入縣市搜尋（如：台北、台中、高雄、香港）"
+                onfocus="openCityDropdown()" oninput="onCitySearchInput()"
+                class="w-full pl-3.5 pr-9 py-2.5 rounded-xl bg-ivory/75 dark:bg-stone-800/70 border border-warmborder dark:border-warmborder-dark text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-zen-600/35" />
+              <button type="button" id="clearCityBtn" onclick="clearCitySelection()" aria-label="清除所選縣市"
+                class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-stone-200/80 dark:bg-stone-700 text-stone-600 dark:text-stone-200 text-sm leading-none flex items-center justify-center hover:bg-stone-300 dark:hover:bg-stone-600">×</button>
+            </div>
+            <input type="hidden" id="inputCity" value="" />
+            <div id="cityDropdown" class="hidden absolute left-0 right-0 top-full mt-1.5 z-40 max-h-64 overflow-y-auto rounded-2xl bg-card dark:bg-card-dark border border-warmborder dark:border-warmborder-dark shadow-xl divide-y divide-warmborder/60 dark:divide-warmborder-dark/70"></div>
           </div>
-          <div class="relative">
-            <input type="text" id="inputCitySearch" autocomplete="off"
-              placeholder="輸入縣市名稱搜尋（如：台北、台中、高雄、花蓮）"
-              onfocus="openCityDropdown()" oninput="onCitySearchInput()"
-              class="w-full pl-3.5 pr-9 py-2.5 rounded-xl bg-ivory/75 dark:bg-stone-800/70 border border-warmborder dark:border-warmborder-dark text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-zen-600/35" />
-            <button type="button" id="clearCityBtn" onclick="clearCitySelection()" aria-label="清除所選縣市"
-              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-stone-200/80 dark:bg-stone-700 text-stone-600 dark:text-stone-200 text-sm leading-none flex items-center justify-center hover:bg-stone-300 dark:hover:bg-stone-600">×</button>
+          <div id="selectedLngInfoWrap" class="sm:col-span-5 flex items-end">
+            <div id="selectedLngInfo" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory/50 dark:bg-stone-800/50 border border-warmborder/80 dark:border-warmborder-dark text-xs sm:text-sm text-stone-500 dark:text-stone-400 truncate">
+              選好出生地後自動換算真太陽時
+            </div>
           </div>
-          <input type="hidden" id="inputCity" value="" />
-          <div id="cityDropdown" class="hidden absolute left-0 right-0 top-full mt-1.5 z-40 max-h-64 overflow-y-auto rounded-2xl bg-card dark:bg-card-dark border border-warmborder dark:border-warmborder-dark shadow-xl divide-y divide-warmborder/60 dark:divide-warmborder-dark/70"></div>
         </div>
-        <div id="customLngWrap" class="hidden sm:col-span-5">
-          <label for="inputLongitude" class="block text-xs sm:text-sm font-medium text-stone-600 dark:text-stone-300 mb-1.5">自訂東經度 (73°E – 135°E) <span class="text-rose-500">*</span></label>
-          <input type="number" id="inputLongitude" step="0.01" min="73" max="135" placeholder="例如：121.56"
-            class="w-full px-3 py-2.5 rounded-xl bg-ivory/75 dark:bg-stone-800/70 border border-warmborder dark:border-warmborder-dark text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-zen-600/35" />
-        </div>
-        <div id="selectedLngInfoWrap" class="sm:col-span-5 flex items-end">
-          <div id="selectedLngInfo" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory/50 dark:bg-stone-800/50 border border-warmborder/80 dark:border-warmborder-dark text-xs sm:text-sm text-stone-500 dark:text-stone-400 truncate">
-            選好出生地後自動換算真太陽時
+
+        <!-- 全球其他地區提示語 -->
+        <p class="text-xs text-stone-500 dark:text-stone-400 leading-relaxed flex items-start gap-1.5">
+          <span class="shrink-0">🌏</span>
+          <span>若出生於<strong>全球其他地區</strong>（如美加、歐洲、紐澳、日韓、東南亞等），請點右上角「<button type="button" onclick="selectCustomLng()" class="text-zen-700 dark:text-sandal-300 underline font-medium">手動輸入經緯度</button>」，直接填入出生所在地的經度與緯度，系統將依全球範圍精準換算真太陽時。</span>
+        </p>
+
+        <!-- 全球自訂經緯度與時區面板 -->
+        <div id="customGlobalWrap" class="hidden p-4 rounded-2xl bg-sandal-50/80 dark:bg-stone-800/60 border border-sandal-200 dark:border-sandal-700/60 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="inputLongitude" class="block text-xs sm:text-sm font-medium text-stone-700 dark:text-stone-200 mb-1">出生地經度 (-180° ~ 180°) <span class="text-rose-500">*</span></label>
+              <input type="number" id="inputLongitude" step="0.01" min="-180" max="180" placeholder="東經正、西經負（如 -123.12）"
+                oninput="onCustomLngInput()"
+                class="w-full px-3 py-2 rounded-xl bg-white dark:bg-card-dark border border-warmborder dark:border-warmborder-dark text-sm focus:outline-none focus:ring-2 focus:ring-zen-600/35" />
+            </div>
+            <div>
+              <label for="inputLatitude" class="block text-xs sm:text-sm font-medium text-stone-700 dark:text-stone-200 mb-1">出生地緯度 (-90° ~ 90°)</label>
+              <input type="number" id="inputLatitude" step="0.01" min="-90" max="90" placeholder="北緯正、南緯負（如 49.28）"
+                class="w-full px-3 py-2 rounded-xl bg-white dark:bg-card-dark border border-warmborder dark:border-warmborder-dark text-sm focus:outline-none focus:ring-2 focus:ring-zen-600/35" />
+            </div>
+            <div>
+              <label for="inputTzOffset" class="block text-xs sm:text-sm font-medium text-stone-700 dark:text-stone-200 mb-1">當地標準時區（已自動估算）</label>
+              <select id="inputTzOffset" onchange="APP_STATE.tzManuallySet = true;"
+                class="w-full px-3 py-2 rounded-xl bg-white dark:bg-card-dark border border-warmborder dark:border-warmborder-dark text-sm focus:outline-none focus:ring-2 focus:ring-zen-600/35"></select>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs text-stone-600 dark:text-stone-300">
+            <span>範例：溫哥華 <code>-123.12 / 49.28</code> · 紐約 <code>-74.01 / 40.71</code> · 雪梨 <code>151.21 / -33.87</code> · 倫敦 <code>-0.13 / 51.51</code></span>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none font-medium text-stone-700 dark:text-stone-200">
+              <input type="checkbox" id="inputGlobalDst" class="w-4 h-4 accent-zen-600 rounded" />
+              <span>出生當日當地有實施日光節約時間（-1小時）</span>
+            </label>
           </div>
         </div>
       </div>
 
-      <!-- 性別與晚子時規則 -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
-        <div>
-          <label class="block text-xs sm:text-sm font-medium text-stone-600 dark:text-stone-300 mb-1.5">性別（用來推算遇緣歲數區間）<span class="text-rose-500">*</span></label>
-          <div class="grid grid-cols-2 gap-2.5">
-            <button type="button" id="btnMale" onclick="setGender('male')"
-              class="py-2.5 rounded-xl text-sm sm:text-base font-medium transition-all border">男</button>
-            <button type="button" id="btnFemale" onclick="setGender('female')"
-              class="py-2.5 rounded-xl text-sm sm:text-base font-medium transition-all border">女</button>
-          </div>
-        </div>
-        <div>
-          <label class="block text-xs sm:text-sm font-medium text-stone-600 dark:text-stone-300 mb-1.5">晚上 23 點出生規則（維持預設即可）</label>
-          <div class="grid grid-cols-2 gap-2.5">
-            <label class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl border border-warmborder dark:border-warmborder-dark bg-ivory/75 dark:bg-stone-800/70 text-xs sm:text-sm cursor-pointer select-none">
-              <input type="radio" name="ziRule" value="next" checked class="accent-zen-600" />
-              <span>23:00 換日</span>
-            </label>
-            <label class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl border border-warmborder dark:border-warmborder-dark bg-ivory/75 dark:bg-stone-800/70 text-xs sm:text-sm cursor-pointer select-none">
-              <input type="radio" name="ziRule" value="same" class="accent-zen-600" />
-              <span>分早晚子時</span>
-            </label>
-          </div>
+      <!-- 性別（晚子時底層統一預設分早晚子時，不顯示繁雜切換） -->
+      <div class="mb-5">
+        <label class="block text-xs sm:text-sm font-medium text-stone-600 dark:text-stone-300 mb-1.5">性別（用來推算遇緣歲數區間）<span class="text-rose-500">*</span></label>
+        <div class="grid grid-cols-2 gap-3 max-w-md">
+          <button type="button" id="btnMale" onclick="setGender('male')"
+            class="py-2.5 rounded-xl text-sm sm:text-base font-medium transition-all border">男</button>
+          <button type="button" id="btnFemale" onclick="setGender('female')"
+            class="py-2.5 rounded-xl text-sm sm:text-base font-medium transition-all border">女</button>
         </div>
       </div>
 
@@ -364,7 +381,7 @@
         <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
           <div class="md:col-span-5 p-4 rounded-2xl bg-ivory/75 dark:bg-stone-800/45 border border-warmborder dark:border-warmborder-dark flex flex-col items-center">
             <div class="text-sm font-bold text-stone-800 dark:text-stone-100 mb-1">五維先天心性圖譜</div>
-            <div id="radarChartWrap" class="w-full max-w-[290px]"></div>
+            <div id="radarChartWrap" class="w-full max-w-[360px]"></div>
 
             <div id="radarTopPills" class="w-full mt-3 pt-3 border-t border-warmborder/80 dark:border-warmborder-dark"></div>
 
@@ -641,8 +658,46 @@ const CN_DST_RANGES = [
 const APP_STATE = {
   calendarType: 'solar',
   gender: null,
+  tzManuallySet: false,
   lastResult: null
 };
+
+const GLOBAL_TZ_OPTIONS = [
+  { v: -12, t: 'UTC-12（國際換日線西）' },
+  { v: -11, t: 'UTC-11（薩摩亞）' },
+  { v: -10, t: 'UTC-10（夏威夷）' },
+  { v: -9, t: 'UTC-9（阿拉斯加）' },
+  { v: -8, t: 'UTC-8（美加西岸·溫哥華/洛杉磯）' },
+  { v: -7, t: 'UTC-7（美加山區·丹佛/卡加利）' },
+  { v: -6, t: 'UTC-6（美加中部·芝加哥/休士頓）' },
+  { v: -5, t: 'UTC-5（美加東岸·紐約/多倫多）' },
+  { v: -4, t: 'UTC-4（大西洋·聖地牙哥）' },
+  { v: -3.5, t: 'UTC-3.5（紐芬蘭）' },
+  { v: -3, t: 'UTC-3（巴西/阿根廷）' },
+  { v: -2, t: 'UTC-2（中大西洋）' },
+  { v: -1, t: 'UTC-1（亞速爾群島）' },
+  { v: 0, t: 'UTC+0（倫敦/格林威治）' },
+  { v: 1, t: 'UTC+1（中歐·巴黎/柏林/羅馬）' },
+  { v: 2, t: 'UTC+2（東歐/開羅/約翰尼斯堡）' },
+  { v: 3, t: 'UTC+3（莫斯科/利雅德）' },
+  { v: 3.5, t: 'UTC+3.5（德黑蘭）' },
+  { v: 4, t: 'UTC+4（杜拜/阿布達比）' },
+  { v: 4.5, t: 'UTC+4.5（喀布爾）' },
+  { v: 5, t: 'UTC+5（伊斯蘭馬巴德）' },
+  { v: 5.5, t: 'UTC+5.5（印度/斯里蘭卡）' },
+  { v: 5.75, t: 'UTC+5.75（尼泊爾）' },
+  { v: 6, t: 'UTC+6（達卡/阿拉木圖）' },
+  { v: 6.5, t: 'UTC+6.5（緬甸仰光）' },
+  { v: 7, t: 'UTC+7（曼谷/胡志明/雅加達）' },
+  { v: 8, t: 'UTC+8（台灣/港澳/星馬/大陸）' },
+  { v: 9, t: 'UTC+9（東京/首爾）' },
+  { v: 9.5, t: 'UTC+9.5（澳洲中部·阿得雷德）' },
+  { v: 10, t: 'UTC+10（雪梨/墨爾本/布里斯本）' },
+  { v: 11, t: 'UTC+11（所羅門群島）' },
+  { v: 12, t: 'UTC+12（紐西蘭·奧克蘭）' },
+  { v: 13, t: 'UTC+13（東加）' },
+  { v: 14, t: 'UTC+14（吉里巴斯）' }
+];
 
 /* ============================================================================
  * 二、台灣白話釋義庫：關聯因緣訊號（含童子/四墓庫）、五維根器、三大傳承宗派與經典明師庫
@@ -1171,6 +1226,9 @@ function initUI() {
     minSel.appendChild(opt);
   }
 
+  const tzSel = document.getElementById('inputTzOffset');
+  tzSel.innerHTML = GLOBAL_TZ_OPTIONS.map(o => `<option value="${o.v}" ${o.v === 8 ? 'selected' : ''}>${o.t}</option>`).join('');
+
   document.addEventListener('click', (e) => {
     const wrap = document.getElementById('cityPickerWrap');
     const dd = document.getElementById('cityDropdown');
@@ -1267,7 +1325,7 @@ function renderCityDropdown(queryStr) {
     ${itemsHtml}
     <button type="button" onmousedown="event.preventDefault(); selectCustomLng()"
       class="w-full px-3.5 py-2.5 text-left bg-sandal-50/75 dark:bg-sandal-700/20 hover:bg-sandal-100 dark:hover:bg-sandal-700/35 text-xs sm:text-sm font-medium text-sandal-700 dark:text-sandal-200 flex items-center justify-between">
-      <span>自訂經度（手動輸入東經 73°E – 135°E）</span>
+      <span>🌏 全球其他地區（手動輸入經緯度 -180° ~ +180°）</span>
       <span>→</span>
     </button>
   `;
@@ -1284,9 +1342,8 @@ function onCitySearchInput() {
   const val = document.getElementById('inputCitySearch').value;
   document.getElementById('inputCity').value = '';
   document.getElementById('clearCityBtn').classList.toggle('hidden', !val);
-  document.getElementById('customLngWrap').classList.add('hidden');
-  document.getElementById('selectedLngInfoWrap').classList.remove('hidden');
-  document.getElementById('selectedLngInfo').textContent = '請從下拉清單點選縣市，或選擇手動輸入經度';
+  document.getElementById('customGlobalWrap').classList.add('hidden');
+  document.getElementById('selectedLngInfo').textContent = '請從下拉清單點選縣市，或點右上角手動輸入經緯度';
   renderCityDropdown(val);
 }
 
@@ -1297,8 +1354,7 @@ function selectCity(cityId) {
   document.getElementById('inputCitySearch').value = c.display;
   document.getElementById('clearCityBtn').classList.remove('hidden');
   document.getElementById('cityDropdown').classList.add('hidden');
-  document.getElementById('customLngWrap').classList.add('hidden');
-  document.getElementById('selectedLngInfoWrap').classList.remove('hidden');
+  document.getElementById('customGlobalWrap').classList.add('hidden');
   const lngDiff = ((c.lng - 120) * 4).toFixed(1);
   document.getElementById('selectedLngInfo').innerHTML =
     `<span class="text-stone-800 dark:text-stone-100 font-medium">${c.display}</span> · ${c.lng.toFixed(2)}°E（經度差 ${lngDiff >= 0 ? '+' : ''}${lngDiff}分）`;
@@ -1307,22 +1363,40 @@ function selectCity(cityId) {
 
 function selectCustomLng() {
   document.getElementById('inputCity').value = '__custom__';
-  document.getElementById('inputCitySearch').value = '自訂東經度（手動輸入）';
+  document.getElementById('inputCitySearch').value = '全球自訂座標（手動輸入經緯度）';
   document.getElementById('clearCityBtn').classList.remove('hidden');
   document.getElementById('cityDropdown').classList.add('hidden');
-  document.getElementById('customLngWrap').classList.remove('hidden');
-  document.getElementById('selectedLngInfoWrap').classList.add('hidden');
+  document.getElementById('customGlobalWrap').classList.remove('hidden');
+  document.getElementById('selectedLngInfo').textContent = '請於下方填入出生地經度與緯度（自動估算時區）';
   document.getElementById('inputLongitude').focus();
   onDateInputChange();
+}
+
+function onCustomLngInput() {
+  const raw = document.getElementById('inputLongitude').value.trim();
+  const lng = parseFloat(raw);
+  if (isNaN(lng) || lng < -180 || lng > 180) return;
+  if (!APP_STATE.tzManuallySet) {
+    const estTz = Math.max(-12, Math.min(14, Math.round(lng / 15)));
+    const tzSel = document.getElementById('inputTzOffset');
+    if ([...tzSel.options].some(o => parseFloat(o.value) === estTz)) {
+      tzSel.value = String(estTz);
+    }
+  }
+  const tzVal = parseFloat(document.getElementById('inputTzOffset').value);
+  const hemi = lng >= 0 ? `東經 ${lng.toFixed(2)}°` : `西經 ${Math.abs(lng).toFixed(2)}°`;
+  const tzStr = `UTC${tzVal >= 0 ? '+' : ''}${tzVal}`;
+  document.getElementById('selectedLngInfo').innerHTML =
+    `<span class="text-stone-800 dark:text-stone-100 font-medium">${hemi}</span> · ${tzStr}`;
 }
 
 function clearCitySelection() {
   document.getElementById('inputCity').value = '';
   document.getElementById('inputCitySearch').value = '';
   document.getElementById('clearCityBtn').classList.add('hidden');
-  document.getElementById('customLngWrap').classList.add('hidden');
-  document.getElementById('selectedLngInfoWrap').classList.remove('hidden');
+  document.getElementById('customGlobalWrap').classList.add('hidden');
   document.getElementById('selectedLngInfo').textContent = '選好出生地後自動換算真太陽時';
+  APP_STATE.tzManuallySet = false;
   document.getElementById('inputCitySearch').focus();
   renderCityDropdown('');
   onDateInputChange();
@@ -1330,6 +1404,8 @@ function clearCitySelection() {
 
 function checkHistoricalDST(y, m, d, h, mi) {
   const cityId = document.getElementById('inputCity').value;
+  // 全球自訂座標使用面板內的「當地日光節約時間」勾選框，不強制套用台/陸區間
+  if (cityId === '__custom__') return null;
   const cityObj = cityId && CITY_MAP[cityId] ? CITY_MAP[cityId] : null;
   const ranges = (cityObj && cityObj.isCN) ? CN_DST_RANGES : TW_DST_RANGES;
   const ts = Date.UTC(y, m - 1, d, h, mi, 0);
@@ -1433,15 +1509,29 @@ function getDayOfYear(y, m, d) {
   return Math.floor((Date.UTC(y, m - 1, d) - Date.UTC(y, 0, 1)) / 86400000) + 1;
 }
 
-function calcTrueSolarTime(stdParts, longitude) {
+function calcTrueSolarTime(stdParts, longitude, tzOffsetHours = 8) {
   const N = getDayOfYear(stdParts.y, stdParts.m, stdParts.d);
   const B = (2 * Math.PI * (N - 81)) / 365;
   const eotMin = 9.87 * Math.sin(2 * B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B);
-  const lngOffsetMin = (longitude - 120) * 4;
+  const stdMeridian = tzOffsetHours * 15;
+  const lngOffsetMin = (longitude - stdMeridian) * 4;
   const totalOffsetMin = lngOffsetMin + eotMin;
-  const stdMs = makeStdUtcMs(stdParts.y, stdParts.m, stdParts.d, stdParts.h, stdParts.mi, stdParts.s);
-  const tstMs = stdMs + Math.round(totalOffsetMin * 60000);
-  return { tstParts: msToParts(tstMs), tstMs, lngOffsetMin, eotMin, totalOffsetMin };
+  const stdLocalMs = makeStdUtcMs(stdParts.y, stdParts.m, stdParts.d, stdParts.h, stdParts.mi, stdParts.s);
+  const tstMs = stdLocalMs + Math.round(totalOffsetMin * 60000);
+  // 統一換算成 UTC 與 UTC+8（供精確對照天文節氣表與全球起運時間）
+  const utcMs = stdLocalMs - Math.round(tzOffsetHours * 3600000);
+  const utc8Ms = utcMs + 8 * 3600000;
+  return {
+    tstParts: msToParts(tstMs),
+    tstMs,
+    utcMs,
+    utc8Ms,
+    utc8Parts: msToParts(utc8Ms),
+    lngOffsetMin,
+    eotMin,
+    totalOffsetMin,
+    tzOffsetHours
+  };
 }
 
 function getExactJieListAround(year) {
@@ -1535,27 +1625,36 @@ function detectTriads(zhiArr) {
   return res;
 }
 
-function computeBaZiBase(stdParts, tstParts, ziRule, gender) {
-  const stdMs = makeStdUtcMs(stdParts.y, stdParts.m, stdParts.d, stdParts.h, stdParts.mi, stdParts.s);
+function computeBaZiBase(stdParts, tstParts, gender, utc8Ms, tzOffsetHours = 8) {
+  const birthUtc8Ms = typeof utc8Ms === 'number'
+    ? utc8Ms
+    : makeStdUtcMs(stdParts.y, stdParts.m, stdParts.d, stdParts.h, stdParts.mi, stdParts.s);
+  const birthUtc8Parts = msToParts(birthUtc8Ms);
 
-  const jieList = getExactJieListAround(stdParts.y);
+  const jieList = getExactJieListAround(birthUtc8Parts.y);
   let prevJie = null, nextJie = null;
   for (let i = 0; i < jieList.length; i++) {
-    if (jieList[i].ms <= stdMs) prevJie = jieList[i];
+    if (jieList[i].ms <= birthUtc8Ms) prevJie = jieList[i];
     else { nextJie = jieList[i]; break; }
   }
 
+  const fmtJieLocal = (jieObj) => {
+    const localMs = jieObj.ms - 8 * 3600000 + Math.round(tzOffsetHours * 3600000);
+    const tzLabel = tzOffsetHours === 8 ? '' : ` (UTC${tzOffsetHours >= 0 ? '+' : ''}${tzOffsetHours})`;
+    return fmtParts(msToParts(localMs), true) + tzLabel;
+  };
+
   let jieQiWarning = null;
-  if (prevJie && (stdMs - prevJie.ms) <= 30 * 60 * 1000) {
-    const mins = Math.round((stdMs - prevJie.ms) / 60000);
-    jieQiWarning = `出生時刻剛過「${prevJie.name}」交節僅 ${mins} 分鐘（精確交節：${fmtParts(prevJie.parts, true)}），已嚴格按天文定氣法切入新月柱。`;
-  } else if (nextJie && (nextJie.ms - stdMs) <= 30 * 60 * 1000) {
-    const mins = Math.round((nextJie.ms - stdMs) / 60000);
-    jieQiWarning = `出生時刻距離「${nextJie.name}」交節僅差 ${mins} 分鐘（精確交節：${fmtParts(nextJie.parts, true)}），已嚴格按天文定氣法保留在上一月柱。`;
+  if (prevJie && (birthUtc8Ms - prevJie.ms) <= 30 * 60 * 1000) {
+    const mins = Math.round((birthUtc8Ms - prevJie.ms) / 60000);
+    jieQiWarning = `出生時刻剛過「${prevJie.name}」交節僅 ${mins} 分鐘（當地精確交節：${fmtJieLocal(prevJie)}），已嚴格按天文定氣法切入新月柱。`;
+  } else if (nextJie && (nextJie.ms - birthUtc8Ms) <= 30 * 60 * 1000) {
+    const mins = Math.round((nextJie.ms - birthUtc8Ms) / 60000);
+    jieQiWarning = `出生時刻距離「${nextJie.name}」交節僅差 ${mins} 分鐘（當地精確交節：${fmtJieLocal(nextJie)}），已嚴格按天文定氣法保留在上一月柱。`;
   }
 
-  const liChunThisYear = jieList.find(j => j.name === '立春' && j.year === stdParts.y);
-  const baziYear = (liChunThisYear && stdMs < liChunThisYear.ms) ? (stdParts.y - 1) : stdParts.y;
+  const liChunThisYear = jieList.find(j => j.name === '立春' && j.year === birthUtc8Parts.y);
+  const baziYear = (liChunThisYear && birthUtc8Ms < liChunThisYear.ms) ? (birthUtc8Parts.y - 1) : birthUtc8Parts.y;
   const yearGanIdx = ((baziYear - 4) % 10 + 10) % 10;
   const yearZhiIdx = ((baziYear - 4) % 12 + 12) % 12;
 
@@ -1563,11 +1662,8 @@ function computeBaZiBase(stdParts, tstParts, ziRule, gender) {
   const yinGanStart = ((yearGanIdx % 5) * 2 + 2) % 10;
   const monthGanIdx = (yinGanStart + (monthZhiIdx - 2 + 12) % 12) % 10;
 
-  let dayBase = { ...tstParts };
-  if (tstParts.h === 23 && ziRule === 'next') {
-    const nd = msToParts(makeStdUtcMs(tstParts.y, tstParts.m, tstParts.d, 12, 0, 0) + 86400000);
-    dayBase.y = nd.y; dayBase.m = nd.m; dayBase.d = nd.d;
-  }
+  // 統一預設「分早晚子時」（23:00–23:59 維持當日日柱，不提前換日）
+  const dayBase = { y: tstParts.y, m: tstParts.m, d: tstParts.d };
   const dayGZ = getDayGanZhiIndex(dayBase.y, dayBase.m, dayBase.d);
   const dayGanIdx = dayGZ.ganIdx;
   const dayZhiIdx = dayGZ.zhiIdx;
@@ -1759,7 +1855,7 @@ function computeBaZiBase(stdParts, tstParts, ziRule, gender) {
   const isYangYear = yearGanIdx % 2 === 0;
   const isForward = (isYangYear && gender === 'male') || (!isYangYear && gender === 'female');
   const targetJie = isForward ? nextJie : prevJie;
-  const diffMin = Math.abs(targetJie.ms - stdMs) / 60000;
+  const diffMin = Math.abs(targetJie.ms - birthUtc8Ms) / 60000;
   let totalLunarDays = Math.round(diffMin / 12.0);
   let startYears = Math.floor(totalLunarDays / 360);
   let remDays = totalLunarDays % 360;
@@ -2392,24 +2488,40 @@ function runCalculation() {
     if (exactHit) {
       selectCity(exactHit.id);
     } else {
-      showFormError('請從下拉清單選擇出生縣市，或點擊「手動輸入經度」填寫東經度');
+      showFormError('請從下拉清單選擇出生縣市，或點擊「手動輸入經緯度」填寫全球座標');
       document.getElementById('inputCitySearch').focus();
       return;
     }
   }
 
   const finalCityVal = document.getElementById('inputCity').value;
-  let lng, cityName;
+  let lng, lat = null, tzOffset = 8, cityName, isGlobalCustom = false;
   if (finalCityVal === '__custom__') {
+    isGlobalCustom = true;
     lng = parseFloat(document.getElementById('inputLongitude').value.trim());
-    if (isNaN(lng) || lng < 73 || lng > 135) {
-      showFormError('請輸入東經 73.00° – 135.00° 之間的有效經度');
+    if (isNaN(lng) || lng < -180 || lng > 180) {
+      showFormError('請輸入有效經度（-180.00° 至 +180.00°，東經為正、西經為負）');
       document.getElementById('inputLongitude').focus();
       return;
     }
-    cityName = `自訂經度 (${lng.toFixed(2)}°E)`;
+    const latStr = document.getElementById('inputLatitude').value.trim();
+    if (latStr !== '') {
+      lat = parseFloat(latStr);
+      if (isNaN(lat) || lat < -90 || lat > 90) {
+        showFormError('請輸入有效緯度（-90.00° 至 +90.00°，北緯為正、南緯為負）');
+        document.getElementById('inputLatitude').focus();
+        return;
+      }
+    }
+    tzOffset = parseFloat(document.getElementById('inputTzOffset').value);
+    if (isNaN(tzOffset)) tzOffset = Math.max(-12, Math.min(14, Math.round(lng / 15)));
+    const lngTxt = lng >= 0 ? `東經 ${lng.toFixed(2)}°` : `西經 ${Math.abs(lng).toFixed(2)}°`;
+    const latTxt = lat !== null ? ` / ${lat >= 0 ? '北緯' : '南緯'} ${Math.abs(lat).toFixed(2)}°` : '';
+    const tzTxt = `UTC${tzOffset >= 0 ? '+' : ''}${tzOffset}`;
+    cityName = `全球座標 ${lngTxt}${latTxt} · ${tzTxt}`;
   } else {
     lng = CITY_MAP[finalCityVal].lng;
+    tzOffset = 8;
     cityName = CITY_MAP[finalCityVal].display;
   }
 
@@ -2422,7 +2534,6 @@ function runCalculation() {
   try {
     const y = parseInt(yVal, 10), m = parseInt(mVal, 10), d = parseInt(dVal, 10);
     const h = parseInt(hVal, 10), mi = parseInt(miVal, 10);
-    const ziRule = document.querySelector('input[name="ziRule"]:checked').value;
 
     let rawSolarParts = { y, m, d, h, mi, s: 0 };
     if (APP_STATE.calendarType === 'lunar') {
@@ -2437,21 +2548,27 @@ function runCalculation() {
       rawSolarParts = { y: sol.getYear(), m: sol.getMonth(), d: sol.getDay(), h, mi, s: 0 };
     }
 
-    const dstHit = checkHistoricalDST(rawSolarParts.y, rawSolarParts.m, rawSolarParts.d, rawSolarParts.h, rawSolarParts.mi);
-    const applyDst = Boolean(dstHit && document.getElementById('inputApplyDst').checked);
+    let applyDst = false;
+    if (isGlobalCustom) {
+      applyDst = Boolean(document.getElementById('inputGlobalDst').checked);
+    } else {
+      const dstHit = checkHistoricalDST(rawSolarParts.y, rawSolarParts.m, rawSolarParts.d, rawSolarParts.h, rawSolarParts.mi);
+      applyDst = Boolean(dstHit && document.getElementById('inputApplyDst').checked);
+    }
+
     let stdMs = makeStdUtcMs(rawSolarParts.y, rawSolarParts.m, rawSolarParts.d, rawSolarParts.h, rawSolarParts.mi, 0);
     if (applyDst) stdMs -= 3600 * 1000;
     const stdParts = msToParts(stdMs);
 
-    const tstInfo = calcTrueSolarTime(stdParts, lng);
+    const tstInfo = calcTrueSolarTime(stdParts, lng, tzOffset);
     const lunObj = Solar.fromYmdHms(tstInfo.tstParts.y, tstInfo.tstParts.m, tstInfo.tstParts.d, tstInfo.tstParts.h, tstInfo.tstParts.mi, 0).getLunar();
     const hourZhiStr = BRANCHES[Math.floor((tstInfo.tstParts.h + 1) / 2) % 12];
     const lunarStr = normalizeLunarTW(`${lunObj.getYearInGanZhi()}年 ${lunObj.getMonth() < 0 ? '閏' : ''}${lunObj.getMonthInChinese()}月${lunObj.getDayInChinese()} ${hourZhiStr}時`);
 
-    const bazi = computeBaZiBase(stdParts, tstInfo.tstParts, ziRule, APP_STATE.gender);
+    const bazi = computeBaZiBase(stdParts, tstInfo.tstParts, APP_STATE.gender, tstInfo.utc8Ms, tzOffset);
     const guide = computeBuddhistGuide(bazi);
 
-    APP_STATE.lastResult = { stdParts, applyDst, tstInfo, lng, cityName, lunarStr, bazi, guide };
+    APP_STATE.lastResult = { stdParts, applyDst, tstInfo, lng, lat, tzOffset, cityName, lunarStr, bazi, guide };
 
     document.getElementById('exportContainer').classList.remove('hidden');
     document.getElementById('topActionBar').classList.remove('hidden');
@@ -2576,7 +2693,8 @@ function renderCompactBaZi(res) {
 /* -------------------- 渲染五維心性根器 SVG 雷達圖 -------------------- */
 function renderRadarChart(radar) {
   const isDark = document.documentElement.classList.contains('dark');
-  const cx = 150, cy = 142, maxR = 88;
+  // 加寬畫布視野至 380x304，為左右兩側四字標籤預留充裕邊距，杜絕切邊
+  const cx = 190, cy = 154, maxR = 84;
   const n = radar.length;
 
   const ptAt = (i, r) => {
@@ -2608,18 +2726,19 @@ function renderRadarChart(radar) {
 
   const dotsAndLabels = radar.map((item, i) => {
     const dp = dataPts[i];
-    const lp = ptAt(i, maxR + 25);
+    const lp = ptAt(i, maxR + 22);
     const anchor = Math.abs(lp.x - cx) < 10 ? 'middle' : (lp.x > cx ? 'start' : 'end');
-    const lx = anchor === 'start' ? lp.x - 4 : (anchor === 'end' ? lp.x + 4 : lp.x);
+    const lx = anchor === 'start' ? lp.x + 2 : (anchor === 'end' ? lp.x - 2 : lp.x);
+    const ly = i === 0 ? lp.y - 6 : lp.y;
     return `
       <circle cx="${dp.x.toFixed(1)}" cy="${dp.y.toFixed(1)}" r="4.8" fill="${strokeCol}" stroke="${isDark ? '#1E1C24' : '#FFFFFF'}" stroke-width="2" />
-      <text x="${lx.toFixed(1)}" y="${(lp.y - 3).toFixed(1)}" text-anchor="${anchor}" font-size="13" font-weight="700" fill="${labelFill}">${item.label}</text>
-      <text x="${lx.toFixed(1)}" y="${(lp.y + 13).toFixed(1)}" text-anchor="${anchor}" font-size="12" font-weight="700" fill="${valFill}">${item.score}分</text>
+      <text x="${lx.toFixed(1)}" y="${(ly - 2).toFixed(1)}" text-anchor="${anchor}" font-size="13.5" font-weight="700" fill="${labelFill}">${item.label}</text>
+      <text x="${lx.toFixed(1)}" y="${(ly + 15).toFixed(1)}" text-anchor="${anchor}" font-size="12.5" font-weight="700" fill="${valFill}">${item.score}分</text>
     `;
   }).join('');
 
   document.getElementById('radarChartWrap').innerHTML = `
-    <svg viewBox="0 0 300 284" class="w-full h-auto block select-none">
+    <svg viewBox="0 0 380 304" class="w-full h-auto block select-none overflow-visible">
       ${rings}
       ${axes}
       <polygon points="${polyStr}" fill="${fillCol}" stroke="${strokeCol}" stroke-width="2.4" stroke-linejoin="round" />
@@ -2972,11 +3091,13 @@ function resetAll() {
   document.getElementById('clearCityBtn').classList.add('hidden');
   document.getElementById('cityDropdown').classList.add('hidden');
   document.getElementById('inputLongitude').value = '';
-  document.getElementById('customLngWrap').classList.add('hidden');
-  document.getElementById('selectedLngInfoWrap').classList.remove('hidden');
+  document.getElementById('inputLatitude').value = '';
+  document.getElementById('inputTzOffset').value = '8';
+  document.getElementById('inputGlobalDst').checked = false;
+  APP_STATE.tzManuallySet = false;
+  document.getElementById('customGlobalWrap').classList.add('hidden');
   document.getElementById('selectedLngInfo').textContent = '選好出生地後自動換算真太陽時';
   document.getElementById('inputApplyDst').checked = true;
-  document.querySelector('input[name="ziRule"][value="next"]').checked = true;
 
   setCalendarType('solar');
   setGender(null);
